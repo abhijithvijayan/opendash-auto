@@ -33,8 +33,10 @@ object OpenDashLink {
     /** Called on the main thread when OpenDash's night value changes; AapService re-sends night. */
     @Volatile var onNightChanged: (() -> Unit)? = null
 
-    private val main = Handler(Looper.getMainLooper())
-    private var appContext: Context? = null
+    // Lazy, and nothing touched before the first session: upstream's plain JVM tests reach
+    // navigation() through AapNavigation, where android.os is only stubs.
+    private val main by lazy { Handler(Looper.getMainLooper()) }
+    @Volatile private var appContext: Context? = null
     private var remote: Messenger? = null
     private var binding = false
     private var session: String = C.SESSION_IDLE
@@ -45,7 +47,7 @@ object OpenDashLink {
     @Volatile var vehicle: VehicleState = VehicleState()
         private set
 
-    private val incoming = Messenger(Handler(Looper.getMainLooper()) { msg -> onMessage(msg); true })
+    private val incoming by lazy { Messenger(Handler(Looper.getMainLooper()) { msg -> onMessage(msg); true }) }
 
     /** OpenDash is installed with its link service, and this app may bind it (same signer). */
     fun canBind(context: Context): Boolean {
@@ -75,15 +77,19 @@ object OpenDashLink {
     }
 
     /** The AA session changed: bind on the way in, say so, and let go when it ends. */
-    fun session(context: Context, state: String) = main.post {
+    fun session(context: Context, state: String) {
         appContext = context.applicationContext
+        main.post { onSession(context, state) }
+    }
+
+    private fun onSession(context: Context, state: String) {
         val changed = state != session
         session = state
         if (state == C.SESSION_IDLE) {
             if (changed) send(C.MSG_SESSION, Bundle().apply { putString(C.K_SESSION, state) })
             endNav()
             unbind()
-            return@post
+            return
         }
         if (remote == null && !binding) bind(context.applicationContext)
         if (changed) send(C.MSG_SESSION, Bundle().apply { putString(C.K_SESSION, state) })
@@ -91,6 +97,7 @@ object OpenDashLink {
 
     /** Called with every navigation update the phone sent (on the presentation executor). */
     fun navigation(snapshot: AapNavigationHelper.NavigationSnapshot?, stopped: Boolean) {
+        if (appContext == null) return
         val ended = stopped || snapshot == null || !OpenDashNav.guiding(snapshot.clusterStatus?.payload?.status)
         val update = if (ended || snapshot == null) null else OpenDashNav.update(snapshot, System.currentTimeMillis() / 1000)
         main.post {

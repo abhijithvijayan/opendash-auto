@@ -67,7 +67,11 @@ object OpenDashSensors {
 
     /** Every sensor type a sensor source announces, the ones our proto names and the raw ones. */
     fun announcedTypes(sources: Control.Service.SensorSourceService): Set<Int> {
-        val known = sources.sensorsList.map { it.type.number }
+        // A sensor our enum does not name comes back from a parse as a Sensor without a type,
+        // its number kept in that Sensor's unknown field 1.
+        val known = sources.sensorsList.mapNotNull {
+            if (it.hasType()) it.type.number else it.unknownFields.getField(1)?.varintList?.firstOrNull()?.toInt()
+        }
         val raw = sources.unknownFields.getField(1)?.lengthDelimitedList.orEmpty().mapNotNull { sensorType(it) }
         return (known + raw).toSet()
     }

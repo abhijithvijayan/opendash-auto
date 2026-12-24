@@ -93,8 +93,9 @@ class OpenDashSensorsTest {
             setOf(Sensors.SensorType.DRIVING_STATUS_VALUE, OpenDashSensors.FUEL, OpenDashSensors.SPEED, 23),
             OpenDashSensors.announcedTypes(built),
         )
-        // Round trip: the phone reads sensor 23, electric fuel and the "other" connector.
-        val reparsed = Control.Service.SensorSourceService.parseFrom(built.toByteArray())
+        // Round trip: the phone reads sensor 23, electric fuel and the "other" connector. Our proto2
+        // enum lacks 23, so its Sensor parses without the required type: a partial parse keeps it.
+        val reparsed = Control.Service.SensorSourceService.parser().parsePartialFrom(built.toByteArray())
         assertEquals(listOf(10L), reparsed.unknownFields.getField(3).varintList)
         assertEquals(listOf(101L), reparsed.unknownFields.getField(4).varintList)
         assertTrue(23 in OpenDashSensors.announcedTypes(reparsed))

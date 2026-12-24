@@ -42,7 +42,8 @@ class OnboardingRestoreLayoutTest {
         assertSame(skip.parent, restore.parent)
         assertEquals((skip.top + skip.bottom) / 2f, (restore.top + restore.bottom) / 2f, 1f)
         assertTrue(skip.right <= restore.left)
-        assertEquals("Восстановить настройки из бэкапа", restore.text.toString())
+        // OpenDash Auto ships English only (localeFilters), so the Russian screen shows the English text.
+        assertEquals("Restore settings from backup", restore.text.toString())
         assertTrue(restore.layout.lineCount > 1)
         for (button in listOf(skip, restore)) {
             assertTrue(button.measuredHeight >= 48)
