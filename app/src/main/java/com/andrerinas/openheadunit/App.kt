@@ -147,6 +147,7 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
 
         val settings = Settings(this) // Create a Settings instance
         AppLog.init(settings, this) // Initialize AppLog with settings for conditional logging
+        if (settings.applyScooterSetup()) AppLog.i("App: stored setup brought back to the scooter's (Wi-Fi only)")
 
         // Sync auto-start settings to device-protected storage so that
         // BootCompleteReceiver, UsbAttachedActivity, and AutoStartReceiver

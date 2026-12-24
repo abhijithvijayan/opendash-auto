@@ -156,12 +156,13 @@ class Settings(private val context: Context) {
     }
 
     // Car Launcher / Home App mode
+    // OpenDash Auto: never, whatever is stored (see ScooterScope.CAR_LAUNCHER).
     var enableCarLauncher: Boolean
-        get() = prefs.getBoolean(KEY_ENABLE_CAR_LAUNCHER, false)
-        set(value) { prefs.edit().putBoolean(KEY_ENABLE_CAR_LAUNCHER, value).apply() }
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.CAR_LAUNCHER && prefs.getBoolean(KEY_ENABLE_CAR_LAUNCHER, false)
+        set(value) { prefs.edit().putBoolean(KEY_ENABLE_CAR_LAUNCHER, `in`.abhijithvijayan.opendash.auto.ScooterScope.CAR_LAUNCHER && value).apply() }
 
     val isCarLauncherActive: Boolean
-        get() = enableCarLauncher || CarLauncherManager.isDefaultLauncher(context)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.CAR_LAUNCHER && (enableCarLauncher || CarLauncherManager.isDefaultLauncher(context))
 
     // Floating Launcher Overlay Button Settings
     // Off by default: on it, MainActivity.checkOverlayPermission() sends a fresh install to the
@@ -1627,6 +1628,9 @@ class Settings(private val context: Context) {
      * on the home screen. The upstream notice about picking a connection mode goes with it. The
      * wizard's disclaimer was not shown, so it is not marked as accepted.
      */
+    /** See [`in`.abhijithvijayan.opendash.auto.ScooterSetup]; true when it changed something. */
+    fun applyScooterSetup(): Boolean = `in`.abhijithvijayan.opendash.auto.ScooterSetup.apply(prefs)
+
     fun skipOnboarding(currentVersion: Int) {
         onboardingVersion = currentVersion
         aa174NoticeShown = true
@@ -1650,26 +1654,15 @@ class Settings(private val context: Context) {
      * Empty = nothing chosen yet, so everything is shown. Migrated once from the legacy
      * single-choice [primaryConnection].
      */
+    // OpenDash Auto: always Wi-Fi alone, whatever is stored or set: a scooter has no reachable USB
+    // port and cannot run Self Mode. An empty set would mean "all" and put USB on the home card.
     var connectionModes: Set<ConnectionMode>
-        get() {
-            val stored = prefs.getStringSet("connection-modes", null)
-            if (stored != null) return stored.mapNotNull { ConnectionMode.fromKey(it) }.toSet()
-            val migrated = migrateLegacyConnectionModes()
-            connectionModes = migrated
-            return migrated
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.CONNECTION_MODES
+        set(@Suppress("UNUSED_PARAMETER") value) {
+            val modes = `in`.abhijithvijayan.opendash.auto.ScooterScope.CONNECTION_MODES
+            prefs.edit().putStringSet("connection-modes", modes.map { it.key }.toSet()).apply()
+            syncUsbSelectedToDeviceStorage(context, UsbSelectionPolicy.usbSelected(modes))
         }
-        set(value) {
-            prefs.edit().putStringSet("connection-modes", value.map { it.key }.toSet()).apply()
-            syncUsbSelectedToDeviceStorage(context, UsbSelectionPolicy.usbSelected(value))
-        }
-
-    private fun migrateLegacyConnectionModes(): Set<ConnectionMode> = when (primaryConnection) {
-        ConnectionKind.USB_CABLE, ConnectionKind.USB_WIRELESS_ADAPTER -> setOf(ConnectionMode.USB)
-        ConnectionKind.WIFI, ConnectionKind.NATIVE_AA -> setOf(ConnectionMode.WIFI)
-        ConnectionKind.SELF_MODE -> setOf(ConnectionMode.SELF)
-        ConnectionKind.ALL -> setOf(ConnectionMode.USB, ConnectionMode.WIFI)
-        ConnectionKind.UNSET -> emptySet()
-    }
 
     /** Whether USB-related settings should be shown (empty selection shows everything). */
     fun showsUsb(): Boolean = UsbSelectionPolicy.usbSelected(connectionModes)
@@ -1724,7 +1717,7 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putBoolean("auto-connect-last-session", value).apply() }
 
     var autoConnectSingleUsbDevice: Boolean
-        get() = prefs.getBoolean("auto-connect-single-usb", false)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean("auto-connect-single-usb", false)
         set(value) { prefs.edit().putBoolean("auto-connect-single-usb", value).apply() }
 
     var lastConnectionType: String
@@ -1937,7 +1930,7 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putBoolean("use-native-ssl", value).apply() }
 
     var autoStartSelfMode: Boolean
-        get() = prefs.getBoolean("auto-start-self-mode", false)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.SELF_MODE && prefs.getBoolean("auto-start-self-mode", false)
         set(value) { prefs.edit().putBoolean("auto-start-self-mode", value).apply() }
 
     var autoConnectDelaySeconds: Int
@@ -1945,7 +1938,7 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putInt("auto-connect-delay-seconds", value).apply() }
 
     var autoStartOnUsb: Boolean
-        get() = prefs.getBoolean("auto-start-on-usb", false)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean("auto-start-on-usb", false)
         set(value) { prefs.edit().putBoolean("auto-start-on-usb", value).apply() }
 
     var autoStartOnBoot: Boolean
@@ -1970,22 +1963,22 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putString("auto-start-wifi-ssid", value).apply() }
 
     var listenForUsbDevices: Boolean
-        get() = prefs.getBoolean("listen-for-usb-devices", true)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean("listen-for-usb-devices", true)
         set(value) { prefs.edit().putBoolean("listen-for-usb-devices", value).apply() }
 
     /** When true, request USB permission automatically if Android's attach handler did not grant it. */
     var autoRequestUsbPermission: Boolean
-        get() = prefs.getBoolean(KEY_AUTO_REQUEST_USB_PERMISSION, true)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean(KEY_AUTO_REQUEST_USB_PERMISSION, true)
         set(value) { prefs.edit().putBoolean(KEY_AUTO_REQUEST_USB_PERMISSION, value).apply() }
 
     /** When true, the home screen presents USB connections as wireless (for USB wireless dongles). */
     var usbWirelessDongle: Boolean
-        get() = prefs.getBoolean(KEY_USB_WIRELESS_DONGLE, false)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean(KEY_USB_WIRELESS_DONGLE, false)
         set(value) { prefs.edit().putBoolean(KEY_USB_WIRELESS_DONGLE, value).apply() }
 
     /** "Connect when plugged in": whether a plug-in switches the phone. Off, the plug-in opens the app. */
     var usbConnectOnPlugIn: Boolean
-        get() = prefs.getBoolean(KEY_USB_CONNECT_ON_PLUG_IN, UsbPlugInPolicy.DEFAULT_CONNECT_ON_PLUG_IN)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean(KEY_USB_CONNECT_ON_PLUG_IN, UsbPlugInPolicy.DEFAULT_CONNECT_ON_PLUG_IN)
         set(value) { prefs.edit().putBoolean(KEY_USB_CONNECT_ON_PLUG_IN, value).apply() }
 
     /** [autoStartOnUsb] as the automatic USB paths read it; the stored value and its mirror stay raw. */
@@ -2269,14 +2262,15 @@ class Settings(private val context: Context) {
     @SuppressLint("ApplySharedPref")
     fun reset() {
         prefs.edit().clear().commit()
+        applyScooterSetup()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             syncAutoStartOnBootToDeviceStorage(context, false)
             syncAutoStartOnScreenOnToDeviceStorage(context, false)
             syncAutoStartOnUsbToDeviceStorage(context, false)
-            syncUsbConnectOnPlugInToDeviceStorage(context, UsbPlugInPolicy.DEFAULT_CONNECT_ON_PLUG_IN)
-            syncUsbSelectedToDeviceStorage(context, true)
+            syncUsbConnectOnPlugInToDeviceStorage(context, false)
+            syncUsbSelectedToDeviceStorage(context, false)
             syncAutoStartOnWifiToDeviceStorage(context, false)
-            syncListenForUsbDevicesToDeviceStorage(context, true)
+            syncListenForUsbDevicesToDeviceStorage(context, false)
             syncAutoStartBtMacToDeviceStorage(context, "")
             // The legacy key alone left the set AutoStartReceiver actually reads intact, so a
             // reset kept auto-starting on the old phone.
@@ -2718,7 +2712,7 @@ class Settings(private val context: Context) {
             } else {
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             }
-            return prefs.getBoolean(KEY_AUTO_START_ON_USB, false)
+            return `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean(KEY_AUTO_START_ON_USB, false)
         }
 
         fun syncAutoStartOnUsbToDeviceStorage(context: Context, enabled: Boolean) {
@@ -2741,7 +2735,7 @@ class Settings(private val context: Context) {
             } else {
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             }
-            return prefs.getBoolean(KEY_USB_CONNECT_ON_PLUG_IN, UsbPlugInPolicy.DEFAULT_CONNECT_ON_PLUG_IN)
+            return `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean(KEY_USB_CONNECT_ON_PLUG_IN, UsbPlugInPolicy.DEFAULT_CONNECT_ON_PLUG_IN)
         }
 
         fun syncUsbConnectOnPlugInToDeviceStorage(context: Context, enabled: Boolean) {
@@ -2764,7 +2758,7 @@ class Settings(private val context: Context) {
             } else {
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             }
-            return prefs.getBoolean(KEY_USB_SELECTED, true)
+            return `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean(KEY_USB_SELECTED, true)
         }
 
         fun syncUsbSelectedToDeviceStorage(context: Context, selected: Boolean) {
@@ -2827,7 +2821,7 @@ class Settings(private val context: Context) {
             } else {
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             }
-            return prefs.getBoolean(KEY_LISTEN_FOR_USB_DEVICES, true) // Default is TRUE
+            return `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean(KEY_LISTEN_FOR_USB_DEVICES, true)
         }
 
         fun syncListenForUsbDevicesToDeviceStorage(context: Context, enabled: Boolean) {
@@ -3444,7 +3438,7 @@ class Settings(private val context: Context) {
         set(value) = prefs.edit().putBoolean("radio-seen-above-24ghz", value).apply()
 
     var useLibusb: Boolean
-        get() = prefs.getBoolean("use-libusb", false)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.USB && prefs.getBoolean("use-libusb", false)
         set(value) = prefs.edit().putBoolean("use-libusb", value).apply()
 
     // Publish the Android Auto RFCOMM record as insecure, so a phone can open it without the link

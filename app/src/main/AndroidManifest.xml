@@ -168,10 +168,8 @@
         </activity>
 
         <!--
-            excludeFromRecents/noHistory/taskAffinity: this is a translucent trampoline the system
-            launches on every USB attach once it is the default handler. Without them it lands in
-            the app's own task and lingers there, so a later attach can be delivered to a stale
-            instance instead of starting a fresh one.
+            OpenDash Auto: no USB_DEVICE_ATTACHED filter. The scooter's USB port is inside the
+            scooter, so no rider plugs a phone in; the activity stays only for upstream code.
         -->
         <activity
             android:name=".app.UsbAttachedActivity"
@@ -181,14 +179,7 @@
             android:launchMode="singleTop"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@style/AppTheme.Translucent">
-            <intent-filter>
-                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
-                android:resource="@xml/usb_device_filter" />
-        </activity>
+            android:theme="@style/AppTheme.Translucent" />
 
 
         <activity
@@ -268,18 +259,6 @@
                     android:scheme="https" />
             </intent-filter>
         </activity>
-
-        <activity-alias
-            android:name=".CarLauncherAlias"
-            android:targetActivity=".main.MainActivity"
-            android:enabled="false"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity-alias>
 
         <activity
             android:name=".main.SettingsActivity"

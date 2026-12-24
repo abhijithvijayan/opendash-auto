@@ -51,7 +51,6 @@ import com.andrerinas.openheadunit.utils.AppLog
 import com.andrerinas.openheadunit.utils.ScreenPower
 import com.andrerinas.openheadunit.utils.AppPermissions
 import com.andrerinas.openheadunit.utils.CarLauncherManager
-import com.andrerinas.openheadunit.utils.OnboardingLauncherPolicy
 import com.andrerinas.openheadunit.utils.ConnectionIssue
 import com.andrerinas.openheadunit.utils.ConnectionIssues
 import com.andrerinas.openheadunit.utils.DisplayTargets
@@ -230,18 +229,9 @@ class MainActivity : BaseActivity() {
         val appSettings = Settings(this)
         requestedOrientation = appSettings.screenOrientation.androidOrientation
 
-        // Sync UsbAttachedActivity and CarLauncher component states with settings.
+        // OpenDash Auto: USB is held off and there is no car launcher alias to sync (ScooterScope).
         lifecycleScope.launch(Dispatchers.IO) {
             Settings.setUsbAttachedActivityEnabled(applicationContext, appSettings.listenForUsbDevices)
-            val launcherStored = appSettings.enableCarLauncher
-            val held = CarLauncherManager.isDefaultLauncher(applicationContext)
-            if (OnboardingLauncherPolicy.syncsAlias(launcherStored, held)) {
-                CarLauncherManager.syncWithSettings(applicationContext, launcherStored)
-            } else {
-                // A granted home role starts this screen and clears the one that asked, before it can store the mode.
-                appSettings.enableCarLauncher = OnboardingLauncherPolicy.launcherModeOnOpen(launcherStored, held)
-                AppLog.i("MainActivity: the app is the home app with launcher mode not stored yet, storing car launcher mode")
-            }
         }
 
         setFullscreen()
