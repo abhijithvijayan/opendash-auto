@@ -231,4 +231,26 @@ class DriverCandidatePolicyTest {
         assertEquals(Verdict.NOT_A_PHONE, DriverCandidatePolicy.offeredVerdict(listOf(Verdict.NOT_A_PHONE)))
         assertEquals(Verdict.NOT_A_PHONE, DriverCandidatePolicy.offeredVerdict(emptyList()))
     }
+
+    @Test
+    fun anIPhoneIsNotDialledForAndroidAuto() {
+        val iap = DriverCandidatePolicy.IAP_UUID
+        assertVerdict(Verdict.NOT_A_PHONE, Reason.IPHONE,
+            classify(listOf(audioGateway, iap), major = DriverCandidatePolicy.MAJOR_PHONE))
+        assertVerdict(Verdict.NOT_A_PHONE, Reason.IPHONE,
+            classify(listOf(audioGateway, iap.uppercase()), major = DriverCandidatePolicy.MAJOR_PHONE, pin = Pin.USER))
+    }
+
+    @Test
+    fun aPhoneWithAndroidAutoStaysAPhoneEvenWithAnIapRecord() {
+        assertVerdict(Verdict.PHONE, Reason.AUDIO_GATEWAY,
+            classify(listOf(audioGateway, DriverCandidatePolicy.IAP_UUID, DriverCandidatePolicy.ANDROID_AUTO_UUID),
+                major = DriverCandidatePolicy.MAJOR_PHONE))
+    }
+
+    @Test
+    fun anAndroidPhoneWithoutIapIsUnchanged() {
+        assertVerdict(Verdict.PHONE, Reason.AUDIO_GATEWAY,
+            classify(listOf(audioGateway), major = DriverCandidatePolicy.MAJOR_PHONE))
+    }
 }
