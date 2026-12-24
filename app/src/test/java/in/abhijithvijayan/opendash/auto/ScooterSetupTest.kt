@@ -2,6 +2,8 @@ package `in`.abhijithvijayan.opendash.auto
 
 import android.app.Application
 import android.content.Context
+import com.andrerinas.openheadunit.connection.wifi.WifiLauncherMode
+import com.andrerinas.openheadunit.connection.wifi.modes.helper.HelperStrategy
 import com.andrerinas.openheadunit.main.HomePrimaryPolicy
 import com.andrerinas.openheadunit.utils.HomeUiHelper
 import com.andrerinas.openheadunit.utils.Settings
@@ -106,6 +108,42 @@ class ScooterSetupTest {
         Settings.syncAutoStartBtMacsToDeviceStorage(context, setOf("AA:BB:CC:DD:EE:FF"))
         assertFalse(Settings.isAutoStartOnBootEnabled(context))
         assertTrue(Settings.getAutoStartBtMacs(context).isEmpty())
+    }
+
+    @Test fun `the scooter's identity, volume buttons and helper route cannot be changed`() {
+        prefs.edit()
+            .putString("vehicle-make", "Tesla")
+            .putString("vehicle-display-name", "My car")
+            .putInt("vehicle-type", 0)
+            .putBoolean("right-hand-drive", true)
+            .putStringSet("vehicle-car-bt-macs", setOf("AA:BB:CC:DD:EE:FF"))
+            .putString("head-unit-make", "Google")
+            .putBoolean("volume-keys-to-phone", false)
+            .putInt("helper-connection-strategy", HelperStrategy.NEARBY_DEVICES.id)
+            .commit()
+        val settings = Settings(context)
+        assertFalse(settings.hasStoredVehicleIdentity())
+        assertEquals("OpenDash", settings.vehicleDisplayName)
+        assertEquals(ScooterDefaults.VEHICLE_TYPE, settings.vehicleType)
+        assertFalse(settings.rightHandDrive)
+        assertTrue(settings.carBluetoothDeviceMacs.isEmpty())
+        assertEquals("OpenDash", settings.headUnitMake)
+        assertEquals("OpenAuto", settings.headUnitModel)
+        assertTrue(settings.volumeKeysToPhone)
+        assertEquals(HelperStrategy.WIFI_DIRECT, settings.helperConnectionStrategy)
+    }
+
+    @Test fun `an older wireless mode and car identity are brought back`() {
+        prefs.edit()
+            .putInt("wifi-connection-mode", WifiLauncherMode.HELPER.id)
+            .putString("vehicle-model", "Model 3")
+            .putString("vehicle-id", "kept-id")
+            .commit()
+        Settings(context).applyScooterSetup()
+        assertEquals(WifiLauncherMode.NATIVE, Settings(context).wifiConnectionMode)
+        assertFalse(prefs.contains("vehicle-model"))
+        // The phone knows the scooter by this id: changing it would make it a new vehicle.
+        assertEquals("kept-id", Settings(context).vehicleId)
     }
 
     @Test fun `a reset applies the scooter setup again`() {

@@ -26,7 +26,25 @@ object ScooterSetup {
         "usb-wireless-dongle",
         "usb-connect-on-plug-in",
         "use-libusb",
+        // Car identity: OpenDash names the scooter (Settings holds these getters to it).
+        "vehicle-display-name",
+        "vehicle-make",
+        "vehicle-model",
+        "vehicle-year",
+        "vehicle-type",
+        "vehicle-car-bt-macs",
+        "right-hand-drive",
+        "head-unit-make",
+        "head-unit-model",
+        "volume-keys-to-phone",
+        // Older forms of the wireless mode, which the getter would turn back into Helper.
+        "wifi-launcher-mode",
+        "native-aa-wireless",
     )
+
+    /** Native: Bluetooth plus Wi-Fi Direct, with the phone's head unit server found by itself. */
+    private const val KEY_WIRELESS_MODE = "wifi-connection-mode"
+    private const val WIRELESS_MODE_NATIVE = 3
 
     /** True when it changed something. */
     fun apply(prefs: SharedPreferences): Boolean {
@@ -40,6 +58,7 @@ object ScooterSetup {
                 .putString("last-connection-usb-device", "")
         }
         DROPPED_KEYS.forEach { edit.remove(it) }
+        edit.putInt(KEY_WIRELESS_MODE, WIRELESS_MODE_NATIVE)
         edit.putInt(KEY_APPLIED, VERSION).apply()
         return true
     }

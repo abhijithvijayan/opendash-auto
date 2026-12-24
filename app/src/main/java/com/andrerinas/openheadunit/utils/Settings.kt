@@ -41,7 +41,6 @@ import com.andrerinas.openheadunit.secondscreen.ms912x.Ms912xWireFormat
 import com.andrerinas.openheadunit.decoder.video.DeviceMemoryProfile
 import com.andrerinas.openheadunit.decoder.audio.AudioRoutingPolicy
 import com.andrerinas.openheadunit.decoder.audio.PlaybackFocusPolicy
-import com.andrerinas.openheadunit.aap.VehicleTypePolicy
 import com.andrerinas.openheadunit.aap.protocol.proto.Control
 import com.andrerinas.openheadunit.app.UsbAttachedActivity
 import com.andrerinas.openheadunit.connection.usb.UsbBlacklistPolicy
@@ -1372,8 +1371,9 @@ class Settings(private val context: Context) {
                 .apply()
         }
 
+    // OpenDash Auto: a scooter has no driving side.
     var rightHandDrive: Boolean
-        get() = prefs.getBoolean("right-hand-drive", false)
+        get() = false
         set(value) { prefs.edit().putBoolean("right-hand-drive", value).apply() }
 
     // Vehicle info settings (sent to phone during Android Auto handshake)
@@ -1381,7 +1381,8 @@ class Settings(private val context: Context) {
         // Cosmetic: the phone shows this in its connection history and on the Android Auto
         // welcome screen. It is not the reported manufacturer, which stays "Google" unless
         // the user picks a real car brand — see the car step in OnboardingActivity.
-        get() = prefs.getString("vehicle-display-name", `in`.abhijithvijayan.opendash.auto.ScooterDefaults.DISPLAY_NAME)!!
+        // OpenDash Auto: always OpenDash's name, whatever an old build or a backup stored.
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterDefaults.DISPLAY_NAME
         set(value) { prefs.edit().putString("vehicle-display-name", value).apply() }
 
     var vehicleMake: String
@@ -1397,15 +1398,16 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putString("vehicle-year", value).apply() }
 
     /** The rider set make, model or year themselves; OpenDash's names for the scooter then stay out. */
-    fun hasStoredVehicleIdentity(): Boolean =
-        prefs.contains("vehicle-make") || prefs.contains("vehicle-model") || prefs.contains("vehicle-year")
+    // OpenDash Auto: never: OpenDash always names the scooter while it is there.
+    fun hasStoredVehicleIdentity(): Boolean = false
 
     var vehicleId: String
         get() = prefs.getString("vehicle-id", "headlessunit-001")!!
         set(value) { prefs.edit().putString("vehicle-id", value).apply() }
 
     var vehicleType: Int
-        get() = VehicleTypePolicy.sanitised(prefs.getInt("vehicle-type", `in`.abhijithvijayan.opendash.auto.ScooterDefaults.VEHICLE_TYPE))
+        // OpenDash Auto: always a two-wheeler.
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterDefaults.VEHICLE_TYPE
         set(value) { prefs.edit().putInt("vehicle-type", value).apply() }
 
     /**
@@ -1415,15 +1417,16 @@ class Settings(private val context: Context) {
      * See CarLinkPolicy.
      */
     var carBluetoothDeviceMacs: Set<String>
-        get() = prefs.getStringSet("vehicle-car-bt-macs", null) ?: emptySet()
+        // OpenDash Auto: never: no car stereo shares a scooter's head unit.
+        get() = emptySet()
         set(value) { prefs.edit().putStringSet("vehicle-car-bt-macs", value).apply() }
 
     var headUnitMake: String
-        get() = prefs.getString("head-unit-make", "Google")!!
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterDefaults.HEAD_UNIT_MAKE
         set(value) { prefs.edit().putString("head-unit-make", value).apply() }
 
     var headUnitModel: String
-        get() = prefs.getString("head-unit-model", "Desktop Head Unit")!!
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterDefaults.HEAD_UNIT_MODEL
         set(value) { prefs.edit().putString("head-unit-model", value).apply() }
 
     var hideBatteryLevel: Boolean
@@ -1808,7 +1811,9 @@ class Settings(private val context: Context) {
     // the stored default, so an unset preference keeps the behaviour every existing install has.
     // Speed-dependent volume sends its steps the same way.
     var volumeKeysToPhone: Boolean
-        get() = prefs.getBoolean("volume-keys-to-phone", false)
+        // OpenDash Auto: always on, so the handlebar buttons reach the phone and three quick presses
+        // skip a track (OlaVolumeReceiver returns early without it).
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterDefaults.VOLUME_KEYS_TO_PHONE
         set(value) { prefs.edit().putBoolean("volume-keys-to-phone", value).apply() }
 
     // Speed-dependent volume from this head unit's GPS; see SpeedVolumePolicy. OFF is the stored
@@ -3170,7 +3175,9 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putInt("wait-for-wifi-timeout", value).apply() }
 
     var helperConnectionStrategy: HelperStrategy
+        // OpenDash Auto: never Google Nearby (no Play Services on the head unit); Wi-Fi Direct instead.
         get() = HelperStrategy.byIdOrDefault(prefs.getInt("helper-connection-strategy", -1))
+            .let { if (it == HelperStrategy.NEARBY_DEVICES) HelperStrategy.WIFI_DIRECT else it }
         set(value) = prefs.edit().putInt("helper-connection-strategy", value.id).apply()
 
     var lastNearbyDeviceName: String
