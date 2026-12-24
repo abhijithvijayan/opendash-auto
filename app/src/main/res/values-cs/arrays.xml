@@ -6,7 +6,7 @@
         <item>Manuální čas</item>
         <item>Světelný senzor</item>
         <item>Jas obrazovky</item>
-        <item>Signál světlometů auta (ILL+)</item>
+        <item>Signál světlometů (ILL+)</item>
         <item>Poloha (podle oblasti)</item>
         <item>Automaticky (Systém)</item>
         <item>System theme signal</item>
@@ -20,7 +20,7 @@
         <item>Manuální čas</item>
         <item>Senzor světla</item>
         <item>Jas obrazovky</item>
-        <item>Signál světlometů auta (ILL+)</item>
+        <item>Signál světlometů (ILL+)</item>
         <item>Poloha (podle oblasti)</item>
         <item>System theme signal</item>
 </string-array>

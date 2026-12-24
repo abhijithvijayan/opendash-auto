@@ -43,7 +43,7 @@ object LogFilesHelper {
             }
 
             if (downloadsDir != null) {
-                val openHeadunitDir = File(downloadsDir, "OpenHeadunitLogs")
+                val openHeadunitDir = File(downloadsDir, "OpenAutoLogs")
                 if (openHeadunitDir.exists() || openHeadunitDir.mkdirs()) {
                     return openHeadunitDir
                 }

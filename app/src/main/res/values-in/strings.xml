@@ -111,7 +111,7 @@
     <string name="perm_notifications_title">Notifikasi</string>
     <string name="perm_notifications_help">Menampilkan notifikasi yang sedang berlangsung saat Android Auto berjalan.</string>
     <string name="perm_overlay_title">Tampilkan di atas apl lain</string>
-    <string name="perm_overlay_help">Mengizinkan aplikasi membuka layar mobil di atas aplikasi lain, termasuk saat aplikasi mulai otomatis.</string>
+    <string name="perm_overlay_help">Mengizinkan aplikasi membuka Android Auto di layar skuter, di atas aplikasi lain.</string>
     <string name="perm_write_settings_title">Ubah setelan sistem</string>
     <string name="perm_write_settings_help">Mengizinkan aplikasi mengaktifkan hotspot secara otomatis untuk koneksi nirkabel.</string>
     <string name="perm_storage_title">Penyimpanan</string>
@@ -308,7 +308,7 @@
     <string name="night_overlay_speed_value">%1$d km/j</string>
     <string name="night_mode">Mode Gelap (Android Auto)</string>
     <string name="night_mode_carplay">Mode Gelap (CarPlay)</string>
-    <string name="night_mode_help">Memilih kapan Android Auto menampilkan tampilan gelap. Aplikasi memberi tahu ponsel siang atau malam, lalu ponsel mengubah layarnya. Auto mengikuti matahari terbit dan terbenam. Car Headlight Signal membaca sinyal ILL+ pada unit yang melaporkannya. Mode lain bekerja seperti pada setelan aplikasi di atas.</string>
+    <string name="night_mode_help">Memilih kapan Android Auto menampilkan tampilan gelap. Aplikasi memberi tahu ponsel siang atau malam, lalu ponsel mengubah layarnya. Auto mengikuti matahari terbit dan terbenam. Headlight Signal membaca sinyal ILL+ jika skuter melaporkannya. Mode lain bekerja seperti pada setelan aplikasi di atas.</string>
     <string name="night_mode_threshold">Ambang Batas Mode Malam</string>
     <string name="enter_threshold_value">Masukkan Nilai Ambang Batas</string>
     <string name="threshold_lux_desc">Nilai lux (0–10000). Di bawah ini = Malam.</string>
@@ -406,11 +406,11 @@
     <string name="reconnection_required_title">Perlu Menghubungkan Ulang</string>
     <string name="reconnection_required_message">Perangkat sedang dalam status menunggu. Silakan cabut dan colokkan kembali kabel USB untuk memulai Android Auto lagi.</string>
 
-    <string name="bluetooth_address_s">Alamat Bluetooth head unit</string>
-    <string name="bluetooth_address_summary">Alamat yang dipakai ponsel untuk mengenali head unit ini.</string>
-    <string name="bluetooth_address_help">Alamat Bluetooth milik head unit ini. Ponsel memakainya untuk mengenali unit ini di setiap mode koneksi. Temukan di Pengaturan, Tentang, Status, atau pada ponsel yang dipasangkan di bawah ikon roda gigi di samping perangkat ini. Biarkan kosong untuk mendeteksi otomatis. Opsi “Pertahankan audio media ponsel lewat USB” mencegah Android Auto mematikan audio media Bluetooth ponsel saat sesi USB. Panggilan telepon mungkin tetap ada di ponsel.</string>
+    <string name="bluetooth_address_s">Alamat Bluetooth skuter</string>
+    <string name="bluetooth_address_summary">Alamat yang dipakai ponsel untuk mengenali skuter ini.</string>
+    <string name="bluetooth_address_help">Alamat Bluetooth milik skuter. Ponsel memakainya untuk mengenali skuter di setiap mode koneksi. Temukan di Pengaturan, Tentang, Status, atau pada ponsel yang dipasangkan di bawah ikon roda gigi di samping perangkat ini. Biarkan kosong untuk mendeteksi otomatis.</string>
     <string name="enter_bluetooth_mac">Masukkan MAC Bluetooth</string>
-    <string name="bluetooth_address_message">Alamat perangkat head unit ini yang digunakan ponsel untuk mengenalinya. Temukan di Pengaturan, Tentang, Status, atau pada ponsel yang dipasangkan di bawah ikon roda gigi di samping perangkat ini. Biarkan kosong untuk mendeteksi secara otomatis.</string>
+    <string name="bluetooth_address_message">Alamat milik skuter yang digunakan ponsel untuk mengenalinya. Temukan di Pengaturan, Tentang, Status, atau pada ponsel yang dipasangkan di bawah ikon roda gigi di samping perangkat ini. Biarkan kosong untuk mendeteksi secara otomatis.</string>
     <string name="invalid_bluetooth_address">Itu bukan alamat Bluetooth yang valid. Masukkan enam pasang digit heksadesimal, seperti 0C:32:3A:2D:5D:4A.</string>
     <string name="reset">Atur Ulang</string>
     <string name="reset_settings">Atur Ulang ke Default</string>
@@ -546,7 +546,7 @@
     <string name="log_source_applog_file">Langsung ke file</string>
     <string name="log_source_help">Logcat merekam baris aplikasi bersama baris sistem. Ini paling membantu dalam laporan bug. Langsung ke file hanya merekam baris milik aplikasi, untuk perangkat yang Logcat-nya tidak merekam apa pun. Aplikasi beralih sendiri ke Langsung ke file saat Logcat tidak merekam apa pun.</string>
     <string name="log_location">Lokasi Penyimpanan Log</string>
-    <string name="log_location_help">Memilih folder untuk file log. Default menyimpannya di penyimpanan aplikasi. Folder Unduhan menaruhnya di folder OpenHeadunitLogs di dalam Unduhan. Mulai Android 10, itu adalah folder Unduhan di penyimpanan aplikasi. Aplikasi bisa meminta izin penyimpanan lebih dulu. Aplikasi menyimpan paling banyak 10 file log.</string>
+    <string name="log_location_help">Memilih folder untuk file log. Default menyimpannya di penyimpanan aplikasi. Folder Unduhan menaruhnya di folder OpenAutoLogs di dalam Unduhan. Mulai Android 10, itu adalah folder Unduhan di penyimpanan aplikasi. Aplikasi bisa meminta izin penyimpanan lebih dulu. Aplikasi menyimpan paling banyak 10 file log.</string>
     <string name="log_location_default">Default (Penyimpanan Aplikasi)</string>
     <string name="log_location_downloads">Folder Unduhan</string>
     <string name="start_log_capture">Mulai Merekam Log</string>
@@ -823,7 +823,7 @@
     <string name="enable_audio_sink_description">Memutar suara Android Auto di unit ini. Matikan agar suara tetap di ponsel, misalnya saat ponsel sudah menyuplai speaker mobil. Unit lalu hanya menampilkan gambar. Panggilan tidak pernah memakai audio ini: panggilan diputar di perangkat bebas genggam Bluetooth yang terhubung ke ponsel (mobil, interkom, atau headset) atau di ponsel itu sendiri.</string>
     <string name="enable_audio_sink_summary">Memutar suara Android Auto di unit ini. Nonaktif: ponsel yang memutar.</string>
     <string name="static_audio_focus">Fokus Audio Statis</string>
-    <string name="static_audio_focus_description">Memberi tahu ponsel bahwa fokus audio selalu dipegang. Ini mencegah suara putus di head unit generik yang melaporkan fokus dengan salah. Ini juga menurunkan volume musik lewat perangkat lunak saat petunjuk suara navigasi. Biarkan nonaktif kecuali suara putus.</string>
+    <string name="static_audio_focus_description">Memberi tahu ponsel bahwa fokus audio selalu dipegang. Ini mencegah suara putus jika skuter melaporkan fokus dengan salah. Ini juga menurunkan volume musik lewat perangkat lunak saat petunjuk suara navigasi. Biarkan nonaktif kecuali suara putus.</string>
     <string name="static_audio_focus_summary">Memberi tahu ponsel bahwa fokus audio selalu dipegang, untuk mencegah suara putus.</string>
     <string name="media_key_routing">Kirim Tombol Media Ke Android Auto</string>
     <string name="media_key_routing_carplay">Kirim Tombol Media Ke CarPlay</string>
@@ -839,12 +839,12 @@
     <string name="speed_volume_off">Nonaktif</string>
     <string name="speed_volume_low">Rendah</string>
     <string name="speed_volume_high">Tinggi</string>
-    <string name="speed_volume_help">Menaikkan volume satu langkah demi satu langkah saat mobil melaju lebih cepat, menggunakan GPS unit ini, dan menurunkannya kembali saat melambat.\n\nNonaktif: Volume tetap seperti yang Anda atur.\n\nRendah: Satu langkah setiap 30 km/jam, hingga 3 langkah.\n\nTinggi: Satu langkah setiap 20 km/jam, hingga 5 langkah.\n\nLangkah dikirim ke ponsel saat Kirim Tombol Volume Ke Ponsel aktif, dan ke volume media unit ini jika tidak.</string>
+    <string name="speed_volume_help">Menaikkan volume satu langkah demi satu langkah saat skuter melaju lebih cepat, menggunakan GPS skuter, dan menurunkannya kembali saat melambat.\n\nNonaktif: Volume tetap seperti yang Anda atur.\n\nRendah: Satu langkah setiap 30 km/jam, hingga 3 langkah.\n\nTinggi: Satu langkah setiap 20 km/jam, hingga 5 langkah.\n\nLangkah dikirim ke ponsel saat Kirim Tombol Volume Ke Ponsel aktif, dan ke volume media skuter jika tidak.</string>
     <string name="playback_focus_mode">Jeda Audio Lain Selama Pemutaran</string>
     <string name="playback_focus_mode_auto">Otomatis</string>
     <string name="playback_focus_mode_always">Selalu</string>
     <string name="playback_focus_mode_never">Tidak Pernah</string>
-    <string name="playback_focus_mode_help">Otomatis: Menjeda pemutar lain di headunit (misalnya radio) saat audio Android Auto diputar. Jika hal itu justru menghentikan pemutaran di ponsel Anda (terjadi saat headunit berfungsi sebagai speaker Bluetooth ponsel), sistem akan berhenti melakukannya dan mengingatnya. Pilih mode ini lagi untuk mencobanya sekali lagi.\n\nSelalu: Selalu menjeda audio lain saat Android Auto diputar. Jika musik Anda berhenti setelah satu atau dua detik setiap kali Bluetooth aktif, beralihlah kembali ke Otomatis.\n\nTidak Pernah: Tidak pernah menyentuh fokus audio sistem. Audio lain di headunit mungkin tetap diputar bersamaan dengan Android Auto.</string>
+    <string name="playback_focus_mode_help">Otomatis: Menjeda pemutar lain di skuter (misalnya musik dasbor) saat audio Android Auto diputar. Jika hal itu justru menghentikan pemutaran di ponsel Anda (terjadi saat skuter berfungsi sebagai speaker Bluetooth ponsel), sistem akan berhenti melakukannya dan mengingatnya. Pilih mode ini lagi untuk mencobanya sekali lagi.\n\nSelalu: Selalu menjeda audio lain saat Android Auto diputar. Jika musik Anda berhenti setelah satu atau dua detik setiap kali Bluetooth aktif, beralihlah kembali ke Otomatis.\n\nTidak Pernah: Tidak pernah menyentuh fokus audio sistem. Audio lain di skuter mungkin tetap diputar bersamaan dengan Android Auto.</string>
     <string name="playback_focus_mode_static_hint">Dengan Fokus Audio Statis aktif, pengaturan ini berlaku sejak ponsel terhubung dan berlangsung sepanjang sesi, bukan hanya saat audio sedang diputar.</string>
     <string name="separate_audio_streams">Pisahkan Aliran Audio</string>
     <string name="separate_audio_streams_description">Berikan saluran Media, Panduan, dan Suara Sistem aliran keluarannya masing-masing alih-alih satu aliran multimedia bersama (mungkin tidak berfungsi optimal pada beberapa perangkat).</string>
@@ -853,14 +853,14 @@
     <!-- Audio stream settings screen -->
     <string name="audio_stream_settings">Aliran Audio</string>
     <string name="audio_stream_settings_description">Pilih aliran sistem tempat setiap saluran Android Auto diputar.</string>
-    <string name="audio_stream_settings_info">Android Auto mengirim audio melalui tiga saluran: Media, Panduan, dan Suara Sistem. Masing-masing diserahkan ke head unit pada satu aliran sistem. Aliran yang Anda pilih menentukan tombol volume yang berlaku dan, pada banyak head unit, apakah amplifier dibunyikan sama sekali. Gunakan tombol speaker untuk mendengar nada uji pada aliran tersebut sebelum menyimpan.</string>
+    <string name="audio_stream_settings_info">Android Auto mengirim audio melalui tiga saluran: Media, Panduan, dan Suara Sistem. Masing-masing diserahkan ke skuter pada satu aliran sistem. Aliran yang Anda pilih menentukan tombol volume yang berlaku dan apakah speaker memutarnya sama sekali. Gunakan tombol speaker untuk mendengar nada uji pada aliran tersebut sebelum menyimpan.</string>
     <string name="audio_routing">Perutean Audio</string>
     <string name="audio_routing_summary">Cara audio Android Auto dan CarPlay diberi label untuk sistem.</string>
     <string name="audio_routing_auto">Otomatis</string>
     <string name="audio_routing_streams">Aliran Android</string>
-    <string name="audio_routing_car">Penggunaan audio mobil (Android Automotive)</string>
-    <string name="audio_routing_help">Otomatis: Penggunaan audio mobil di mobil Android Automotive, aliran Android di head unit lain.\n\nAliran Android: Setiap kanal diputar di aliran yang dipilih di bawah, seperti sebelumnya. Pilih ini jika suara hilang dengan penggunaan audio mobil.\n\nPenggunaan audio mobil: Memberi label suara seperti aplikasi bawaan mobil, sehingga panduan memakai volume navigasi dan mengecilkan musik alih-alih menjedanya. Pilih ini jika head unit Anda merutekan audio dengan cara ini tetapi tidak terdeteksi.</string>
-    <string name="audio_routing_car_hint">Penggunaan audio mobil sedang aktif, jadi pilihan aliran di bawah tidak berlaku.</string>
+    <string name="audio_routing_car">Penggunaan audio (Android Automotive)</string>
+    <string name="audio_routing_help">Otomatis: Penggunaan audio di Android Automotive, aliran Android di tempat lain, termasuk skuter.\n\nAliran Android: Setiap kanal diputar di aliran yang dipilih di bawah, seperti sebelumnya. Pilih ini jika suara hilang dengan penggunaan audio.\n\nPenggunaan audio: Memberi label suara seperti aplikasi bawaan Android Automotive, sehingga panduan memakai volume navigasi dan mengecilkan musik alih-alih menjedanya. Pilih ini jika skuter merutekan audio dengan cara ini tetapi tidak terdeteksi.</string>
+    <string name="audio_routing_car_hint">Penggunaan audio sedang aktif, jadi pilihan aliran di bawah tidak berlaku.</string>
     <string name="audio_channel_media">Media</string>
     <string name="audio_channel_media_description">Pemutaran aplikasi: musik, podcast, radio, dan buku audio. Satu-satunya saluran yang dikirim dalam stereo (48 kHz).</string>
     <string name="audio_channel_media_summary">Pemutaran aplikasi: musik, podcast, radio, buku audio. Stereo, 48 kHz.</string>
@@ -892,7 +892,7 @@
     <string name="audio_stream_vendor_format">%1$s (%2$d)</string>
     <string name="audio_stream_unnamed_format">Aliran %1$d</string>
     <string name="audio_stream_unavailable_format">Aliran %1$d (tidak ada di perangkat ini)</string>
-    <string name="audio_stream_vendor_info">Head unit ini memiliki aliran keluaran yang tidak ada di Android standar, tercantum di bawah ini sesuai nama yang diberikan oleh sistemnya sendiri. Sering kali aliran inilah yang sebenarnya tersambung ke amplifier mobil, jadi ujilah dengan tombol speaker jika saluran tidak bersuara.</string>
+    <string name="audio_stream_vendor_info">Skuter memiliki aliran keluaran yang tidak ada di Android standar, tercantum di bawah ini sesuai nama yang diberikan oleh sistemnya sendiri. Sering kali aliran inilah yang sebenarnya tersambung ke speaker-nya, jadi ujilah dengan tombol speaker jika saluran tidak bersuara.</string>
 
     <!-- Onboarding: audio step -->
     <string name="onb_audio_title">Suara</string>
@@ -955,7 +955,7 @@
     <string name="support">Laporkan masalah</string>
     <string name="support_description">Cari atau laporkan bug di GitHub.</string>
     <string name="support_title">Laporkan masalah</string>
-    <string name="support_help">Jika Anda mengalami bug atau masalah, silakan cari terlebih dahulu di daftar issue GitHub. Jika belum ada yang melaporkannya, buat issue baru dan jelaskan apa yang terjadi, jenis head unit Anda, dan langkah-langkah untuk mereproduksinya.</string>
+    <string name="support_help">Jika Anda mengalami bug atau masalah, silakan cari terlebih dahulu di daftar issue GitHub. Jika belum ada yang melaporkannya, buat issue baru dan jelaskan apa yang terjadi, skuter Anda, dan langkah-langkah untuk mereproduksinya.</string>
     <string name="support_open_issues">Buka halaman issue GitHub</string>
     <string name="support_scan_qr">Atau pindai kode QR ini untuk membuka daftar issue di perangkat lain.</string>
     <string name="support_github_account_warning">Catatan: Anda memerlukan akun GitHub gratis untuk membuat issue.</string>
@@ -966,9 +966,9 @@
     <string name="support_rules_section_required">Wajib</string>
     <string name="support_rules_section_recommend">Rekomendasi (opsional)</string>
     <string name="support_rules_device_title">Sebutkan perangkat Anda</string>
-    <string name="support_rules_device_desc">Versi Android dari perangkat yang memproyeksikan Android Auto (head unit atau layar Anda), serta merek dan modelnya jika Anda mengetahuinya.</string>
+    <string name="support_rules_device_desc">Model dan versi perangkat lunak skuter Anda, serta merek, model, dan versi Android ponsel.</string>
     <string name="support_rules_connection_title">Sebutkan cara Anda terhubung</string>
-    <string name="support_rules_connection_desc">Kabel USB, adaptor nirkabel USB, Wi-Fi Direct, Wi-Fi (headunit server), atau Mode Mandiri. Jika nirkabel, tambahkan model adaptor atau dongle.</string>
+    <string name="support_rules_connection_desc">Wi-Fi Direct, hotspot ponsel Anda (headunit server), atau jaringan Wi-Fi bersama.</string>
     <string name="support_rules_appversion_title">Sertakan versi aplikasi</string>
     <string name="support_rules_appversion_desc">Versi Open Headunit, ditampilkan di layar Tentang.</string>
     <string name="support_rules_logs_title">Lampirkan log, segera setelah masalah terjadi</string>
@@ -1131,7 +1131,7 @@
     <string name="notification_service_running">Open Headunit sedang berjalan</string>
     <string name="boot_loop_paused_title">Pengaktifan nirkabel dijeda</string>
     <string name="boot_loop_paused_generic">Perangkat ini dimulai ulang tiga kali berturut-turut sesaat setelah Open Headunit mengaktifkan nirkabel, jadi nirkabel dinonaktifkan kali ini. USB tetap berfungsi. Buka aplikasi untuk mengaktifkannya kembali.</string>
-    <string name="boot_loop_paused_native_wifi_direct">Perangkat ini dimulai ulang tiga kali berturut-turut sesaat setelah Open Headunit mengaktifkan nirkabel, jadi nirkabel dinonaktifkan kali ini. Pada beberapa head unit, chipset Wi-Fi membuat seluruh sistem mati saat ponsel bergabung ke jaringan Wi-Fi Direct. Coba alihkan mode Android Auto ke hotspot head unit. USB tetap berfungsi.</string>
+    <string name="boot_loop_paused_native_wifi_direct">Layar skuter dimulai ulang tiga kali berturut-turut sesaat setelah Open Headunit mengaktifkan nirkabel, jadi nirkabel dinonaktifkan kali ini. Pada beberapa sistem, chipset Wi-Fi membuat seluruh sistem mati saat ponsel bergabung ke jaringan Wi-Fi Direct. Coba gunakan hotspot ponsel Anda.</string>
     <string name="notification_projection_active">Proyeksi Android Auto aktif</string>
     <string name="shortcut_connect_title">Hubungkan</string>
     <string name="shortcut_connect_desc">Hubungkan otomatis ke ponsel terakhir</string>
@@ -1219,14 +1219,14 @@
     <string name="five_ghz_channel">Saluran 5 GHz</string>
     <string name="five_ghz_channel_auto">Otomatis</string>
     <string name="five_ghz_channel_option">Saluran %1$d (%2$d MHz)</string>
-    <string name="five_ghz_channel_hint">Saluran hanyalah permintaan, bukan jaminan. Banyak unit hanya membuat jaringan pada saluran yang dipilih driver Wi-Fi-nya sendiri, dan aplikasi baru bisa memberi tahu hal itu setelah mencoba. Jika tidak ada saluran 5 GHz yang berfungsi dan ponsel Anda masih tidak melihat jaringan, ubah pita di atas.</string>
+    <string name="five_ghz_channel_hint">Saluran hanyalah permintaan, bukan jaminan. Skuter mungkin hanya membuat jaringan pada saluran yang dipilih driver Wi-Fi-nya sendiri, dan aplikasi baru bisa memberi tahu hal itu setelah mencoba. Jika tidak ada saluran 5 GHz yang berfungsi dan ponsel Anda masih tidak melihat jaringan, ubah pita di atas.</string>
     <string name="wifi_direct_stable_identity">Pertahankan jaringan Wi-Fi Direct yang sama</string>
     <string name="wifi_direct_stable_identity_description">Menggunakan nama jaringan dan kata sandi yang sama setiap kali, sehingga ponsel Anda bergabung kembali ke jaringan yang sudah dikenalnya. Gunakan baris di bawah untuk memperbaruinya.</string>
     <string name="wifi_direct_stable_identity_summary">Memakai ulang satu nama jaringan dan sandi agar ponsel bergabung lagi.</string>
     <string name="wifi_direct_new_identity">Identitas jaringan Wi-Fi Direct baru</string>
-    <string name="wifi_direct_new_identity_help">Pada versi Android ini, sistem yang memilih nama dan kata sandi Wi-Fi Direct. Tombol ini membuat sistem melupakan grup tersimpannya, sehingga memilih nama dan kata sandi baru. Ponsel lalu menyiapkan unit ini lagi lewat Bluetooth, sebagai head unit baru. Gunakan jika ponsel terus mencoba jaringan yang tidak bisa lagi disambungi.</string>
+    <string name="wifi_direct_new_identity_help">Pada versi Android ini, sistem yang memilih nama dan kata sandi Wi-Fi Direct. Tombol ini membuat sistem melupakan grup tersimpannya, sehingga memilih nama dan kata sandi baru. Ponsel lalu menyiapkan skuter lagi lewat Bluetooth, sebagai skuter baru. Gunakan jika ponsel terus mencoba jaringan yang tidak bisa lagi disambungi.</string>
     <string name="wifi_direct_new_identity_none">Dipilih pada koneksi berikutnya</string>
-    <string name="wifi_direct_new_identity_confirm">Memilih nama dan kata sandi baru untuk grup, yang digunakan mulai dari koneksi berikutnya. Ponsel Anda akan disiapkan untuk itu melalui Bluetooth seperti head unit baru. Lakukan ini jika ponsel terus mencoba jaringan yang tidak bisa lagi disambungkan.</string>
+    <string name="wifi_direct_new_identity_confirm">Memilih nama dan kata sandi baru untuk grup, yang digunakan mulai dari koneksi berikutnya. Ponsel Anda akan disiapkan untuk itu melalui Bluetooth seperti skuter baru. Lakukan ini jika ponsel terus mencoba jaringan yang tidak bisa lagi disambungkan.</string>
     <string name="wifi_direct_new_identity_done">Identitas jaringan baru akan digunakan mulai dari koneksi berikutnya.</string>
     <string name="wifi_direct_new_identity_applied">Identitas jaringan baru sedang disiapkan sekarang. Ponsel Anda akan diminta untuk bergabung pada koneksi berikutnya.</string>
     <string name="wifi_direct_stable_identity_description_legacy">Pada versi Android ini, sistem yang memilih nama jaringan dan aplikasi tidak dapat memintanya. Biarkan opsi ini aktif agar ponsel Anda bergabung kembali ke jaringan yang sudah dikenalnya selama sistem masih menyimpannya, dan gunakan baris di bawah untuk memperbaruinya.</string>
@@ -1244,7 +1244,7 @@
     <string name="wifi_direct_group_identity_help">Nama dan kata sandi Wi-Fi Direct yang diterima ponsel untuk bergabung ke unit ini. Biarkan aplikasi memilihnya, atau ketik sendiri. “Pilihkan yang baru untuk saya” membuat aplikasi memilih pasangan baru. Jika Anda mengubah kata sandi, aplikasi juga mengubah nama, karena ponsel tidak bisa bergabung lagi ke jaringan dengan nama sama dan kata sandi baru.</string>
     <string name="wifi_direct_group_identity_auto">Dipilih oleh aplikasi. Ketuk untuk mengatur sendiri.</string>
     <string name="wifi_direct_group_identity_pick_new">Pilihkan yang baru untuk saya</string>
-    <string name="wifi_direct_group_identity_message">Nama dan kata sandi yang diberikan kepada ponsel Anda untuk bergabung dengan head unit ini. Mengubah kata sandi juga mengubah nama, karena ponsel tidak dapat bergabung kembali ke jaringan yang namanya tetap sama namun kata sandinya berbeda.</string>
+    <string name="wifi_direct_group_identity_message">Nama dan kata sandi yang diberikan kepada ponsel Anda untuk bergabung dengan skuter. Mengubah kata sandi juga mengubah nama, karena ponsel tidak dapat bergabung kembali ke jaringan yang namanya tetap sama namun kata sandinya berbeda.</string>
     <string name="wifi_direct_group_identity_name_hint">Nama jaringan</string>
     <string name="wifi_direct_group_identity_passphrase_hint">Kata sandi, 8 hingga 63 karakter</string>
     <string name="wifi_direct_group_identity_invalid_name">Nama itu tidak dapat digunakan. Ketik nama pendek seperti MyCar, atau nama lengkap yang diawali dengan DIRECT- dan dua huruf atau angka, hingga 32 karakter.</string>
@@ -1279,13 +1279,13 @@
 
     <string name="kill_on_disconnect">Tutup aplikasi saat koneksi terputus</string>
     <string name="kill_on_disconnect_description">Tutup aplikasi secara otomatis saat koneksi Android Auto terputus.</string>
-    <string name="kill_on_disconnect_help">Menutup aplikasi saat Android Auto terputus, sehingga unit kembali ke layar bawaannya. Aktifkan jika unit harus menampilkan launcher-nya sendiri setelah setiap perjalanan. Tidak berpengaruh selama aplikasi ini menjadi launcher mobil. Jika Buka kembali saat terhubung ulang, Mulai saat boot, atau Mulai saat layar menyala aktif, aplikasi memperingatkan Anda dulu, karena opsi itu membutuhkan aplikasi tetap terbuka.</string>
+    <string name="kill_on_disconnect_help">Menutup aplikasi saat Android Auto terputus, sehingga skuter kembali ke dasbor. Aktifkan jika dasbor harus kembali setelah setiap perjalanan. Jika Buka kembali saat terhubung ulang, Mulai saat boot, atau Mulai saat layar menyala aktif, aplikasi memperingatkan Anda dulu, karena opsi itu membutuhkan aplikasi tetap terbuka.</string>
     <string name="raise_projection_during_call">Tetap di Android Auto selama panggilan</string>
-    <string name="raise_projection_during_call_description">Saat layar panggilan menutupi Android Auto, fitur ini membawa Android Auto kembali ke depan. Berfungsi di ponsel dalam Mode Mandiri dan di head unit yang menangani panggilan sendiri. Pada head unit FYT dan beberapa head unit lain, fitur ini meminta unit agar tidak menampilkan bilah panggilannya sendiri. Fitur ini mungkin tidak berfungsi di setiap unit atau versi firmware.</string>
+    <string name="raise_projection_during_call_description">Saat layar panggilan menutupi Android Auto, fitur ini membawa Android Auto kembali ke depan. Berfungsi jika skuter menangani panggilan sendiri, dan memintanya agar tidak menampilkan bilah panggilannya sendiri. Fitur ini mungkin tidak berfungsi di setiap skuter atau versi perangkat lunak.</string>
     <string name="raise_projection_during_call_summary">Membawa Android Auto kembali di atas layar panggilan. Mungkin tidak berfungsi di setiap unit.</string>
     <string name="keep_calls_on_phone">Tetap di ponsel saat panggilan</string>
     <string name="keep_calls_on_phone_summary">Panggilan tetap di ponsel selama Android Auto. Suara keluar dari ponsel.</string>
-    <string name="keep_calls_on_phone_description">Selama Android Auto berjalan, panggilan tetap di ponsel. Pada sebagian unit, aplikasi meminta unit mematikan hands-free-nya untuk ponsel. Pada unit lain, aplikasi menahan koneksi hands-free ponsel, sehingga aplikasi telepon Bluetooth milik unit ini tidak dapat memakainya. Panggilan berdering dan diputar di ponsel, dengan mikrofon ponsel, dan layar panggilan unit tidak muncul. Suara panggilan tidak keluar dari speaker mobil. Setelah Android Auto berakhir, unit ini mungkin tidak dapat menerima panggilan sampai ponsel tersambung lagi ke unit. Gunakan ini hanya jika suara panggilan lewat unit ini buruk atau layar panggilannya menutupi Android Auto.</string>
+    <string name="keep_calls_on_phone_description">Selama Android Auto berjalan, panggilan tetap di ponsel. Open Headunit menahan koneksi hands-free ponsel, sehingga aplikasi telepon Bluetooth milik skuter tidak dapat memakainya. Panggilan berdering dan diputar di ponsel, dengan mikrofon ponsel, dan layar panggilan skuter tidak muncul. Suara panggilan tidak keluar dari speaker skuter. Setelah Android Auto berakhir, skuter mungkin tidak dapat menerima panggilan sampai ponsel tersambung lagi ke skuter. Gunakan ini hanya jika suara panggilan lewat skuter buruk atau layar panggilannya menutupi Android Auto.</string>
     <string name="show_over_lock_screen">Tampilkan di atas layar kunci</string>
     <string name="show_over_lock_screen_summary">Peta dan petunjuk arah tetap terlihat saat terkunci. Sentuhan dan tombol tidak berfungsi.</string>
     <string name="show_over_lock_screen_help">Menampilkan gambar Android Auto di atas layar kunci, sehingga peta dan petunjuk arah dapat dibaca tanpa membuka kunci. Selama unit ini terkunci, tidak ada yang diteruskan ke ponsel: sentuhan, tombol, pengontrol putar, dan tombol suara ditahan, dan peta dibawa ke depan. Satu-satunya pengecualian adalah “Gestur saat terkunci”, yang dapat mengirim tombol media untuk trek dan pemutaran. Tekan Kembali untuk membuka kunci dengan PIN, pola, atau sandi; setelah itu semuanya berfungsi seperti biasa. Musik, panggilan, dan asisten suara di ponsel itu sendiri tidak terpengaruh.</string>
@@ -1300,7 +1300,7 @@
     <string name="relock_idle_summary">Mengunci unit ini setelah beberapa waktu tidak digunakan. Tampilan terkunci tetap di layar.</string>
     <string name="relock_idle_help">Unit yang tidak terkunci tetap terbuka selama layarnya menyala, dan proyeksi menjaga layar tetap menyala. Jika waktu diatur di sini, unit mengunci dirinya sendiri setelah proyeksi tidak disentuh dan tidak ada tombol yang ditekan selama waktu tersebut. Layar menjadi gelap sesaat, lalu menampilkan tampilan terkunci lagi. Ini memerlukan izin untuk mematikan layar dan hanya dihitung saat proyeksi berada di depan.</string>
     <string name="kill_on_disconnect_warning_title">Peringatan</string>
-    <string name="kill_on_disconnect_warning">Setelan sambungan ulang berikut bertentangan dengan penutupan aplikasi saat koneksi terputus:\n\n%1$s\n\nSetelan koneksi awal Anda (hubungkan otomatis, mulai otomatis) tetap berfungsi saat head unit menyala. Namun, setelah koneksi pertama terputus, aplikasi langsung ditutup dan tidak mencoba menghubungkan kembali.\n\nCatatan: Beberapa head unit aftermarket tidak pernah mati sepenuhnya. Perangkat itu masuk ke mode hibernasi, seperti ponsel yang layarnya terkunci tetapi tidak pernah benar-benar mati. Jika opsi ini aktif, aplikasi ditutup setelah koneksi pertama terputus dan mungkin tidak terbuka lagi secara otomatis saat mesin dinyalakan berikutnya.\n\nNonaktifkan setelan sambungan ulang di atas?</string>
+    <string name="kill_on_disconnect_warning">Setelan sambungan ulang berikut bertentangan dengan penutupan aplikasi saat koneksi terputus:\n\n%1$s\n\nSetelan koneksi awal Anda (hubungkan otomatis, mulai otomatis) tetap berfungsi saat skuter menyala. Namun, setelah koneksi pertama terputus, aplikasi langsung ditutup dan tidak mencoba menghubungkan kembali.\n\nCatatan: Layar skuter mungkin tidak pernah mati sepenuhnya. Layar bisa tidur, seperti ponsel yang layarnya terkunci tetapi tidak pernah benar-benar mati. Jika opsi ini aktif, aplikasi ditutup setelah koneksi pertama terputus dan mungkin tidak terbuka lagi secara otomatis saat Anda menyalakan skuter berikutnya.\n\nNonaktifkan setelan sambungan ulang di atas?</string>
     <string name="kill_on_disconnect_disable_and_enable">Nonaktifkan dan aktifkan</string>
     <string name="kill_on_disconnect_enable_anyway">Tetap aktifkan</string>
     <string name="kill_on_disconnect_conflicts_disabled">Setelan yang bertentangan telah dinonaktifkan</string>
@@ -1370,10 +1370,10 @@
     <string name="automation_connect_not_a_phone">Perangkat yang dipasangkan itu bukan ponsel.</string>
     <string name="automation_connect_not_paired">Alamat Bluetooth itu belum dipasangkan.</string>
     <string name="automation_connect_live_session">Ponsel lain sudah terhubung.</string>
-    <string name="native_aa_poke_not_running">Bluetooth nirkabel tidak berjalan di head unit ini. Periksa Setelan.</string>
+    <string name="native_aa_poke_not_running">Bluetooth nirkabel tidak berjalan di skuter. Periksa Setelan.</string>
     <string name="not_supported_nativeaa">Nirkabel Asli tampaknya tidak didukung</string>
-    <string name="not_supported_nativeaa_desc">Perangkat Anda mungkin tidak mendukung fitur Bluetooth atau Wi-Fi yang diperlukan untuk Nirkabel Asli. Anda tetap dapat mencobanya, tetapi jika gagal, gunakan mode \"Wireless Helper\" atau \"Otomatis (Headunit Server)\".</string>
-    <string name="external_bt_nativeaa">Nirkabel Asli tidak dapat berfungsi pada head unit ini</string>
+    <string name="not_supported_nativeaa_desc">Skuter mungkin tidak mendukung fitur Bluetooth atau Wi-Fi yang diperlukan untuk Nirkabel Asli. Anda tetap dapat mencobanya, tetapi jika gagal, gunakan mode \"Wireless Helper\" atau \"Otomatis (Headunit Server)\".</string>
+    <string name="external_bt_nativeaa">Nirkabel Asli tidak dapat berfungsi pada skuter ini</string>
     <string name="external_bt_nativeaa_desc">Ponsel Anda disandingkan dengan modul Bluetooth perangkat ini sendiri (%1$s), bukan dengan Bluetooth yang diberikan Android ke aplikasi, sehingga handshake nirkabel tidak akan pernah mencapainya.\n\nAplikasi ini hanya dapat menjangkau modul tersebut melalui layanan ZJ/ZLink, yang tidak dijalankan pada unit ini. Gunakan USB atau mode Wi-Fi sebagai gantinya.</string>
     <string name="external_bt_module_nativeaa">Nirkabel Asli melalui modul ZJ/ZLink</string>
     <string name="external_bt_module_nativeaa_desc">Ponsel Anda disandingkan dengan modul Bluetooth perangkat ini sendiri (%1$s), bukan dengan Bluetooth yang diberikan Android ke aplikasi, sehingga handshake akan dikirim melalui layanan ZJ/ZLink modul tersebut.\n\nEksperimental, dan layanan itulah satu-satunya jalur masuk. Jika ponsel Anda tidak pernah memulai Android Auto, gunakan USB atau mode Wi-Fi.</string>
@@ -1520,7 +1520,7 @@
     <string name="connection_issue_banner_video_link_too_slow">Tautan Wi-Fi terlalu lambat untuk video, jadi aplikasi meminta ponsel paling tinggi 720p pada 30 FPS. Ketuk untuk mengatur resolusi yang lebih rendah sendiri. Jaringan 5 GHz juga membantu.</string>
     <string name="connection_issue_banner_five_ghz_channel_refused">Unit ini tidak mau memakai saluran 5 GHz yang Anda pilih dan memilih saluran yang tidak terlihat oleh sebagian ponsel. Ketuk untuk beralih Wi-Fi Direct ke 2,4 GHz, yang berfungsi di mana saja.</string>
     <string name="connection_issue_banner_headunit_server_deaf">Server head unit Android Auto di ponsel Anda berhenti merespons. Di ponsel, hentikan lalu mulai lagi di setelan pengembang Android Auto.</string>
-    <string name="connection_issue_banner_aa_projection_role">Android Auto di perangkat ini tidak memiliki peran proyeksi mobil yang dibutuhkan Android 13 ke atas, sehingga berhenti saat Mode Mandiri terhubung. Mode Mandiri hanya berfungsi jika Android Auto adalah aplikasi sistem dengan peran ini.</string>
+    <string name="connection_issue_banner_aa_projection_role">Android Auto di perangkat ini tidak memiliki peran proyeksi yang dibutuhkan Android 13 ke atas, sehingga berhenti saat Mode Mandiri terhubung. Mode Mandiri hanya berfungsi jika Android Auto adalah aplikasi sistem dengan peran ini.</string>
     <string name="connection_issue_banner_stale_endpoint">Ponsel Anda mencoba alamat jaringan lama untuk unit ini. Jika tidak terhubung, lupakan unit ini di Android Auto pada ponsel Anda, lalu hubungkan lagi.</string>
     <string name="connection_issue_banner_hands_free_held">Perangkat lain sedang memakai koneksi hands-free unit ini, yang dibutuhkan Android Auto. Putuskan perangkat itu, lalu unit ini akan mencoba lagi.</string>
     <string name="connection_issue_banner_hands_free_record_refused">Bluetooth unit ini menolak penyiapan hands-free yang dibutuhkan Android Auto, sehingga mode nirkabel mungkin tidak dapat dimulai. Kabel atau mode nirkabel lain tidak memerlukannya.</string>
@@ -1580,7 +1580,7 @@
     <string name="native_aa_setup_qr_no_credentials">Nama jaringan atau kata sandi unit ini belum diketahui. Aktifkan hotspot, atau masukkan secara manual di atas.</string>
     <string name="native_aa_setup_qr_no_bssid">Alamat Wi-Fi (BSSID) unit ini tidak dapat dibaca. Android Auto menolak jaringan yang tidak dapat dikunci ke satu BSSID.</string>
     <string name="native_aa_setup_qr_no_address">Alamat unit ini pada jaringan tersebut belum diketahui.</string>
-    <string name="native_aa_setup_qr_no_bluetooth">Alamat Bluetooth unit ini tidak dapat dibaca, padahal ponsel membutuhkannya untuk mengenali head unit ini nanti. Masukkan di bawah Koneksi nirkabel. Alamat ini tampil di ponsel yang telah disandingkan, di bawah ikon roda gigi di samping perangkat ini.</string>
+    <string name="native_aa_setup_qr_no_bluetooth">Alamat Bluetooth skuter tidak dapat dibaca, padahal ponsel membutuhkannya untuk mengenali skuter nanti. Masukkan di bawah Koneksi nirkabel. Alamat ini tampil di ponsel yang telah disandingkan, di bawah ikon roda gigi di samping perangkat ini.</string>
     <string name="native_aa_setup_qr_dongle">Nama Bluetooth unit ini terbaca sebagai dongle nirkabel, yang diperlakukan ponsel sebagai jenis perangkat berbeda. Ganti nama Bluetooth pada unit ini dan coba lagi.</string>
 
     <!-- QR Code Generator -->
@@ -1742,13 +1742,13 @@
     <string name="native_driver_selection_timeout">Hitung Mundur Hubungkan Otomatis</string>
     <string name="native_driver_selection_timeout_help">Pada Otomatis, saat daftar driver terbuka, daftar menghitung mundur lalu tersambung ke ponsel yang paling mungkin. Ini mengatur hitungan mundurnya, dari 3 hingga 30 detik. Ketuk sebuah ponsel sebelum waktu habis untuk memilihnya sendiri. Selalu Tanya tidak memakai hitung mundur.</string>
     <string name="switch_driver">Ganti Ponsel</string>
-    <string name="driver_device_connected">Di dalam kendaraan / Terhubung</string>
+    <string name="driver_device_connected">Di skuter / Terhubung</string>
     <string name="driver_device_paired">Disandingkan</string>
     <string name="driver_device_disconnected">Tidak terhubung, akan diaktifkan</string>
     <string name="driver_device_preferred">Pilihan</string>
     <string name="driver_device_last_used">Terakhir Terhubung</string>
     <string name="driver_selection_auto_in">Menghubungkan otomatis ke %2$s dalam %1$d dtk...</string>
-    <string name="driver_selection_dialog_title">Pilih Ponsel Pengemudi</string>
+    <string name="driver_selection_dialog_title">Pilih Ponsel Pengendara</string>
     <string name="connecting_driver">Memulai Android Auto dengan %s</string>
     <string name="connecting_driver_carplay">Memulai CarPlay dengan %s</string>
     <string name="connecting_driver_disconnected">%s tidak terhubung, sedang diaktifkan...</string>
@@ -1943,16 +1943,16 @@
     <string name="auto_restart_wifi_root_granted">Akses root diberikan. Wi-Fi akan dimulai ulang otomatis jika Wi-Fi Direct macet.</string>
     <string name="auto_restart_wifi_title">Mulai ulang Wi-Fi saat Wi-Fi Direct macet</string>
     <string name="auto_restart_wifi_unavailable">Unit ini tidak punya root atau ADB lokal, jadi banner akan menawarkan mulai ulang Wi-Fi dengan satu ketukan.</string>
-    <string name="bt_manufacturer_devices_android_unavailable">Head unit menyimpan perangkat ini di daftar Bluetooth miliknya sendiri:\n\n%1$s\n\nDaftar Bluetooth Android saat ini tidak tersedia. Daftar tersimpan ini saja tidak dapat dipakai untuk pemicu Bluetooth Android atau membangunkan ponsel. Daftar ini juga tidak menunjukkan apakah perangkat tersambung atau apakah koneksi Android Auto tersedia.</string>
-    <string name="bt_manufacturer_devices_message">Head unit menyimpan perangkat ini di daftar Bluetooth miliknya sendiri:\n\n%1$s\n\nAndroid tidak menampilkannya sebagai perangkat terpasang. Perangkat ini tidak dapat dipilih di sini untuk pemicu Bluetooth Android atau membangunkan ponsel. Daftar tersimpan ini tidak menunjukkan apakah perangkat tersambung atau apakah koneksi Android Auto tersedia.</string>
-    <string name="bt_manufacturer_devices_title">Perangkat yang dipasangkan lewat head unit</string>
+    <string name="bt_manufacturer_devices_android_unavailable">Skuter menyimpan perangkat ini di daftar Bluetooth miliknya sendiri:\n\n%1$s\n\nDaftar Bluetooth Android saat ini tidak tersedia. Daftar tersimpan ini saja tidak dapat dipakai untuk pemicu Bluetooth Android atau membangunkan ponsel. Daftar ini juga tidak menunjukkan apakah perangkat tersambung atau apakah koneksi Android Auto tersedia.</string>
+    <string name="bt_manufacturer_devices_message">Skuter menyimpan perangkat ini di daftar Bluetooth miliknya sendiri:\n\n%1$s\n\nAndroid tidak menampilkannya sebagai perangkat terpasang. Perangkat ini tidak dapat dipilih di sini untuk pemicu Bluetooth Android atau membangunkan ponsel. Daftar tersimpan ini tidak menunjukkan apakah perangkat tersambung atau apakah koneksi Android Auto tersedia.</string>
+    <string name="bt_manufacturer_devices_title">Perangkat yang dipasangkan lewat skuter</string>
     <string name="connection_issue_banner_wifi_direct_stuck">Wi-Fi Direct di unit ini macet dan hanya bisa dibebaskan dengan memulai ulang Wi-Fi. Ketuk untuk memulai ulang Wi-Fi.</string>
     <string name="hct_aa_bluetooth_busy">Bluetooth sedang sibuk. Android Auto tidak akan memulai ulang panggilan atau koneksi yang sedang aktif.</string>
-    <string name="hct_aa_handoff_unavailable">Head unit belum menyediakan koneksi Android Auto. Open Headunit telah menghentikan percobaan ini.</string>
-    <string name="hct_aa_no_paired_phone">Tidak ada ponsel tersimpan di daftar Bluetooth head unit. Pasangkan ponsel Anda lewat aplikasi Bluetooth head unit, lalu pilih di sini.</string>
+    <string name="hct_aa_handoff_unavailable">Skuter belum menyediakan koneksi Android Auto. Open Headunit telah menghentikan percobaan ini.</string>
+    <string name="hct_aa_no_paired_phone">Tidak ada ponsel tersimpan di daftar Bluetooth skuter. Pasangkan ponsel Anda di pengaturan Bluetooth skuter, lalu pilih di sini.</string>
     <string name="hct_aa_selection_pending">Koneksi ponsel sebelumnya masih diproses. Pilihan ini belum menggantikannya.</string>
-    <string name="hct_aa_waiting_existing_bluetooth">Bluetooth sudah tersambung. Menunggu head unit membuka Android Auto; koneksi yang ada tidak akan dimulai ulang.</string>
-    <string name="hct_aa_wake_unconfirmed">Head unit belum menyelesaikan koneksi Android Auto. Pilih ponsel lagi untuk mencoba kembali, atau sambungkan ulang dari pengaturan Bluetooth ponsel. Open Headunit masih menunggu Android Auto.</string>
+    <string name="hct_aa_waiting_existing_bluetooth">Bluetooth sudah tersambung. Menunggu skuter membuka Android Auto; koneksi yang ada tidak akan dimulai ulang.</string>
+    <string name="hct_aa_wake_unconfirmed">Skuter belum menyelesaikan koneksi Android Auto. Pilih ponsel lagi untuk mencoba kembali, atau sambungkan ulang dari pengaturan Bluetooth ponsel. Open Headunit masih menunggu Android Auto.</string>
     <string name="wifi_restart_failed">Tidak dapat memulai ulang Wi-Fi. Matikan lalu nyalakan di sini.</string>
     <string name="wifi_restart_running">Memulai ulang Wi-Fi…</string>
     <string name="hct_aa_wake_not_sent">Status koneksi berubah, sehingga penyambungan ulang ponsel tidak dimulai. Coba lagi setelah aktivitas koneksi saat ini selesai.</string>

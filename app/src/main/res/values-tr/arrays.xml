@@ -6,7 +6,7 @@
         <item>Manuel Saat</item>
         <item>Işık Sensörü</item>
         <item>Ekran Parlaklığı</item>
-        <item>Araç farı sinyali (ILL+)</item>
+        <item>Far sinyali (ILL+)</item>
         <item>Konum (bölgeye göre)</item>
         <item>Otomatik (Sistem)</item>
         <item>System theme signal</item>
@@ -20,7 +20,7 @@
         <item>Manuel Saat</item>
         <item>Işık Sensörü</item>
         <item>Ekran Parlaklığı</item>
-        <item>Araç farı sinyali (ILL+)</item>
+        <item>Far sinyali (ILL+)</item>
         <item>Konum (bölgeye göre)</item>
         <item>System theme signal</item>
 </string-array>

@@ -6,7 +6,7 @@
         <item>Ora manuală</item>
         <item>Senzor de lumină</item>
         <item>Luminozitate ecran</item>
-        <item>Semnal faruri auto (ILL+)</item>
+        <item>Semnal faruri (ILL+)</item>
         <item>Locație (după zonă)</item>
         <item>Automat (Sistem)</item>
         <item>System theme signal</item>
@@ -20,7 +20,7 @@
         <item>Ora manuală</item>
         <item>Senzor de lumină</item>
         <item>Luminozitatea ecranului</item>
-        <item>Semnal faruri auto (ILL+)</item>
+        <item>Semnal faruri (ILL+)</item>
         <item>Locație (după zonă)</item>
         <item>System theme signal</item>
 </string-array>

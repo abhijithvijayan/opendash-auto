@@ -112,7 +112,7 @@
     <string name="perm_notifications_title">Notificações</string>
     <string name="perm_notifications_help">Apresenta a notificação contínua enquanto o Android Auto estiver em execução.</string>
     <string name="perm_overlay_title">Sobrepor a outras aplicações</string>
-    <string name="perm_overlay_help">Permite que a aplicação abra o ecrã do carro sobre outras aplicações, incluindo quando arranca automaticamente.</string>
+    <string name="perm_overlay_help">Permite que a aplicação abra o Android Auto no ecrã da scooter sobre outras aplicações.</string>
     <string name="perm_write_settings_title">Modificar definições do sistema</string>
     <string name="perm_write_settings_help">Permite que a aplicação ative a zona Wi-Fi automaticamente para ligações sem fios.</string>
     <string name="perm_storage_title">Armazenamento</string>
@@ -309,7 +309,7 @@
     <string name="night_overlay_speed_value">%1$d km/h</string>
     <string name="night_mode">Modo escuro (Android Auto)</string>
     <string name="night_mode_carplay">Modo escuro (CarPlay)</string>
-    <string name="night_mode_help">Escolhe quando o Android Auto mostra o aspeto escuro. A aplicação diz ao telemóvel se é dia ou noite, e o telemóvel muda os seus ecrãs. Auto segue o nascer e o pôr do sol. Car Headlight Signal lê o sinal ILL+ nas unidades que o indicam. Os outros modos funcionam como na definição da aplicação acima.</string>
+    <string name="night_mode_help">Escolhe quando o Android Auto mostra o aspeto escuro. A aplicação diz ao telemóvel se é dia ou noite, e o telemóvel muda os seus ecrãs. Auto segue o nascer e o pôr do sol. Headlight Signal lê o sinal ILL+ quando a scooter o indica. Os outros modos funcionam como na definição da aplicação acima.</string>
     <string name="night_mode_threshold">Limite do modo noturno</string>
     <string name="enter_threshold_value">Introduzir valor limite</string>
     <string name="threshold_lux_desc">Valor Lux (0–10000). Abaixo disto = Noite.</string>
@@ -407,11 +407,11 @@
     <string name="reconnection_required_title">Nova ligação necessária</string>
     <string name="reconnection_required_message">O dispositivo está em estado de espera. Desligue e volte a ligar o cabo USB para iniciar o Android Auto novamente.</string>
 
-    <string name="bluetooth_address_s">Endereço Bluetooth da unidade</string>
-    <string name="bluetooth_address_summary">O endereço pelo qual o telemóvel reconhece esta unidade.</string>
-    <string name="bluetooth_address_help">O endereço Bluetooth da própria unidade. O telemóvel usa-o para reconhecer a unidade, em todos os modos de ligação. Encontre-o em Definições, Acerca de, Estado, ou no telemóvel emparelhado, junto à roda dentada ao lado deste dispositivo. Deixe em branco para detetar automaticamente. A opção “Manter o áudio multimédia do telemóvel por USB” impede o Android Auto de desativar o áudio multimédia Bluetooth do telemóvel numa sessão USB. As chamadas podem então ficar no telemóvel.</string>
+    <string name="bluetooth_address_s">Endereço Bluetooth da scooter</string>
+    <string name="bluetooth_address_summary">O endereço pelo qual o telemóvel reconhece esta scooter.</string>
+    <string name="bluetooth_address_help">O endereço Bluetooth da própria scooter. O telemóvel usa-o para reconhecer a scooter, em todos os modos de ligação. Encontre-o em Definições, Acerca de, Estado, ou no telemóvel emparelhado, junto à roda dentada ao lado deste dispositivo. Deixe em branco para detetar automaticamente.</string>
     <string name="enter_bluetooth_mac">Introduzir MAC de Bluetooth</string>
-    <string name="bluetooth_address_message">O endereço desta unidade, que o telemóvel utiliza para a reconhecer. Encontre-o em Definições, Acerca de, Estado, ou no telemóvel emparelhado, junto à roda dentada ao lado deste dispositivo. Deixe em branco para detetar automaticamente.</string>
+    <string name="bluetooth_address_message">O endereço da própria scooter, que o telemóvel utiliza para a reconhecer. Encontre-o em Definições, Acerca de, Estado, ou no telemóvel emparelhado, junto à roda dentada ao lado deste dispositivo. Deixe em branco para detetar automaticamente.</string>
     <string name="invalid_bluetooth_address">Esse não é um endereço Bluetooth válido. Introduza seis pares de dígitos hexadecimais, como 0C:32:3A:2D:5D:4A.</string>
     <string name="reset">Repor</string>
     <string name="reset_settings">Repor predefinições</string>
@@ -547,7 +547,7 @@
     <string name="log_source_applog_file">Direto para ficheiro</string>
     <string name="log_source_help">O Logcat regista as linhas da app em conjunto com as do sistema. Ajuda mais num relatório de erro. Direto para ficheiro regista apenas as linhas da própria app, para dispositivos em que o Logcat não regista nada. A app muda sozinha para Direto para ficheiro quando o Logcat não regista nada.</string>
     <string name="log_location">Local dos registos</string>
-    <string name="log_location_help">Escolhe a pasta dos ficheiros de registo. Predefinição guarda-os no armazenamento da aplicação. Pasta de transferências coloca-os numa pasta OpenHeadunitLogs dentro de Transferências. No Android 10 ou posterior, é a pasta de transferências no armazenamento da aplicação. A aplicação pode pedir antes a permissão de armazenamento. A aplicação guarda no máximo 10 ficheiros de registo.</string>
+    <string name="log_location_help">Escolhe a pasta dos ficheiros de registo. Predefinição guarda-os no armazenamento da aplicação. Pasta de transferências coloca-os numa pasta OpenAutoLogs dentro de Transferências. No Android 10 ou posterior, é a pasta de transferências no armazenamento da aplicação. A aplicação pode pedir antes a permissão de armazenamento. A aplicação guarda no máximo 10 ficheiros de registo.</string>
     <string name="log_location_default">Predefinição (Armazenamento da app)</string>
     <string name="log_location_downloads">Pasta de transferências</string>
     <string name="start_log_capture">Iniciar captura de registos</string>
@@ -824,7 +824,7 @@
     <string name="enable_audio_sink_description">Reproduz o som do Android Auto nesta unidade. Desative para manter o som no telemóvel, por exemplo quando o telemóvel já alimenta as colunas do carro. A unidade mostra então só a imagem. As chamadas nunca usam este áudio: tocam no dispositivo de mãos livres Bluetooth ligado ao telemóvel (carro, intercomunicador ou auricular) ou no próprio telemóvel.</string>
     <string name="enable_audio_sink_summary">Reproduz o som do Android Auto nesta unidade. Desativado: o telemóvel reproduz.</string>
     <string name="static_audio_focus">Foco de áudio estático</string>
-    <string name="static_audio_focus_description">Informa o telemóvel de que o foco de áudio está sempre retido. Isto evita quebras de som em unidades genéricas que comunicam mal o foco. Também baixa o volume da música por software durante as indicações de voz da navegação. Deixe desativado, a menos que o som falhe.</string>
+    <string name="static_audio_focus_description">Informa o telemóvel de que o foco de áudio está sempre retido. Isto evita quebras de som quando a scooter comunica mal o foco. Também baixa o volume da música por software durante as indicações de voz da navegação. Deixe desativado, a menos que o som falhe.</string>
     <string name="static_audio_focus_summary">Informa o telemóvel de que o foco de áudio está sempre retido, para evitar perdas de áudio.</string>
     <string name="media_key_routing">Enviar botões multimédia para o Android Auto</string>
     <string name="media_key_routing_carplay">Enviar botões multimédia para o CarPlay</string>
@@ -840,12 +840,12 @@
     <string name="speed_volume_off">Desativado</string>
     <string name="speed_volume_low">Baixo</string>
     <string name="speed_volume_high">Alto</string>
-    <string name="speed_volume_help">Aumenta o volume um passo de cada vez à medida que o carro acelera, através do GPS desta unidade, e retira esses passos quando abranda.\n\nDesativado: O volume fica onde o definiu.\n\nBaixo: Um passo a cada 30 km/h, até 3 passos.\n\nAlto: Um passo a cada 20 km/h, até 5 passos.\n\nOs passos vão para o telemóvel quando Enviar botões de volume para o telemóvel está ativado e, caso contrário, para o volume multimédia desta unidade.</string>
+    <string name="speed_volume_help">Aumenta o volume um passo de cada vez à medida que a scooter acelera, através do GPS da scooter, e retira esses passos quando abranda.\n\nDesativado: O volume fica onde o definiu.\n\nBaixo: Um passo a cada 30 km/h, até 3 passos.\n\nAlto: Um passo a cada 20 km/h, até 5 passos.\n\nOs passos vão para o telemóvel quando Enviar botões de volume para o telemóvel está ativado e, caso contrário, para o volume multimédia da scooter.</string>
     <string name="playback_focus_mode">Pausar outro áudio durante a reprodução</string>
     <string name="playback_focus_mode_auto">Automático</string>
     <string name="playback_focus_mode_always">Sempre</string>
     <string name="playback_focus_mode_never">Nunca</string>
-    <string name="playback_focus_mode_help">Automático: Pausa outro leitor na unidade (por exemplo, o rádio) enquanto o áudio do Android Auto é reproduzido. Se isso acabar por parar a reprodução do próprio telemóvel, o que acontece quando a unidade é a coluna Bluetooth do telemóvel, deixa de o fazer e memoriza-o. Escolha este modo novamente para tentar outra vez.\n\nSempre: Pausa sempre outro áudio enquanto o Android Auto é reproduzido. Se a música parar ao fim de um ou dois segundos quando o Bluetooth está ativo, volte ao modo Automático.\n\nNunca: Nunca mexe no foco de áudio do sistema. Outro áudio na unidade pode continuar a tocar por cima do Android Auto.</string>
+    <string name="playback_focus_mode_help">Automático: Pausa outro leitor na scooter (por exemplo, a música do painel) enquanto o áudio do Android Auto é reproduzido. Se isso acabar por parar a reprodução do próprio telemóvel, o que acontece quando a scooter é a coluna Bluetooth do telemóvel, deixa de o fazer e memoriza-o. Escolha este modo novamente para tentar outra vez.\n\nSempre: Pausa sempre outro áudio enquanto o Android Auto é reproduzido. Se a música parar ao fim de um ou dois segundos quando o Bluetooth está ativo, volte ao modo Automático.\n\nNunca: Nunca mexe no foco de áudio do sistema. Outro áudio na scooter pode continuar a tocar por cima do Android Auto.</string>
     <string name="playback_focus_mode_static_hint">Com o Foco de áudio estático ativo, isto aplica-se a partir do momento em que o telemóvel se liga e dura toda a sessão.</string>
     <string name="separate_audio_streams">Separar fluxos de áudio</string>
     <string name="separate_audio_streams_description">Atribui aos canais Multimédia, Orientação e Sons do sistema os seus próprios fluxos de saída, em vez de um fluxo multimédia partilhado (pode não funcionar corretamente em alguns dispositivos).</string>
@@ -854,14 +854,14 @@
     <!-- Audio stream settings screen -->
     <string name="audio_stream_settings">Fluxos de áudio</string>
     <string name="audio_stream_settings_description">Escolha o fluxo do sistema onde cada canal do Android Auto é reproduzido.</string>
-    <string name="audio_stream_settings_info">O Android Auto envia áudio em três canais: Multimédia, Orientação e Sons do sistema. Cada um é entregue à unidade num fluxo do sistema. O fluxo escolhido determina a tecla de volume que o controla e, em muitas unidades, se o amplificador ativa o som para esse canal. Utilize o botão do altifalante para ouvir um tom de teste no fluxo antes de guardar.</string>
+    <string name="audio_stream_settings_info">O Android Auto envia áudio em três canais: Multimédia, Orientação e Sons do sistema. Cada um é entregue à scooter num fluxo do sistema. O fluxo escolhido determina a tecla de volume que o controla e se o altifalante chega a reproduzi-lo. Utilize o botão do altifalante para ouvir um tom de teste no fluxo antes de guardar.</string>
     <string name="audio_routing">Encaminhamento de áudio</string>
     <string name="audio_routing_summary">Como o áudio do Android Auto e do CarPlay é identificado para o sistema.</string>
     <string name="audio_routing_auto">Automático</string>
     <string name="audio_routing_streams">Fluxos do Android</string>
-    <string name="audio_routing_car">Utilizações de áudio do carro (Android Automotive)</string>
-    <string name="audio_routing_help">Automático: utilizações de áudio do carro num carro com Android Automotive, fluxos do Android em qualquer outra unidade.\n\nFluxos do Android: cada canal toca no fluxo escolhido abaixo, como antes. Escolha esta opção se o som desaparecer com as utilizações de áudio do carro.\n\nUtilizações de áudio do carro: identifica o som como as apps integradas do carro, para que as indicações usem o volume de navegação e baixem a música em vez de a pausar. Escolha esta opção se a sua unidade encaminha o áudio assim, mas não é detetada.</string>
-    <string name="audio_routing_car_hint">As utilizações de áudio do carro estão ativas, por isso as opções de fluxo abaixo não se aplicam.</string>
+    <string name="audio_routing_car">Utilizações de áudio (Android Automotive)</string>
+    <string name="audio_routing_help">Automático: utilizações de áudio no Android Automotive, fluxos do Android em todos os outros casos, incluindo a scooter.\n\nFluxos do Android: cada canal toca no fluxo escolhido abaixo, como antes. Escolha esta opção se o som desaparecer com as utilizações de áudio.\n\nUtilizações de áudio: identifica o som como as apps integradas do Android Automotive, para que as indicações usem o volume de navegação e baixem a música em vez de a pausar. Escolha esta opção se a scooter encaminha o áudio assim, mas não é detetada.</string>
+    <string name="audio_routing_car_hint">As utilizações de áudio estão ativas, por isso as opções de fluxo abaixo não se aplicam.</string>
     <string name="audio_channel_media">Multimédia</string>
     <string name="audio_channel_media_description">Reprodução de aplicações: música, podcasts, rádio e audiolivros. O único canal enviado em estéreo (48 kHz).</string>
     <string name="audio_channel_media_summary">Reprodução de aplicações: música, podcasts, rádio, audiolivros. Estéreo, 48 kHz.</string>
@@ -893,7 +893,7 @@
     <string name="audio_stream_vendor_format">%1$s (%2$d)</string>
     <string name="audio_stream_unnamed_format">Fluxo %1$d</string>
     <string name="audio_stream_unavailable_format">Fluxo %1$d (não existe neste dispositivo)</string>
-    <string name="audio_stream_vendor_info">Esta unidade tem fluxos de saída que o Android padrão não tem, apresentados abaixo com os nomes que o próprio sistema lhes dá. Muitas vezes, o amplificador do carro está ligado a estes fluxos. Se um canal ficar sem som, experimente-os com o botão do altifalante.</string>
+    <string name="audio_stream_vendor_info">A scooter tem fluxos de saída que o Android padrão não tem, apresentados abaixo com os nomes que o próprio sistema lhes dá. Muitas vezes, o altifalante está ligado a estes fluxos. Se um canal ficar sem som, experimente-os com o botão do altifalante.</string>
 
     <!-- Onboarding: audio step -->
     <string name="onb_audio_title">Áudio</string>
@@ -955,7 +955,7 @@
     <string name="support">Comunicar um problema</string>
     <string name="support_description">Pesquisar ou comunicar erros no GitHub.</string>
     <string name="support_title">Comunicar um problema</string>
-    <string name="support_help">Se encontrar um erro ou um problema, procure primeiro na lista de problemas (issues) do GitHub. Se ninguém o tiver comunicado, abra um novo problema e descreva o que acontece, a sua unidade e os passos para o reproduzir.</string>
+    <string name="support_help">Se encontrar um erro ou um problema, procure primeiro na lista de problemas (issues) do GitHub. Se ninguém o tiver comunicado, abra um novo problema e descreva o que acontece, a sua scooter e os passos para o reproduzir.</string>
     <string name="support_open_issues">Abrir a página de problemas do GitHub</string>
     <string name="support_scan_qr">Ou leia este código QR para abrir a lista de problemas noutro dispositivo.</string>
     <string name="support_github_account_warning">Nota: precisa de uma conta gratuita do GitHub para criar um problema.</string>
@@ -966,9 +966,9 @@
     <string name="support_rules_section_required">Obrigatório</string>
     <string name="support_rules_section_recommend">Recomendações (opcional)</string>
     <string name="support_rules_device_title">Indique o dispositivo que executa a aplicação</string>
-    <string name="support_rules_device_desc">A versão do Android do dispositivo que projeta o Android Auto (a sua unidade ou ecrã), e a sua marca e modelo, se os souber.</string>
+    <string name="support_rules_device_desc">O modelo e a versão de software da sua scooter, e a marca, o modelo e a versão do Android do telemóvel.</string>
     <string name="support_rules_connection_title">Indique como se liga</string>
-    <string name="support_rules_connection_desc">Cabo USB, adaptador sem fios USB, Wi-Fi Direct, Wi-Fi (servidor da unidade) ou Modo Próprio. Se for sem fios, adicione o modelo do adaptador.</string>
+    <string name="support_rules_connection_desc">Wi-Fi Direct, o hotspot do seu telemóvel (servidor da unidade) ou uma rede Wi-Fi partilhada.</string>
     <string name="support_rules_appversion_title">Inclua a versão da aplicação</string>
     <string name="support_rules_appversion_desc">A versão do Open Headunit, apresentada no ecrã Acerca de.</string>
     <string name="support_rules_logs_title">Anexe registos logo após a ocorrência</string>
@@ -1131,7 +1131,7 @@
     <string name="notification_service_running">O Open Headunit está em execução</string>
     <string name="boot_loop_paused_title">Arranque sem fios pausado</string>
     <string name="boot_loop_paused_generic">Este dispositivo reiniciou três vezes seguidas pouco depois de o Open Headunit iniciar o modo sem fios, pelo que o modo sem fios ficou desativado desta vez. O USB continua a funcionar. Abra a aplicação para o reativar.</string>
-    <string name="boot_loop_paused_native_wifi_direct">Este dispositivo reiniciou três vezes seguidas pouco depois de o Open Headunit iniciar o modo sem fios, pelo que o modo sem fios ficou desativado desta vez. Em algumas unidades, o chip Wi-Fi bloqueia todo o sistema quando um telemóvel se liga a uma rede Wi-Fi Direct. Experimente mudar o modo do Android Auto para o hotspot da unidade. O USB continua a funcionar.</string>
+    <string name="boot_loop_paused_native_wifi_direct">O ecrã da scooter reiniciou três vezes seguidas pouco depois de o OpenAuto iniciar o modo sem fios, pelo que o modo sem fios ficou desativado desta vez. Em alguns sistemas, o chip Wi-Fi bloqueia todo o sistema quando um telemóvel se liga a uma rede Wi-Fi Direct. Experimente antes o hotspot do seu telemóvel.</string>
     <string name="notification_projection_active">O Android Auto está a ser projetado</string>
     <string name="shortcut_connect_title">Ligar</string>
     <string name="shortcut_connect_desc">Ligar automaticamente ao último telemóvel</string>
@@ -1219,14 +1219,14 @@
     <string name="five_ghz_channel">Canal de 5 GHz</string>
     <string name="five_ghz_channel_auto">Automático</string>
     <string name="five_ghz_channel_option">Canal %1$d (%2$d MHz)</string>
-    <string name="five_ghz_channel_hint">Um canal é um pedido, não uma garantia. Muitas unidades só criam a rede no canal que o próprio controlador Wi-Fi escolhe, e a aplicação só o sabe depois de tentar. Se nenhum canal de 5 GHz funcionar e o telemóvel continuar sem ver a rede, a banda acima é a definição que o resolve.</string>
+    <string name="five_ghz_channel_hint">Um canal é um pedido, não uma garantia. A scooter pode só criar a rede no canal que o próprio controlador Wi-Fi escolhe, e a aplicação só o sabe depois de tentar. Se nenhum canal de 5 GHz funcionar e o telemóvel continuar sem ver a rede, a banda acima é a definição que o resolve.</string>
     <string name="wifi_direct_stable_identity">Manter a mesma rede Wi-Fi Direct</string>
     <string name="wifi_direct_stable_identity_description">Usa sempre o mesmo nome de rede e a mesma palavra-passe, para que o telemóvel volte a ligar-se a uma rede que já conhece. Use a linha abaixo para os renovar.</string>
     <string name="wifi_direct_stable_identity_summary">Reutiliza um só nome de rede e palavra-passe para o telemóvel voltar a entrar nela.</string>
     <string name="wifi_direct_new_identity">Nova identidade de rede Wi-Fi Direct</string>
-    <string name="wifi_direct_new_identity_help">Nesta versão do Android, o sistema escolhe o nome e a palavra-passe do Wi-Fi Direct. Isto faz o sistema esquecer o grupo guardado, e ele escolhe um nome e uma palavra-passe novos. O telemóvel configura então esta unidade de novo por Bluetooth, como uma unidade nova. Use quando o telemóvel insiste numa rede a que já não consegue ligar-se.</string>
+    <string name="wifi_direct_new_identity_help">Nesta versão do Android, o sistema escolhe o nome e a palavra-passe do Wi-Fi Direct. Isto faz o sistema esquecer o grupo guardado, e ele escolhe um nome e uma palavra-passe novos. O telemóvel configura então a scooter de novo por Bluetooth, como uma nova. Use quando o telemóvel insiste numa rede a que já não consegue ligar-se.</string>
     <string name="wifi_direct_new_identity_none">Escolhida na próxima ligação</string>
-    <string name="wifi_direct_new_identity_confirm">Escolhe um novo nome e uma nova palavra-passe para o grupo, usados a partir da próxima ligação. O telemóvel será configurado por Bluetooth como se esta fosse uma unidade nova. Faça isto se o telemóvel continuar a tentar uma rede à qual já não consegue ligar-se.</string>
+    <string name="wifi_direct_new_identity_confirm">Escolhe um novo nome e uma nova palavra-passe para o grupo, usados a partir da próxima ligação. O telemóvel será configurado por Bluetooth como se esta fosse uma scooter nova. Faça isto se o telemóvel continuar a tentar uma rede à qual já não consegue ligar-se.</string>
     <string name="wifi_direct_new_identity_done">Será utilizada uma nova identidade de rede a partir da próxima ligação.</string>
     <string name="wifi_direct_new_identity_applied">Está a ser configurada uma nova identidade de rede. Na próxima ligação, o telemóvel será convidado a ligar-se a ela.</string>
     <string name="wifi_direct_stable_identity_description_legacy">Nesta versão do Android, o sistema escolhe o nome e a aplicação não pode pedir um. Deixe esta opção ativada para que o telemóvel volte a ligar-se a uma rede que já conhece, sempre que o sistema a mantenha, e use a linha abaixo para a renovar.</string>
@@ -1244,7 +1244,7 @@
     <string name="wifi_direct_group_identity_help">O nome e a palavra-passe do Wi-Fi Direct que o telemóvel recebe para se ligar a esta unidade. Deixe a aplicação escolhê-los ou escreva os seus. “Escolher novos por mim” faz a aplicação escolher um par novo. Se alterar a palavra-passe, a aplicação altera também o nome, porque um telemóvel não consegue voltar a ligar-se a uma rede com o mesmo nome e uma palavra-passe nova.</string>
     <string name="wifi_direct_group_identity_auto">Escolhido pela aplicação. Toque para definir manualmente.</string>
     <string name="wifi_direct_group_identity_pick_new">Escolher novos por mim</string>
-    <string name="wifi_direct_group_identity_message">O nome e a palavra-passe que o telemóvel recebe para se ligar a esta unidade. Alterar a palavra-passe também altera o nome, porque um telemóvel não volta a ligar-se a uma rede com o mesmo nome e uma palavra-passe diferente.</string>
+    <string name="wifi_direct_group_identity_message">O nome e a palavra-passe que o telemóvel recebe para se ligar à scooter. Alterar a palavra-passe também altera o nome, porque um telemóvel não volta a ligar-se a uma rede com o mesmo nome e uma palavra-passe diferente.</string>
     <string name="wifi_direct_group_identity_name_hint">Nome da rede</string>
     <string name="wifi_direct_group_identity_passphrase_hint">Palavra-passe, de 8 a 63 carateres</string>
     <string name="wifi_direct_group_identity_invalid_name">Não é possível usar esse nome. Escreva um nome curto, como MyCar, ou um nome completo que comece por DIRECT- seguido de duas letras ou dígitos, com um máximo de 32 carateres.</string>
@@ -1279,13 +1279,13 @@
 
     <string name="kill_on_disconnect">Fechar aplicação ao desligar</string>
     <string name="kill_on_disconnect_description">Fechar a aplicação automaticamente quando o Android Auto se desliga.</string>
-    <string name="kill_on_disconnect_help">Fecha a app quando o Android Auto se desliga, para o dispositivo voltar aos seus próprios ecrãs. Ative se o dispositivo tiver de mostrar o seu próprio launcher depois de cada viagem. Não faz nada enquanto esta app for o launcher do automóvel. Se Reabrir ao religar, Iniciar no arranque ou Iniciar ao ligar o ecrã estiver ativado, a app avisa primeiro, porque essas opções precisam da app aberta.</string>
+    <string name="kill_on_disconnect_help">Fecha a app quando o Android Auto se desliga, para a scooter voltar ao painel. Ative se o painel tiver de voltar depois de cada viagem. Se Reabrir ao religar, Iniciar no arranque ou Iniciar ao ligar o ecrã estiver ativado, a app avisa primeiro, porque essas opções precisam da app aberta.</string>
     <string name="raise_projection_during_call">Manter no Android Auto durante chamadas</string>
-    <string name="raise_projection_during_call_description">Quando um ecrã de chamada tapa o Android Auto, volta a pôr o Android Auto à frente. Funciona no telemóvel em Modo Próprio e em unidades que atendem as chamadas por si. Em unidades FYT e algumas outras, pede à unidade que não mostre a sua própria barra de chamada. Pode não funcionar em todas as unidades ou versões de firmware.</string>
+    <string name="raise_projection_during_call_description">Quando um ecrã de chamada tapa o Android Auto, volta a pôr o Android Auto à frente. Funciona quando a scooter atende as chamadas por si e pede-lhe que não mostre a sua própria barra de chamada. Pode não funcionar em todas as scooters ou versões de software.</string>
     <string name="raise_projection_during_call_summary">Volta a pôr o Android Auto sobre o ecrã de chamada. Pode não funcionar em todas as unidades.</string>
     <string name="keep_calls_on_phone">Manter as chamadas no telemóvel</string>
     <string name="keep_calls_on_phone_summary">As chamadas ficam no telemóvel durante o Android Auto. O som sai do telemóvel.</string>
-    <string name="keep_calls_on_phone_description">Enquanto o Android Auto está a funcionar, as chamadas ficam no telemóvel. Em algumas unidades, a app pede à unidade que desligue o seu mãos-livres para o telemóvel. Noutras, mantém a ligação mãos-livres do telemóvel, por isso a app de telefone Bluetooth desta unidade não a consegue usar. As chamadas tocam e decorrem no telemóvel, com o respetivo microfone, e o ecrã de chamada da unidade não aparece. O som da chamada não sai pelas colunas do carro. Depois de o Android Auto terminar, esta unidade pode não atender chamadas até o telemóvel se ligar de novo a ela. Use isto apenas quando as chamadas por esta unidade soarem mal ou o ecrã de chamada da unidade tapar o Android Auto.</string>
+    <string name="keep_calls_on_phone_description">Enquanto o Android Auto está a funcionar, as chamadas ficam no telemóvel. O OpenAuto mantém a ligação mãos-livres do telemóvel, por isso a app de telefone Bluetooth da scooter não a consegue usar. As chamadas tocam e decorrem no telemóvel, com o respetivo microfone, e o ecrã de chamada da scooter não aparece. O som da chamada não sai pelo altifalante da scooter. Depois de o Android Auto terminar, a scooter pode não atender chamadas até o telemóvel se ligar de novo a ela. Use isto apenas quando as chamadas pela scooter soarem mal ou o ecrã de chamada da scooter tapar o Android Auto.</string>
     <string name="show_over_lock_screen">Mostrar sobre o ecrã de bloqueio</string>
     <string name="show_over_lock_screen_summary">O mapa e as indicações continuam visíveis com bloqueio. Toques e botões não fazem nada.</string>
     <string name="show_over_lock_screen_help">Mostra a imagem do Android Auto sobre o ecrã de bloqueio, para ler o mapa e as indicações sem desbloquear. Enquanto esta unidade estiver bloqueada, nada chega ao telemóvel: toques, botões, o comando rotativo e o botão de voz são retidos, e o mapa é trazido para a frente. A única exceção são os “Gestos com bloqueio”, que podem enviar as teclas multimédia de faixa e reprodução. Prima Voltar para desbloquear com o seu PIN, padrão ou palavra-passe; depois tudo funciona normalmente. A música, as chamadas e o assistente de voz no próprio telemóvel não são afetados.</string>
@@ -1300,7 +1300,7 @@
     <string name="relock_idle_summary">Bloqueia esta unidade após um tempo sem utilização. A vista bloqueada continua no ecrã.</string>
     <string name="relock_idle_help">Uma unidade desbloqueada permanece aberta enquanto o ecrã estiver ligado, e a projeção mantém o ecrã ligado. Com um tempo definido aqui, a unidade bloqueia-se sozinha quando a projeção fica esse tempo sem ser tocada e sem nenhuma tecla premida. O ecrã escurece por um momento e depois volta a mostrar a vista bloqueada. Isto requer a permissão para desligar o ecrã e só conta enquanto a projeção está em primeiro plano.</string>
     <string name="kill_on_disconnect_warning_title">Aviso</string>
-    <string name="kill_on_disconnect_warning">As seguintes definições de religação entram em conflito com o fecho da aplicação ao desligar:\n\n%1$s\n\nAs definições de ligação inicial (ligação automática, arranque automático) continuam a funcionar quando a unidade liga. No entanto, após a primeira desligação, a aplicação fecha de imediato em vez de tentar religar.\n\nNota: algumas unidades não originais nunca desligam por completo, entram em hibernação, como um telemóvel que bloqueia o ecrã mas nunca se desliga. Com esta opção ativada, a aplicação fecha após a primeira desligação e pode não reabrir automaticamente na próxima ignição.\n\nQuer desativar as definições de religação indicadas acima?</string>
+    <string name="kill_on_disconnect_warning">As seguintes definições de religação entram em conflito com o fecho da aplicação ao desligar:\n\n%1$s\n\nAs definições de ligação inicial (ligação automática, arranque automático) continuam a funcionar quando a scooter liga. No entanto, após a primeira desligação, a aplicação fecha de imediato em vez de tentar religar.\n\nNota: o ecrã da scooter pode nunca se desligar por completo; pode entrar em suspensão, como um telemóvel que bloqueia o ecrã mas nunca se desliga. Com esta opção ativada, a aplicação fecha após a primeira desligação e pode não reabrir automaticamente da próxima vez que ligar a scooter.\n\nQuer desativar as definições de religação indicadas acima?</string>
     <string name="kill_on_disconnect_disable_and_enable">Desativar e ativar</string>
     <string name="kill_on_disconnect_enable_anyway">Ativar mesmo assim</string>
     <string name="kill_on_disconnect_conflicts_disabled">As definições em conflito foram desativadas</string>
@@ -1370,10 +1370,10 @@
     <string name="automation_connect_not_a_phone">Esse dispositivo sincronizado não é um telemóvel.</string>
     <string name="automation_connect_not_paired">Esse endereço Bluetooth não está sincronizado.</string>
     <string name="automation_connect_live_session">Já está ligado outro telemóvel.</string>
-    <string name="native_aa_poke_not_running">O Bluetooth sem fios não está em execução nesta unidade. Verifique as Definições.</string>
+    <string name="native_aa_poke_not_running">O Bluetooth sem fios não está em execução na scooter. Verifique as Definições.</string>
     <string name="not_supported_nativeaa">O modo Native Wireless parece não ser suportado</string>
-    <string name="not_supported_nativeaa_desc">O seu dispositivo pode não suportar as funcionalidades de Bluetooth ou Wi-Fi necessárias para o Native Wireless. Pode tentar na mesma, mas, se falhar, utilize antes o modo \"Wireless Helper\" ou \"Automático (Servidor da Unidade)\".</string>
-    <string name="external_bt_nativeaa">O modo Native Wireless não funciona nesta unidade</string>
+    <string name="not_supported_nativeaa_desc">A scooter pode não suportar as funcionalidades de Bluetooth ou Wi-Fi necessárias para o Native Wireless. Pode tentar na mesma, mas, se falhar, utilize antes o modo \"Wireless Helper\" ou \"Automático (Servidor da Unidade)\".</string>
+    <string name="external_bt_nativeaa">O modo Native Wireless não funciona nesta scooter</string>
     <string name="external_bt_nativeaa_desc">O telemóvel emparelha com o módulo Bluetooth próprio desta unidade (%1$s) e não com o Bluetooth que o Android disponibiliza às apps, pelo que o handshake sem fios nunca o alcançaria.\n\nEsta app só consegue aceder a esse módulo através de um serviço ZJ/ZLink, que esta unidade não tem em execução. Utilize USB ou um modo Wi-Fi.</string>
     <string name="external_bt_module_nativeaa">Native Wireless através do módulo ZJ/ZLink</string>
     <string name="external_bt_module_nativeaa_desc">O telemóvel emparelha com o módulo Bluetooth próprio desta unidade (%1$s) e não com o Bluetooth que o Android disponibiliza às apps, pelo que o handshake será enviado através do serviço ZJ/ZLink do módulo.\n\nExperimental, e esse serviço é a única via de entrada. Se o telemóvel nunca iniciar o Android Auto, utilize USB ou um modo Wi-Fi.</string>
@@ -1520,7 +1520,7 @@
     <string name="connection_issue_banner_video_link_too_slow">A ligação Wi-Fi era demasiado lenta para vídeo, por isso a app pede ao telemóvel no máximo 720p a 30 FPS. Toque para definir manualmente uma resolução mais baixa. Uma rede de 5 GHz também ajuda.</string>
     <string name="connection_issue_banner_five_ghz_channel_refused">Esta unidade não usou o canal de 5 GHz que escolheu e selecionou um que alguns telemóveis não conseguem ver. Toque para mudar o Wi-Fi Direct para 2,4 GHz, que funciona em todo o lado.</string>
     <string name="connection_issue_banner_headunit_server_deaf">O servidor da unidade do Android Auto no telemóvel deixou de responder. No telemóvel, pare-o e inicie-o de novo nas definições de programador do Android Auto.</string>
-    <string name="connection_issue_banner_aa_projection_role">O Android Auto neste dispositivo não tem a função de projeção automóvel que o Android 13 ou posterior exige, por isso para quando o Modo Próprio se liga. O Modo Próprio só funciona onde o Android Auto é uma aplicação do sistema com esta função.</string>
+    <string name="connection_issue_banner_aa_projection_role">O Android Auto neste dispositivo não tem a função de projeção que o Android 13 ou posterior exige, por isso para quando o Modo Próprio se liga. O Modo Próprio só funciona onde o Android Auto é uma aplicação do sistema com esta função.</string>
     <string name="connection_issue_banner_stale_endpoint">O telemóvel está a tentar um endereço de rede antigo desta unidade. Se não se ligar, esqueça esta unidade no Android Auto do telemóvel e ligue de novo.</string>
     <string name="connection_issue_banner_hands_free_held">Outro dispositivo está a utilizar a ligação mãos-livres desta unidade, de que o Android Auto precisa. Desligue esse dispositivo e a unidade tentará novamente.</string>
     <string name="connection_issue_banner_hands_free_record_refused">O Bluetooth desta unidade recusou a configuração mãos-livres de que o Android Auto precisa, por isso a ligação sem fios pode não arrancar. Um cabo ou outro modo sem fios não a exige.</string>
@@ -1580,7 +1580,7 @@
     <string name="native_aa_setup_qr_no_credentials">O nome da rede ou a palavra-passe desta unidade ainda não são conhecidos. Ative a zona Wi-Fi ou introduza-os manualmente acima.</string>
     <string name="native_aa_setup_qr_no_bssid">Não foi possível ler o endereço Wi-Fi (BSSID) desta unidade. O Android Auto recusa uma rede que não consiga associar a um único endereço.</string>
     <string name="native_aa_setup_qr_no_address">O endereço desta unidade nessa rede ainda não é conhecido.</string>
-    <string name="native_aa_setup_qr_no_bluetooth">Não foi possível ler o endereço Bluetooth desta unidade, e o telemóvel precisa dele para reconhecer esta unidade mais tarde. Introduza-o em Ligação sem fios. No telemóvel emparelhado, encontra-o na roda dentada junto a este dispositivo.</string>
+    <string name="native_aa_setup_qr_no_bluetooth">Não foi possível ler o endereço Bluetooth da scooter, e o telemóvel precisa dele para reconhecer a scooter mais tarde. Introduza-o em Ligação sem fios. No telemóvel emparelhado, encontra-o na roda dentada junto a este dispositivo.</string>
     <string name="native_aa_setup_qr_dongle">O nome Bluetooth desta unidade parece o de um adaptador sem fios, que o telemóvel trata como outro tipo de dispositivo. Mude o nome Bluetooth desta unidade e tente novamente.</string>
 
     <!-- QR Code Generator -->
@@ -1742,13 +1742,13 @@
     <string name="native_driver_selection_timeout">Contagem decrescente</string>
     <string name="native_driver_selection_timeout_help">No modo Automático, quando a lista de condutores abre, faz uma contagem decrescente e depois liga ao telemóvel mais provável. Aqui define a contagem, de 3 a 30 segundos. Toque num telemóvel antes do fim para escolher você mesmo. Perguntar sempre não tem contagem decrescente.</string>
     <string name="switch_driver">Mudar de telemóvel</string>
-    <string name="driver_device_connected">No veículo / Ligado</string>
+    <string name="driver_device_connected">Na scooter / Ligado</string>
     <string name="driver_device_paired">Emparelhado</string>
     <string name="driver_device_disconnected">Desligado, será ativado</string>
     <string name="driver_device_preferred">Preferido</string>
     <string name="driver_device_last_used">Última ligação</string>
     <string name="driver_selection_auto_in">A ligar automaticamente a %2$s em %1$d s...</string>
-    <string name="driver_selection_dialog_title">Escolher telemóvel do condutor</string>
+    <string name="driver_selection_dialog_title">Escolher telemóvel do piloto</string>
     <string name="connecting_driver">A iniciar o Android Auto com %s</string>
     <string name="connecting_driver_carplay">A iniciar o CarPlay com %s</string>
     <string name="connecting_driver_disconnected">%s está desligado. A ativá-lo...</string>
@@ -1944,16 +1944,16 @@
     <string name="auto_restart_wifi_root_granted">Root concedido. O Wi-Fi reinicia sozinho se o Wi-Fi Direct bloquear.</string>
     <string name="auto_restart_wifi_title">Reiniciar o Wi-Fi quando o Wi-Fi Direct bloquear</string>
     <string name="auto_restart_wifi_unavailable">Esta unidade não tem root nem ADB local, por isso o banner vai oferecer o reinício do Wi-Fi com um toque.</string>
-    <string name="bt_manufacturer_devices_android_unavailable">A unidade guardou estes dispositivos na sua própria lista Bluetooth:\n\n%1$s\n\nA lista Bluetooth do Android não está disponível neste momento. Esta lista guardada, por si só, não pode ser usada para acionadores Bluetooth do Android nem para acordar o telemóvel. Também não indica se os dispositivos estão ligados nem se existe uma ligação do Android Auto disponível.</string>
-    <string name="bt_manufacturer_devices_message">A unidade guardou estes dispositivos na sua própria lista Bluetooth:\n\n%1$s\n\nO Android não os apresenta como emparelhados. Aqui, não podem ser selecionados para acionadores Bluetooth do Android nem para acordar o telemóvel. Esta lista guardada não indica se estão ligados nem se existe uma ligação do Android Auto disponível.</string>
-    <string name="bt_manufacturer_devices_title">Dispositivos emparelhados através da unidade</string>
+    <string name="bt_manufacturer_devices_android_unavailable">A scooter guardou estes dispositivos na sua própria lista Bluetooth:\n\n%1$s\n\nA lista Bluetooth do Android não está disponível neste momento. Esta lista guardada, por si só, não pode ser usada para acionadores Bluetooth do Android nem para acordar o telemóvel. Também não indica se os dispositivos estão ligados nem se existe uma ligação do Android Auto disponível.</string>
+    <string name="bt_manufacturer_devices_message">A scooter guardou estes dispositivos na sua própria lista Bluetooth:\n\n%1$s\n\nO Android não os apresenta como emparelhados. Aqui, não podem ser selecionados para acionadores Bluetooth do Android nem para acordar o telemóvel. Esta lista guardada não indica se estão ligados nem se existe uma ligação do Android Auto disponível.</string>
+    <string name="bt_manufacturer_devices_title">Dispositivos emparelhados através da scooter</string>
     <string name="connection_issue_banner_wifi_direct_stuck">O Wi-Fi Direct desta unidade bloqueou e só um reinício do Wi-Fi o liberta. Toque para reiniciar o Wi-Fi.</string>
     <string name="hct_aa_bluetooth_busy">O Bluetooth está ocupado. O Android Auto não vai reiniciar uma chamada ou ligação ativa.</string>
-    <string name="hct_aa_handoff_unavailable">A unidade não forneceu uma ligação do Android Auto. O Open Headunit interrompeu esta tentativa.</string>
-    <string name="hct_aa_no_paired_phone">Não há nenhum telemóvel guardado na lista Bluetooth da unidade. Emparelhe o telemóvel através da aplicação Bluetooth da unidade e selecione-o aqui.</string>
+    <string name="hct_aa_handoff_unavailable">A scooter não forneceu uma ligação do Android Auto. O OpenAuto interrompeu esta tentativa.</string>
+    <string name="hct_aa_no_paired_phone">Não foi encontrado nenhum telemóvel guardado na lista Bluetooth da scooter. Emparelhe o telemóvel nas definições Bluetooth da scooter e selecione-o aqui.</string>
     <string name="hct_aa_selection_pending">A ligação anterior do telemóvel ainda está a ser tratada. Esta seleção não a substituiu.</string>
-    <string name="hct_aa_waiting_existing_bluetooth">O Bluetooth já está ligado. A aguardar que a unidade abra o Android Auto; a ligação existente não será reiniciada.</string>
-    <string name="hct_aa_wake_unconfirmed">A unidade não concluiu a ligação do Android Auto. Selecione o telemóvel novamente para tentar de novo ou volte a ligá-lo nas definições Bluetooth do telemóvel. O Open Headunit continua a aguardar o Android Auto.</string>
+    <string name="hct_aa_waiting_existing_bluetooth">O Bluetooth já está ligado. A aguardar que a scooter abra o Android Auto; a ligação existente não será reiniciada.</string>
+    <string name="hct_aa_wake_unconfirmed">A scooter não concluiu a ligação do Android Auto. Selecione o telemóvel novamente para tentar de novo ou volte a ligá-lo nas definições Bluetooth do telemóvel. O OpenAuto continua a aguardar o Android Auto.</string>
     <string name="wifi_restart_failed">Não foi possível reiniciar o Wi-Fi. Desative-o e volte a ativá-lo aqui.</string>
     <string name="wifi_restart_running">A reiniciar o Wi-Fi…</string>
     <string name="hct_aa_wake_not_sent">O estado da ligação mudou, por isso a religação do telemóvel não foi iniciada. Tente novamente quando a atividade de ligação atual terminar.</string>

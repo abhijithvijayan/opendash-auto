@@ -7,7 +7,7 @@
         <item>ხელით მითითებული დრო</item>
         <item>სინათლის სენსორი</item>
         <item>ეკრანის სიკაშკაშე</item>
-        <item>ავტომობილის ფარების სიგნალი (ILL+)</item>
+        <item>ფარების სიგნალი (ILL+)</item>
         <item>მდებარეობა (არეალის მიხედვით)</item>
         <item>ავტომატური (სისტემური)</item>
         <item>System theme signal</item>
@@ -22,7 +22,7 @@
         <item>ხელით მითითებული დრო</item>
         <item>სინათლის სენსორი</item>
         <item>ეკრანის სიკაშკაშე</item>
-        <item>ავტომობილის ფარების სიგნალი (ILL+)</item>
+        <item>ფარების სიგნალი (ILL+)</item>
         <item>მდებარეობა (არეალის მიხედვით)</item>
         <item>System theme signal</item>
     </string-array>

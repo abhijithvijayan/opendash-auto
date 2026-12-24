@@ -92,7 +92,7 @@
     <string name="night_overlay_speed_value">%1$d km/h</string>
     <string name="night_mode">Chế độ tối (Android Auto)</string>
     <string name="night_mode_carplay">Chế độ tối (CarPlay)</string>
-    <string name="night_mode_help">Chọn lúc Android Auto hiện giao diện tối. Ứng dụng báo cho điện thoại là ngày hay đêm, và điện thoại đổi các màn hình của nó. Tự động theo lúc mặt trời mọc và lặn. Tín hiệu đèn xe đọc tín hiệu ILL+ trên các thiết bị có báo. Các chế độ khác hoạt động như trong cài đặt của ứng dụng ở trên.</string>
+    <string name="night_mode_help">Chọn lúc Android Auto hiện giao diện tối. Ứng dụng báo cho điện thoại là ngày hay đêm, và điện thoại đổi các màn hình của nó. Tự động theo lúc mặt trời mọc và lặn. Tín hiệu đèn pha đọc tín hiệu ILL+ khi xe tay ga có báo. Các chế độ khác hoạt động như trong cài đặt của ứng dụng ở trên.</string>
     <string name="night_mode_threshold">Ngưỡng chế độ tối</string>
     <string name="enter_threshold_value">Nhập giá trị ngưỡng</string>
     <string name="threshold_lux_desc">Giá trị Lux (0–10000). Thấp hơn = ban đêm.</string>
@@ -163,11 +163,11 @@
     <string name="reconnection_required_title">Cần kết nối lại</string>
     <string name="reconnection_required_message">Thiết bị đang ở trạng thái chờ. Hãy rút và cắm lại cáp USB để khởi động lại Android Auto.</string>
 
-    <string name="bluetooth_address_s">Địa chỉ Bluetooth của thiết bị</string>
-    <string name="bluetooth_address_summary">Địa chỉ điện thoại dùng để nhận ra thiết bị này.</string>
-    <string name="bluetooth_address_help">Địa chỉ Bluetooth của chính thiết bị này. Điện thoại dùng nó để nhận ra thiết bị ở mọi chế độ kết nối. Bạn tìm thấy nó trong Cài đặt, Giới thiệu, Trạng thái, hoặc trên điện thoại đã ghép nối ở biểu tượng bánh răng cạnh thiết bị này. Để trống để tự động phát hiện. Tùy chọn “Giữ âm thanh đa phương tiện của điện thoại qua USB” ngăn Android Auto tắt âm thanh đa phương tiện Bluetooth của điện thoại trong phiên USB. Khi đó, cuộc gọi có thể vẫn ở trên điện thoại.</string>
+    <string name="bluetooth_address_s">Địa chỉ Bluetooth của xe tay ga</string>
+    <string name="bluetooth_address_summary">Địa chỉ điện thoại dùng để nhận ra xe tay ga này.</string>
+    <string name="bluetooth_address_help">Địa chỉ Bluetooth của chính xe tay ga. Điện thoại dùng nó để nhận ra xe tay ga ở mọi chế độ kết nối. Bạn tìm thấy nó trong Cài đặt, Giới thiệu, Trạng thái, hoặc trên điện thoại đã ghép nối ở biểu tượng bánh răng cạnh thiết bị này. Để trống để tự động phát hiện.</string>
     <string name="enter_bluetooth_mac">Nhập MAC Bluetooth</string>
-    <string name="bluetooth_address_message">Địa chỉ của chính thiết bị này, điện thoại dùng nó để nhận ra thiết bị. Bạn tìm thấy nó trong Cài đặt, Giới thiệu, Trạng thái, hoặc trên điện thoại đã ghép nối ở biểu tượng bánh răng cạnh thiết bị này. Để trống để tự động phát hiện.</string>
+    <string name="bluetooth_address_message">Địa chỉ của chính xe tay ga, điện thoại dùng nó để nhận ra xe tay ga. Bạn tìm thấy nó trong Cài đặt, Giới thiệu, Trạng thái, hoặc trên điện thoại đã ghép nối ở biểu tượng bánh răng cạnh thiết bị này. Để trống để tự động phát hiện.</string>
     <string name="invalid_bluetooth_address">Đây không phải địa chỉ Bluetooth. Hãy nhập sáu cặp chữ số thập lục phân, ví dụ 0C:32:3A:2D:5D:4A.</string>
     <string name="reset">Đặt lại</string>
     <string name="gps_for_navigation">Dùng GPS của thiết bị này trong Android Auto</string>
@@ -470,7 +470,7 @@
     <string name="enable_audio_sink_description">Phát âm thanh Android Auto trên thiết bị này. Hãy tắt để giữ âm thanh trên điện thoại, ví dụ khi điện thoại đã cấp tín hiệu cho loa xe. Khi đó thiết bị chỉ hiển thị hình ảnh. Cuộc gọi không bao giờ dùng âm thanh này: cuộc gọi phát trên thiết bị rảnh tay Bluetooth đã kết nối với điện thoại (xe, bộ đàm nội bộ hoặc tai nghe) hoặc trên chính điện thoại.</string>
     <string name="enable_audio_sink_summary">Phát âm thanh Android Auto trên thiết bị này. Tắt: điện thoại phát.</string>
     <string name="static_audio_focus">Tiêu điểm âm thanh tĩnh</string>
-    <string name="static_audio_focus_description">Báo cho điện thoại biết tiêu điểm âm thanh luôn được giữ. Việc này ngăn mất tiếng trên các thiết bị thông thường báo sai tiêu điểm. Nó cũng hạ âm lượng nhạc bằng phần mềm khi có lời chỉ đường. Hãy để tắt trừ khi âm thanh bị mất.</string>
+    <string name="static_audio_focus_description">Báo cho điện thoại biết tiêu điểm âm thanh luôn được giữ. Việc này ngăn mất tiếng khi xe tay ga báo sai tiêu điểm. Nó cũng hạ âm lượng nhạc bằng phần mềm khi có lời chỉ đường. Hãy để tắt trừ khi âm thanh bị mất.</string>
     <string name="static_audio_focus_summary">Báo cho điện thoại biết tiêu điểm âm thanh luôn được giữ, để tránh mất tiếng.</string>
     <string name="separate_audio_streams">Tách luồng âm thanh</string>
     <string name="separate_audio_streams_description">Cấp cho các kênh Đa phương tiện, Chỉ dẫn và Âm thanh hệ thống luồng đầu ra riêng thay vì một luồng đa phương tiện dùng chung (có thể không hoạt động đúng trên một số thiết bị).</string>
@@ -710,9 +710,9 @@
 
     <string name="kill_on_disconnect">Đóng ứng dụng khi ngắt kết nối</string>
     <string name="kill_on_disconnect_description">Tự động đóng ứng dụng khi Android Auto ngắt kết nối.</string>
-    <string name="kill_on_disconnect_help">Đóng ứng dụng khi Android Auto ngắt kết nối, để thiết bị quay về các màn hình riêng. Bật nếu thiết bị phải hiển thị trình khởi chạy riêng sau mỗi chuyến đi. Không có tác dụng khi ứng dụng này là trình khởi chạy của xe. Nếu Mở lại khi kết nối lại, Khởi động khi mở máy hoặc Khởi động khi bật màn hình đang bật, ứng dụng sẽ cảnh báo bạn trước, vì các tùy chọn đó cần ứng dụng luôn mở.</string>
+    <string name="kill_on_disconnect_help">Đóng ứng dụng khi Android Auto ngắt kết nối, để xe tay ga quay về bảng đồng hồ. Bật nếu bảng đồng hồ phải hiện lại sau mỗi chuyến đi. Nếu Mở lại khi kết nối lại, Khởi động khi mở máy hoặc Khởi động khi bật màn hình đang bật, ứng dụng sẽ cảnh báo bạn trước, vì các tùy chọn đó cần ứng dụng luôn mở.</string>
     <string name="kill_on_disconnect_warning_title">Cảnh báo</string>
-    <string name="kill_on_disconnect_warning">Các cài đặt kết nối lại sau sẽ xung đột với việc đóng ứng dụng khi ngắt kết nối:\n\n%1$s\n\nCài đặt kết nối ban đầu (tự kết nối, tự khởi động) vẫn hoạt động khi đầu máy bật. Tuy nhiên, sau lần ngắt kết nối đầu tiên, ứng dụng sẽ đóng ngay thay vì cố kết nối lại.\n\nLưu ý: một số đầu máy lắp thêm không bao giờ tắt hẳn mà chuyển sang chế độ ngủ đông, giống điện thoại khóa màn hình nhưng không tắt nguồn. Khi bật tùy chọn này, ứng dụng sẽ đóng sau lần ngắt kết nối đầu tiên và có thể không tự mở lại ở lần khởi động xe tiếp theo.\n\nBạn có muốn tắt các cài đặt kết nối lại nêu trên không?</string>
+    <string name="kill_on_disconnect_warning">Các cài đặt kết nối lại sau sẽ xung đột với việc đóng ứng dụng khi ngắt kết nối:\n\n%1$s\n\nCài đặt kết nối ban đầu (tự kết nối, tự khởi động) vẫn hoạt động khi xe tay ga bật. Tuy nhiên, sau lần ngắt kết nối đầu tiên, ứng dụng sẽ đóng ngay thay vì cố kết nối lại.\n\nLưu ý: màn hình của xe tay ga có thể không bao giờ tắt hẳn mà chuyển sang chế độ ngủ, giống điện thoại khóa màn hình nhưng không tắt nguồn. Khi bật tùy chọn này, ứng dụng sẽ đóng sau lần ngắt kết nối đầu tiên và có thể không tự mở lại vào lần tới bạn bật xe tay ga.\n\nBạn có muốn tắt các cài đặt kết nối lại nêu trên không?</string>
     <string name="kill_on_disconnect_disable_and_enable">Tắt chúng và bật</string>
     <string name="kill_on_disconnect_enable_anyway">Vẫn bật</string>
     <string name="kill_on_disconnect_conflicts_disabled">Đã tắt các cài đặt xung đột</string>
@@ -781,9 +781,9 @@
     <string name="automation_connect_not_a_phone">Thiết bị đã ghép nối này không phải điện thoại.</string>
     <string name="automation_connect_not_paired">Địa chỉ Bluetooth này chưa được ghép nối.</string>
     <string name="automation_connect_live_session">Một điện thoại khác đã được kết nối.</string>
-    <string name="native_aa_poke_not_running">Bluetooth không dây không chạy trên đầu phát này. Hãy kiểm tra phần cài đặt.</string>
+    <string name="native_aa_poke_not_running">Bluetooth không dây không chạy trên xe tay ga. Hãy kiểm tra phần cài đặt.</string>
     <string name="not_supported_nativeaa">Có vẻ chưa hỗ trợ Native Wireless</string>
-    <string name="not_supported_nativeaa_desc">Máy của bạn có thể không hỗ trợ các tính năng Bluetooth hoặc Wi-Fi cần cho Native Wireless. Bạn vẫn có thể thử, nhưng nếu thất bại hãy dùng chế độ \"Wireless Helper\" hoặc \"Auto (Headunit Server)\".</string>
+    <string name="not_supported_nativeaa_desc">Xe tay ga có thể không hỗ trợ các tính năng Bluetooth hoặc Wi-Fi cần cho Native Wireless. Bạn vẫn có thể thử, nhưng nếu thất bại hãy dùng chế độ \"Wireless Helper\" hoặc \"Auto (Headunit Server)\".</string>
 
     <string name="wait_for_wifi">Chờ WiFi trước khi dùng WiFi Direct</string>
     <string name="wait_for_wifi_description">Khi khởi động, chờ WiFi kết nối trước khi bắt đầu WiFi Direct. Bật nếu headunit cần vài giây để kết nối WiFi sau khi bật nguồn.</string>
@@ -962,7 +962,7 @@
     <string name="log_source_applog_file">Trực tiếp vào tệp</string>
     <string name="log_source_help">Logcat ghi các dòng của ứng dụng cùng với các dòng của hệ thống. Cách này hữu ích nhất cho báo cáo lỗi. Trực tiếp vào tệp chỉ ghi các dòng của riêng ứng dụng, dành cho thiết bị mà Logcat không ghi gì. Ứng dụng tự chuyển sang Trực tiếp vào tệp khi Logcat không ghi gì.</string>
 <string name="log_location">Vị trí lưu nhật ký</string>
-    <string name="log_location_help">Chọn thư mục cho các tệp log. Mặc định lưu chúng trong bộ nhớ riêng của ứng dụng. Thư mục Tải về đặt chúng vào thư mục OpenHeadunitLogs trong Tải về. Từ Android 10, đó là thư mục Tải về trong bộ nhớ riêng của ứng dụng. Ứng dụng có thể xin quyền bộ nhớ trước. Ứng dụng giữ tối đa 10 tệp log.</string>
+    <string name="log_location_help">Chọn thư mục cho các tệp log. Mặc định lưu chúng trong bộ nhớ riêng của ứng dụng. Thư mục Tải về đặt chúng vào thư mục OpenAutoLogs trong Tải về. Từ Android 10, đó là thư mục Tải về trong bộ nhớ riêng của ứng dụng. Ứng dụng có thể xin quyền bộ nhớ trước. Ứng dụng giữ tối đa 10 tệp log.</string>
     <string name="log_location_default">Mặc định (Bộ nhớ ứng dụng)</string>
     <string name="log_location_downloads">Thư mục Tải về</string>
     <string name="start_log_capture_in_applog_file">Nhật ký chỉ được ghi vào tệp khi đang ghi log</string>
@@ -1174,7 +1174,7 @@
     <string name="support">Báo cáo sự cố</string>
     <string name="support_description">Tìm kiếm hoặc báo cáo lỗi trên GitHub.</string>
     <string name="support_title">Báo cáo sự cố</string>
-    <string name="support_help">Nếu bạn gặp lỗi hoặc sự cố, vui lòng tìm trước trong danh sách GitHub issues. Nếu chưa có ai báo cáo, hãy mở một issue mới và mô tả hiện tượng xảy ra, màn hình ô tô của bạn, và các bước để tái hiện sự cố.</string>
+    <string name="support_help">Nếu bạn gặp lỗi hoặc sự cố, vui lòng tìm trước trong danh sách GitHub issues. Nếu chưa có ai báo cáo, hãy mở một issue mới và mô tả hiện tượng xảy ra, xe tay ga của bạn, và các bước để tái hiện sự cố.</string>
     <string name="support_open_issues">Mở trang issues trên GitHub</string>
     <string name="support_scan_qr">Hoặc quét mã QR này để mở danh sách issues trên thiết bị khác.</string>
     <string name="support_github_account_warning">Lưu ý: bạn cần có tài khoản GitHub miễn phí để tạo issue.</string>
@@ -1185,9 +1185,9 @@
     <string name="support_rules_button">Quy tắc báo cáo</string>
     <string name="support_rules_english_desc">Vui lòng luôn viết sự cố của bạn bằng tiếng Anh. Đây là ngôn ngữ chung của người duy trì dự án và hầu hết những người hỗ trợ ở đây, và một chủ đề pha trộn nhiều ngôn ngữ sẽ nhanh chóng trở thành tháp Babel nơi không ai có thể giúp được ai. Không ai phán xét bạn, trình độ tiếng Anh hay cách bạn viết, vì vậy đừng lo lắng về lỗi. Nếu cần, các công cụ dịch như Google Translate hay DeepL, hoặc AI như ChatGPT hay Claude, có thể giúp bạn viết và chỉnh sửa tin nhắn bằng tiếng Anh.</string>
     <string name="support_rules_device_title">Cho biết máy nào đang chạy ứng dụng</string>
-    <string name="support_rules_device_desc">Phiên bản Android của thiết bị đang chiếu Android Auto (màn hình ô tô của bạn), cùng hãng và mẫu máy nếu biết.</string>
+    <string name="support_rules_device_desc">Mẫu xe tay ga và phiên bản phần mềm của bạn, cùng hãng, mẫu máy và phiên bản Android của điện thoại.</string>
     <string name="support_rules_connection_title">Cho biết bạn kết nối như thế nào</string>
-    <string name="support_rules_connection_desc">Cáp USB, bộ chuyển không dây USB, WiFi Direct, WiFi (headunit server) hoặc Self Mode. Nếu là kết nối không dây, hãy thêm mẫu bộ chuyển hoặc dongle.</string>
+    <string name="support_rules_connection_desc">Wi-Fi Direct, điểm phát sóng của điện thoại (headunit server) hoặc một mạng Wi-Fi dùng chung.</string>
     <string name="support_rules_appversion_title">Ghi rõ phiên bản ứng dụng</string>
     <string name="support_rules_appversion_desc">Phiên bản Open Headunit, hiển thị trên màn hình Giới thiệu.</string>
     <string name="support_rules_logs_title">Đính kèm log, ngay sau khi xảy ra</string>
@@ -1231,7 +1231,7 @@
     <string name="perm_notifications_title">Thông báo</string>
     <string name="perm_notifications_help">Hiện thông báo thường trực khi Android Auto đang chạy.</string>
     <string name="perm_overlay_title">Hiện trên các ứng dụng khác</string>
-    <string name="perm_overlay_help">Cho phép ứng dụng mở màn hình xe lên trên các ứng dụng khác, kể cả khi tự khởi động.</string>
+    <string name="perm_overlay_help">Cho phép ứng dụng mở Android Auto trên màn hình xe tay ga, lên trên các ứng dụng khác.</string>
     <string name="perm_write_settings_title">Sửa đổi cài đặt hệ thống</string>
     <string name="perm_write_settings_help">Cho phép ứng dụng tự động bật điểm phát sóng cho các kết nối không dây.</string>
     <string name="perm_storage_title">Bộ nhớ</string>
@@ -1283,18 +1283,18 @@
     <string name="speed_volume_off">Tắt</string>
     <string name="speed_volume_low">Thấp</string>
     <string name="speed_volume_high">Cao</string>
-    <string name="speed_volume_help">Tăng âm lượng từng nấc khi xe chạy nhanh hơn, dựa trên GPS của thiết bị này, và giảm lại các nấc đó khi xe chạy chậm lại.\n\nTắt: Âm lượng giữ nguyên như bạn đã đặt.\n\nThấp: Một nấc mỗi 30 km/h, tối đa 3 nấc.\n\nCao: Một nấc mỗi 20 km/h, tối đa 5 nấc.\n\nCác nấc được gửi tới điện thoại khi bật Gửi phím âm lượng tới điện thoại, nếu không sẽ áp dụng cho âm lượng đa phương tiện của thiết bị này.</string>
+    <string name="speed_volume_help">Tăng âm lượng từng nấc khi xe tay ga chạy nhanh hơn, dựa trên GPS của xe tay ga, và giảm lại các nấc đó khi xe tay ga chạy chậm lại.\n\nTắt: Âm lượng giữ nguyên như bạn đã đặt.\n\nThấp: Một nấc mỗi 30 km/h, tối đa 3 nấc.\n\nCao: Một nấc mỗi 20 km/h, tối đa 5 nấc.\n\nCác nấc được gửi tới điện thoại khi bật Gửi phím âm lượng tới điện thoại, nếu không sẽ áp dụng cho âm lượng đa phương tiện của xe tay ga.</string>
     <string name="playback_focus_mode">Tạm dừng âm thanh khác khi đang phát</string>
     <string name="playback_focus_mode_auto">Tự động</string>
     <string name="playback_focus_mode_always">Luôn luôn</string>
     <string name="playback_focus_mode_never">Không bao giờ</string>
-    <string name="playback_focus_mode_help">Tự động: Tạm dừng trình phát khác trên đầu máy (ví dụ radio) khi âm thanh Android Auto đang phát. Nếu việc này lại làm dừng chính trình phát trên điện thoại, như khi đầu máy là loa Bluetooth của điện thoại, chế độ này sẽ ngừng làm vậy và ghi nhớ. Hãy chọn lại chế độ này để thử một lần nữa.\n\nLuôn luôn: Luôn tạm dừng âm thanh khác khi Android Auto đang phát. Nếu nhạc của bạn dừng sau một hai giây mỗi khi bật Bluetooth, hãy chuyển lại sang Tự động.\n\nKhông bao giờ: Không bao giờ can thiệp vào tiêu điểm âm thanh của hệ thống. Âm thanh khác trên đầu máy có thể vẫn phát chồng lên Android Auto.</string>
+    <string name="playback_focus_mode_help">Tự động: Tạm dừng trình phát khác trên xe tay ga (ví dụ nhạc của bảng đồng hồ) khi âm thanh Android Auto đang phát. Nếu việc này lại làm dừng chính trình phát trên điện thoại, như khi xe tay ga là loa Bluetooth của điện thoại, chế độ này sẽ ngừng làm vậy và ghi nhớ. Hãy chọn lại chế độ này để thử một lần nữa.\n\nLuôn luôn: Luôn tạm dừng âm thanh khác khi Android Auto đang phát. Nếu nhạc của bạn dừng sau một hai giây mỗi khi bật Bluetooth, hãy chuyển lại sang Tự động.\n\nKhông bao giờ: Không bao giờ can thiệp vào tiêu điểm âm thanh của hệ thống. Âm thanh khác trên xe tay ga có thể vẫn phát chồng lên Android Auto.</string>
     <string name="playback_focus_mode_static_hint">Khi bật Tiêu điểm âm thanh tĩnh, chế độ này áp dụng từ lúc điện thoại kết nối và kéo dài suốt phiên, chứ không chỉ khi đang phát âm thanh.</string>
     <string name="boot_loop_paused_title">Đã tạm dừng khởi động không dây</string>
     <string name="boot_loop_paused_generic">Thiết bị này đã khởi động lại ba lần liên tiếp ngay sau khi Open Headunit bật chế độ không dây, nên lần này chế độ không dây được để tắt. USB vẫn hoạt động. Hãy mở ứng dụng để bật lại.</string>
-    <string name="boot_loop_paused_native_wifi_direct">Thiết bị này đã khởi động lại ba lần liên tiếp ngay sau khi Open Headunit bật chế độ không dây, nên lần này chế độ không dây được để tắt. Trên một số đầu máy, chip Wi-Fi làm sập cả hệ thống khi điện thoại vào mạng Wi-Fi Direct. Hãy thử chuyển chế độ Android Auto sang điểm phát sóng của đầu máy. USB vẫn hoạt động.</string>
+    <string name="boot_loop_paused_native_wifi_direct">Màn hình của xe tay ga đã khởi động lại ba lần liên tiếp ngay sau khi OpenAuto bật chế độ không dây, nên lần này chế độ không dây được để tắt. Trên một số hệ thống, chip Wi-Fi làm sập cả hệ thống khi điện thoại vào mạng Wi-Fi Direct. Hãy thử dùng điểm phát sóng của điện thoại thay thế.</string>
     <string name="vehicle_make_hint">Một thương hiệu xe thật sẽ hiển thị logo của hãng trên nút thoát của Android Auto, nhưng khi đó Android Auto sẽ không liệt kê các ứng dụng cài từ ngoài Play Store nữa. Hãy đặt lại thành \"Google\" để các ứng dụng đó hiển thị trở lại.</string>
-    <string name="external_bt_nativeaa">Native Wireless không hoạt động trên đầu phát này</string>
+    <string name="external_bt_nativeaa">Native Wireless không hoạt động trên xe tay ga này</string>
     <string name="external_bt_nativeaa_desc">Điện thoại của bạn ghép nối với mô-đun Bluetooth riêng của đầu phát này (%1$s), không phải Bluetooth mà Android cung cấp cho ứng dụng, nên quá trình bắt tay không dây sẽ không bao giờ đến được đó.\n\nỨng dụng này chỉ có thể tiếp cận mô-đun đó qua một dịch vụ ZJ/ZLink, mà đầu phát này không chạy dịch vụ đó. Hãy dùng USB hoặc một chế độ WiFi thay vào đó.</string>
     <string name="external_bt_module_nativeaa">Native Wireless qua mô-đun ZJ/ZLink</string>
     <string name="external_bt_module_nativeaa_desc">Điện thoại của bạn ghép nối với mô-đun Bluetooth riêng của đầu phát này (%1$s), không phải Bluetooth mà Android cung cấp cho ứng dụng, nên quá trình bắt tay sẽ được gửi qua dịch vụ ZJ/ZLink của mô-đun.\n\nĐây là tính năng thử nghiệm và dịch vụ đó là cách duy nhất. Nếu điện thoại không khởi động Android Auto, hãy dùng USB hoặc một chế độ WiFi.</string>
@@ -1404,7 +1404,7 @@
     <string name="connection_issue_banner_video_link_too_slow">Đường truyền WiFi quá chậm đối với video, nên ứng dụng yêu cầu điện thoại tối đa 720p ở 30 FPS. Nhấn để tự đặt độ phân giải thấp hơn. Mạng 5 GHz cũng hữu ích.</string>
     <string name="connection_issue_banner_five_ghz_channel_refused">Thiết bị này không dùng kênh 5 GHz bạn đã chọn mà chọn một kênh một số điện thoại không thấy được. Nhấn để chuyển WiFi Direct sang 2,4 GHz, hoạt động ở mọi nơi.</string>
     <string name="connection_issue_banner_headunit_server_deaf">Máy chủ head unit của Android Auto trên điện thoại của bạn đã ngừng phản hồi. Trên điện thoại, hãy dừng rồi khởi động lại trong cài đặt nhà phát triển của Android Auto.</string>
-    <string name="connection_issue_banner_aa_projection_role">Android Auto trên thiết bị này không có vai trò chiếu lên ô tô mà Android 13 trở lên yêu cầu, nên ứng dụng dừng khi Chế độ độc lập kết nối. Chế độ độc lập chỉ hoạt động khi Android Auto là ứng dụng hệ thống có vai trò này.</string>
+    <string name="connection_issue_banner_aa_projection_role">Android Auto trên thiết bị này không có vai trò chiếu mà Android 13 trở lên yêu cầu, nên ứng dụng dừng khi Chế độ độc lập kết nối. Chế độ độc lập chỉ hoạt động khi Android Auto là ứng dụng hệ thống có vai trò này.</string>
     <string name="connection_issue_banner_hands_free_held">Một thiết bị khác đang dùng kết nối rảnh tay của thiết bị này, thứ mà Android Auto cần. Hãy ngắt kết nối thiết bị đó và thiết bị này sẽ thử lại.</string>
     <string name="connection_issue_banner_dismiss">Bỏ qua</string>
     <string name="auto_connect_pill_cancel">Dừng kết nối</string>
@@ -1433,7 +1433,7 @@
     <string name="native_aa_setup_qr_no_credentials">Chưa biết tên hoặc mật khẩu của mạng. Hãy bật điểm phát sóng hoặc nhập thủ công ở trên.</string>
     <string name="native_aa_setup_qr_no_bssid">Không đọc được địa chỉ Wi-Fi (BSSID) của thiết bị này. Android Auto từ chối mạng không gắn được với một địa chỉ cố định.</string>
     <string name="native_aa_setup_qr_no_address">Chưa biết địa chỉ của thiết bị này trên mạng đó.</string>
-    <string name="native_aa_setup_qr_no_bluetooth">Không đọc được địa chỉ Bluetooth của thiết bị này, mà điện thoại cần địa chỉ đó để nhận ra head unit này về sau. Hãy nhập địa chỉ trong mục Kết nối không dây. Điện thoại đã ghép đôi hiển thị địa chỉ này dưới biểu tượng bánh răng cạnh thiết bị.</string>
+    <string name="native_aa_setup_qr_no_bluetooth">Không đọc được địa chỉ Bluetooth của xe tay ga, mà điện thoại cần địa chỉ đó để nhận ra xe tay ga về sau. Hãy nhập địa chỉ trong mục Kết nối không dây; điện thoại đã ghép đôi hiển thị địa chỉ này dưới biểu tượng bánh răng cạnh thiết bị.</string>
     <string name="native_aa_setup_qr_dongle">Tên Bluetooth của thiết bị này giống một bộ chuyển đổi không dây, thứ mà điện thoại xem là loại thiết bị khác. Hãy đổi tên Bluetooth trên thiết bị này rồi thử lại.</string>
     <string name="hide_phone_signal_label">Ẩn cột sóng điện thoại</string>
     <string name="hide_phone_signal_help">Yêu cầu Android Auto không hiện cường độ sóng của điện thoại trên màn hình thiết bị này. Một số phiên bản Android Auto mới hơn bỏ qua yêu cầu này. Áp dụng ở lần kết nối tiếp theo.</string>
@@ -1452,11 +1452,11 @@
     <string name="failed_aa_not_system">Thất bại: Android Auto không được cài đặt dưới dạng ứng dụng hệ thống!</string>
     <string name="failed_aa_not_installed">Thất bại: Android Auto chưa được cài đặt!</string>
     <string name="raise_projection_during_call">Ở lại Android Auto trong khi gọi điện</string>
-    <string name="raise_projection_during_call_description">Khi màn hình cuộc gọi che Android Auto, tính năng này đưa Android Auto trở lại phía trước. Hoạt động trên điện thoại ở Chế độ độc lập và trên đầu phát tự xử lý cuộc gọi. Trên đầu phát FYT và một số đầu phát khác, tính năng này yêu cầu thiết bị không hiển thị thanh cuộc gọi riêng. Có thể không hoạt động trên mọi thiết bị hoặc phiên bản firmware.</string>
+    <string name="raise_projection_during_call_description">Khi màn hình cuộc gọi che Android Auto, tính năng này đưa Android Auto trở lại phía trước. Hoạt động khi xe tay ga tự xử lý cuộc gọi, và yêu cầu xe tay ga không hiển thị thanh cuộc gọi riêng. Có thể không hoạt động trên mọi xe tay ga hoặc phiên bản phần mềm.</string>
     <string name="raise_projection_during_call_summary">Đưa Android Auto trở lại trên màn hình cuộc gọi. Có thể không hoạt động trên mọi thiết bị.</string>
     <string name="keep_calls_on_phone">Giữ cuộc gọi trên điện thoại</string>
     <string name="keep_calls_on_phone_summary">Cuộc gọi ở lại điện thoại khi dùng Android Auto. Âm thanh phát từ điện thoại.</string>
-    <string name="keep_calls_on_phone_description">Khi Android Auto chạy, cuộc gọi vẫn ở trên điện thoại. Trên một số thiết bị, ứng dụng yêu cầu thiết bị tắt tính năng rảnh tay của nó đối với điện thoại. Trên các thiết bị khác, ứng dụng giữ kết nối rảnh tay của điện thoại, nên ứng dụng điện thoại Bluetooth của thiết bị này không dùng được kết nối đó. Cuộc gọi đổ chuông và diễn ra trên điện thoại, dùng micrô của điện thoại, còn màn hình cuộc gọi của thiết bị không hiện ra. Âm thanh cuộc gọi không phát ra từ loa xe. Sau khi Android Auto kết thúc, thiết bị này có thể không nhận cuộc gọi cho đến khi điện thoại kết nối lại với thiết bị. Chỉ dùng khi cuộc gọi qua thiết bị này nghe kém hoặc màn hình cuộc gọi của nó che Android Auto.</string>
+    <string name="keep_calls_on_phone_description">Khi Android Auto chạy, cuộc gọi vẫn ở trên điện thoại. OpenAuto giữ kết nối rảnh tay của điện thoại, nên ứng dụng điện thoại Bluetooth của xe tay ga không dùng được kết nối đó. Cuộc gọi đổ chuông và diễn ra trên điện thoại, dùng micrô của điện thoại, còn màn hình cuộc gọi của xe tay ga không hiện ra. Âm thanh cuộc gọi không phát ra từ loa của xe tay ga. Sau khi Android Auto kết thúc, xe tay ga có thể không nhận cuộc gọi cho đến khi điện thoại kết nối lại với nó. Chỉ dùng khi cuộc gọi qua xe tay ga nghe kém hoặc màn hình cuộc gọi của nó che Android Auto.</string>
     <string name="show_over_lock_screen">Hiển thị trên màn hình khóa</string>
     <string name="show_over_lock_screen_summary">Bản đồ và chỉ đường vẫn hiển thị khi khóa. Chạm và nút bấm không có tác dụng.</string>
     <string name="show_over_lock_screen_help">Hiển thị hình ảnh Android Auto trên màn hình khóa để có thể xem bản đồ và chỉ đường mà không cần mở khóa. Khi thiết bị này đang khóa, không có gì được gửi tới điện thoại: thao tác chạm, nút bấm, núm xoay và nút giọng nói đều bị giữ lại, và bản đồ được đưa lên phía trước. Ngoại lệ duy nhất là “Cử chỉ khi đang khóa”, có thể gửi các phím đa phương tiện để đổi bài và phát lại. Nhấn Quay lại để mở khóa bằng mã PIN, hình mở khóa hoặc mật khẩu; sau đó mọi thứ hoạt động như bình thường. Nhạc, cuộc gọi và trợ lý giọng nói trên chính điện thoại không bị ảnh hưởng.</string>
@@ -1472,14 +1472,14 @@
     <string name="relock_idle_help">Thiết bị đã mở khóa sẽ vẫn mở chừng nào màn hình còn bật, và màn hình chiếu giữ cho màn hình luôn bật. Khi đặt thời gian ở đây, thiết bị tự khóa sau khi màn hình chiếu không được chạm và không có phím nào được nhấn trong khoảng thời gian đó. Màn hình tối đi trong giây lát, rồi hiển thị lại chế độ xem khi khóa. Tính năng này cần quyền tắt màn hình và chỉ tính khi màn hình chiếu đang ở phía trước.</string>
     <string name="audio_stream_settings">Luồng âm thanh</string>
     <string name="audio_stream_settings_description">Chọn luồng hệ thống mà mỗi kênh Android Auto sẽ phát trên đó.</string>
-    <string name="audio_stream_settings_info">Android Auto gửi âm thanh qua ba kênh: Đa phương tiện, Chỉ dẫn và Âm thanh hệ thống. Mỗi kênh được chuyển tới đầu máy qua một luồng hệ thống. Luồng bạn chọn quyết định kênh đó theo phím âm lượng nào và, trên nhiều đầu máy, có bật tiếng bộ khuếch đại cho kênh đó hay không. Hãy dùng nút loa để nghe âm thanh thử trên luồng trước khi lưu.</string>
+    <string name="audio_stream_settings_info">Android Auto gửi âm thanh qua ba kênh: Đa phương tiện, Chỉ dẫn và Âm thanh hệ thống. Mỗi kênh được chuyển tới xe tay ga qua một luồng hệ thống. Luồng bạn chọn quyết định kênh đó theo phím âm lượng nào và loa có phát kênh đó hay không. Hãy dùng nút loa để nghe âm thanh thử trên luồng trước khi lưu.</string>
     <string name="audio_routing">Định tuyến âm thanh</string>
     <string name="audio_routing_summary">Cách âm thanh Android Auto và CarPlay được gắn nhãn cho hệ thống.</string>
     <string name="audio_routing_auto">Tự động</string>
     <string name="audio_routing_streams">Luồng Android</string>
-    <string name="audio_routing_car">Mục đích âm thanh của xe (Android Automotive)</string>
-    <string name="audio_routing_help">Tự động: Dùng mục đích âm thanh của xe trên xe Android Automotive, dùng luồng Android trên mọi đầu phát khác.\n\nLuồng Android: Mỗi kênh phát trên luồng được chọn bên dưới, như trước đây. Chọn mục này nếu mất tiếng khi dùng mục đích âm thanh của xe.\n\nMục đích âm thanh của xe: Gắn nhãn âm thanh giống các ứng dụng tích hợp của xe, để chỉ dẫn dùng âm lượng dẫn đường và giảm nhạc thay vì tạm dừng. Chọn mục này nếu đầu phát của bạn định tuyến âm thanh như vậy nhưng không được nhận diện.</string>
-    <string name="audio_routing_car_hint">Mục đích âm thanh của xe đang được dùng, nên các lựa chọn luồng bên dưới không áp dụng.</string>
+    <string name="audio_routing_car">Mục đích âm thanh (Android Automotive)</string>
+    <string name="audio_routing_help">Tự động: Dùng mục đích âm thanh trên Android Automotive, dùng luồng Android ở mọi nơi khác, kể cả xe tay ga.\n\nLuồng Android: Mỗi kênh phát trên luồng được chọn bên dưới, như trước đây. Chọn mục này nếu mất tiếng khi dùng mục đích âm thanh.\n\nMục đích âm thanh: Gắn nhãn âm thanh giống các ứng dụng Android Automotive tích hợp sẵn, để chỉ dẫn dùng âm lượng dẫn đường và giảm nhạc thay vì tạm dừng. Chọn mục này nếu xe tay ga định tuyến âm thanh như vậy nhưng không được nhận diện.</string>
+    <string name="audio_routing_car_hint">Mục đích âm thanh đang được dùng, nên các lựa chọn luồng bên dưới không áp dụng.</string>
     <string name="audio_channel_media">Đa phương tiện</string>
     <string name="audio_channel_media_description">Phát từ ứng dụng: nhạc, podcast, radio và sách nói. Kênh duy nhất được gửi ở dạng stereo (48 kHz).</string>
     <string name="audio_channel_media_summary">Phát từ ứng dụng: nhạc, podcast, radio, sách nói. Âm thanh nổi, 48 kHz.</string>
@@ -1510,7 +1510,7 @@
     <string name="audio_stream_assistant">Trợ lý</string>
     <string name="audio_stream_unnamed_format">Luồng %1$d</string>
     <string name="audio_stream_unavailable_format">Luồng %1$d (không có trên thiết bị này)</string>
-    <string name="audio_stream_vendor_info">Đầu máy này có các luồng đầu ra mà Android gốc không có. Chúng được liệt kê bên dưới theo tên do chính hệ thống của đầu máy đặt. Bộ khuếch đại của xe thường được nối với những luồng này, nên hãy thử bằng nút loa nếu một kênh vẫn không có tiếng.</string>
+    <string name="audio_stream_vendor_info">Xe tay ga có các luồng đầu ra mà Android gốc không có. Chúng được liệt kê bên dưới theo tên do chính hệ thống của xe tay ga đặt. Loa thường được nối với những luồng này, nên hãy thử bằng nút loa nếu một kênh vẫn không có tiếng.</string>
     <string name="onb_audio_title">Âm thanh</string>
     <string name="onb_audio_help">Hãy kiểm tra xem Android Auto có phát âm thanh đúng trên thiết bị này không. Trước khi bắt đầu, hãy tăng âm lượng đài lên.</string>
     <string name="onb_audio_output_title">Đầu ra</string>
@@ -1534,12 +1534,12 @@
     <string name="native_driver_selection_timeout">Đếm ngược tự động kết nối</string>
     <string name="native_driver_selection_timeout_help">Ở chế độ Tự động, khi danh sách điện thoại điều khiển mở ra, nó đếm ngược rồi kết nối với điện thoại có khả năng nhất. Mục này đặt thời gian đếm ngược, từ 3 đến 30 giây. Chạm vào một điện thoại trước khi hết giờ để tự chọn. Chế độ Luôn hỏi không đếm ngược.</string>
     <string name="switch_driver">Chuyển điện thoại</string>
-    <string name="driver_device_connected">Trong xe / Đã kết nối</string>
+    <string name="driver_device_connected">Trên xe tay ga / Đã kết nối</string>
     <string name="driver_device_paired">Đã ghép đôi</string>
     <string name="driver_device_preferred">Ưu tiên</string>
     <string name="driver_device_last_used">Kết nối gần nhất</string>
     <string name="driver_selection_auto_in">Tự động kết nối với %2$s sau %1$ds...</string>
-    <string name="driver_selection_dialog_title">Chọn điện thoại người lái</string>
+    <string name="driver_selection_dialog_title">Chọn điện thoại của người đi xe</string>
     <string name="driver_none">Không có</string>
     <string name="show_all_devices">Hiển thị tất cả thiết bị Bluetooth</string>
     <string name="show_only_phones">Chỉ hiển thị điện thoại</string>
@@ -1591,14 +1591,14 @@
     <string name="five_ghz_channel">Kênh 5 GHz</string>
     <string name="five_ghz_channel_auto">Tự động</string>
     <string name="five_ghz_channel_option">Kênh %1$d (%2$d MHz)</string>
-    <string name="five_ghz_channel_hint">Kênh chỉ là một yêu cầu, không phải điều bảo đảm. Nhiều thiết bị chỉ tạo mạng trên kênh do trình điều khiển Wi-Fi của chính nó chọn, và ứng dụng chỉ có thể cho bạn biết điều đó sau khi đã thử. Nếu không kênh 5 GHz nào hoạt động và điện thoại vẫn không thấy mạng, hãy đổi băng tần ở phía trên.</string>
+    <string name="five_ghz_channel_hint">Kênh chỉ là một yêu cầu, không phải điều bảo đảm. Xe tay ga có thể chỉ tạo mạng ở nơi trình điều khiển Wi-Fi của chính nó chọn, và ứng dụng chỉ có thể cho bạn biết điều đó sau khi đã thử. Nếu không kênh 5 GHz nào hoạt động và điện thoại vẫn không thấy mạng, hãy đổi băng tần ở phía trên.</string>
     <string name="wifi_direct_stable_identity">Giữ nguyên mạng Wi-Fi Direct</string>
     <string name="wifi_direct_stable_identity_description">Sử dụng cùng một tên mạng và mật khẩu mỗi lần, để điện thoại kết nối lại với mạng đã biết. Hãy dùng dòng bên dưới để làm mới chúng.</string>
     <string name="wifi_direct_stable_identity_summary">Dùng lại một tên mạng và mật khẩu để điện thoại tham gia lại.</string>
     <string name="wifi_direct_new_identity">Nhận dạng mạng Wi-Fi Direct mới</string>
-    <string name="wifi_direct_new_identity_help">Trên phiên bản Android này, hệ thống chọn tên và mật khẩu Wi-Fi Direct. Thao tác này khiến hệ thống quên nhóm đã lưu, nên nó chọn tên và mật khẩu mới. Sau đó điện thoại thiết lập lại thiết bị này qua Bluetooth, như một đầu máy mới. Dùng khi điện thoại cứ thử một mạng mà nó không còn tham gia được.</string>
+    <string name="wifi_direct_new_identity_help">Trên phiên bản Android này, hệ thống chọn tên và mật khẩu Wi-Fi Direct. Thao tác này khiến hệ thống quên nhóm đã lưu, nên nó chọn tên và mật khẩu mới. Sau đó điện thoại thiết lập lại xe tay ga qua Bluetooth, như một xe tay ga mới. Dùng khi điện thoại cứ thử một mạng mà nó không còn tham gia được.</string>
     <string name="wifi_direct_new_identity_none">Được chọn ở lần kết nối tiếp theo</string>
-    <string name="wifi_direct_new_identity_confirm">Chọn tên và mật khẩu mới cho nhóm, áp dụng từ lần kết nối tiếp theo. Điện thoại sẽ được thiết lập qua Bluetooth như thể đây là một đầu máy mới. Hãy làm vậy nếu điện thoại cứ thử một mạng mà nó không còn vào được.</string>
+    <string name="wifi_direct_new_identity_confirm">Chọn tên và mật khẩu mới cho nhóm, áp dụng từ lần kết nối tiếp theo. Điện thoại sẽ được thiết lập qua Bluetooth như thể đây là một xe tay ga mới. Hãy làm vậy nếu điện thoại cứ thử một mạng mà nó không còn vào được.</string>
     <string name="wifi_direct_new_identity_done">Nhận dạng mạng mới sẽ được dùng từ lần kết nối tiếp theo.</string>
     <string name="wifi_direct_new_identity_applied">Đang thiết lập nhận dạng mạng mới. Điện thoại sẽ được yêu cầu kết nối vào mạng này ở lần kết nối tiếp theo.</string>
     <string name="wifi_direct_stable_identity_description_legacy">Trên phiên bản Android này, hệ thống tự chọn tên mạng và ứng dụng không thể yêu cầu tên cụ thể. Hãy giữ tùy chọn này bật để điện thoại kết nối lại với mạng đã biết, nếu hệ thống còn giữ mạng đó. Dùng dòng bên dưới để làm mới.</string>
@@ -1716,7 +1716,7 @@
     <string name="wifi_direct_group_identity_help">Tên và mật khẩu Wi-Fi Direct mà điện thoại nhận để tham gia thiết bị này. Để ứng dụng chọn, hoặc tự nhập. “Chọn mới cho tôi” khiến ứng dụng chọn một cặp mới. Nếu bạn đổi mật khẩu, ứng dụng cũng đổi tên, vì điện thoại không thể tham gia lại mạng có cùng tên nhưng mật khẩu mới.</string>
     <string name="wifi_direct_group_identity_auto">Do ứng dụng chọn. Chạm để tự đặt.</string>
     <string name="wifi_direct_group_identity_pick_new">Chọn mới cho tôi</string>
-    <string name="wifi_direct_group_identity_message">Tên và mật khẩu mà điện thoại của bạn nhận được để tham gia đầu máy này. Đổi mật khẩu cũng đổi luôn tên, vì điện thoại không thể tham gia lại một mạng có tên giữ nguyên mà mật khẩu thì không.</string>
+    <string name="wifi_direct_group_identity_message">Tên và mật khẩu mà điện thoại của bạn nhận được để tham gia xe tay ga. Đổi mật khẩu cũng đổi luôn tên, vì điện thoại không thể tham gia lại một mạng có tên giữ nguyên mà mật khẩu thì không.</string>
     <string name="wifi_direct_group_identity_name_hint">Tên mạng</string>
     <string name="wifi_direct_group_identity_passphrase_hint">Mật khẩu, từ 8 đến 63 ký tự</string>
     <string name="wifi_direct_group_identity_invalid_name">Không thể dùng tên này. Hãy nhập một tên ngắn như MyCar, hoặc một tên đầy đủ bắt đầu bằng DIRECT- và hai chữ cái hoặc chữ số, tối đa 32 ký tự.</string>
@@ -1896,14 +1896,14 @@
     <!-- Wi-Fi restart, Shizuku scan control and head unit Bluetooth -->
     <string name="hct_aa_wake_not_sent">Trạng thái kết nối đã thay đổi nên chưa kết nối lại điện thoại. Hãy thử lại sau khi hoạt động kết nối hiện tại kết thúc.</string>
     <string name="hct_aa_selection_pending">Kết nối điện thoại trước đó vẫn đang được xử lý. Lựa chọn này chưa thay thế nó.</string>
-    <string name="hct_aa_wake_unconfirmed">Đầu phát chưa hoàn tất kết nối Android Auto. Hãy chọn lại điện thoại để thử lại, hoặc kết nối lại từ cài đặt Bluetooth của điện thoại. Open Headunit vẫn đang chờ Android Auto.</string>
-    <string name="hct_aa_no_paired_phone">Không tìm thấy điện thoại đã lưu trong danh sách Bluetooth của đầu phát. Hãy ghép nối điện thoại bằng ứng dụng Bluetooth của đầu phát, rồi chọn điện thoại tại đây.</string>
-    <string name="hct_aa_waiting_existing_bluetooth">Bluetooth đã được kết nối. Đang chờ đầu phát mở Android Auto; kết nối hiện có sẽ không bị khởi động lại.</string>
+    <string name="hct_aa_wake_unconfirmed">Xe tay ga chưa hoàn tất kết nối Android Auto. Hãy chọn lại điện thoại để thử lại, hoặc kết nối lại từ cài đặt Bluetooth của điện thoại. OpenAuto vẫn đang chờ Android Auto.</string>
+    <string name="hct_aa_no_paired_phone">Không tìm thấy điện thoại đã lưu trong danh sách Bluetooth của xe tay ga. Hãy ghép nối điện thoại trong cài đặt Bluetooth của xe tay ga, rồi chọn điện thoại tại đây.</string>
+    <string name="hct_aa_waiting_existing_bluetooth">Bluetooth đã được kết nối. Đang chờ xe tay ga mở Android Auto; kết nối hiện có sẽ không bị khởi động lại.</string>
     <string name="hct_aa_bluetooth_busy">Bluetooth đang bận. Android Auto sẽ không khởi động lại cuộc gọi hoặc kết nối đang hoạt động.</string>
-    <string name="hct_aa_handoff_unavailable">Đầu phát chưa cung cấp kết nối Android Auto. Open Headunit đã dừng lần thử này.</string>
-    <string name="bt_manufacturer_devices_title">Thiết bị ghép nối qua đầu phát</string>
-    <string name="bt_manufacturer_devices_message">Đầu phát đã lưu các thiết bị này trong danh sách Bluetooth riêng:\n\n%1$s\n\nAndroid không liệt kê chúng là đã ghép nối. Tại đây không thể chọn chúng cho trình kích hoạt Bluetooth của Android hoặc đánh thức điện thoại. Danh sách đã lưu này không cho biết thiết bị có đang kết nối hay không, hoặc có kết nối Android Auto hay không.</string>
-    <string name="bt_manufacturer_devices_android_unavailable">Đầu phát đã lưu các thiết bị này trong danh sách Bluetooth riêng:\n\n%1$s\n\nHiện không có danh sách Bluetooth của Android. Chỉ riêng danh sách đã lưu này không thể dùng cho trình kích hoạt Bluetooth của Android hoặc đánh thức điện thoại. Danh sách không cho biết thiết bị có đang kết nối hay không, hoặc có kết nối Android Auto hay không.</string>
+    <string name="hct_aa_handoff_unavailable">Xe tay ga chưa cung cấp kết nối Android Auto. OpenAuto đã dừng lần thử này.</string>
+    <string name="bt_manufacturer_devices_title">Thiết bị ghép nối qua xe tay ga</string>
+    <string name="bt_manufacturer_devices_message">Xe tay ga đã lưu các thiết bị này trong danh sách Bluetooth riêng:\n\n%1$s\n\nAndroid không liệt kê chúng là đã ghép nối. Tại đây không thể chọn chúng cho trình kích hoạt Bluetooth của Android hoặc đánh thức điện thoại. Danh sách đã lưu này không cho biết thiết bị có đang kết nối hay không, hoặc có kết nối Android Auto hay không.</string>
+    <string name="bt_manufacturer_devices_android_unavailable">Xe tay ga đã lưu các thiết bị này trong danh sách Bluetooth riêng:\n\n%1$s\n\nHiện không có danh sách Bluetooth của Android. Chỉ riêng danh sách đã lưu này không thể dùng cho trình kích hoạt Bluetooth của Android hoặc đánh thức điện thoại. Danh sách không cho biết thiết bị có đang kết nối hay không, hoặc có kết nối Android Auto hay không.</string>
     <string name="connection_issue_banner_wifi_direct_stuck">Wi-Fi Direct trên thiết bị này bị treo và chỉ khởi động lại Wi-Fi mới giải phóng được. Nhấn để khởi động lại Wi-Fi.</string>
     <string name="wifi_restart_running">Đang khởi động lại Wi-Fi…</string>
     <string name="wifi_restart_failed">Không thể khởi động lại Wi-Fi. Hãy tắt rồi bật lại tại đây.</string>

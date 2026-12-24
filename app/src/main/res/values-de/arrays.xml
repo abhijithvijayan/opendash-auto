@@ -6,7 +6,7 @@
         <item>Manuelle Zeit</item>
         <item>Lichtsensor</item>
         <item>Bildschirmhelligkeit</item>
-        <item>Autoscheinwerfer-Signal (ILL+)</item>
+        <item>Scheinwerfer-Signal (ILL+)</item>
         <item>Standort (nach Gebiet)</item>
         <item>Automatisch (System)</item>
         <item>System theme signal</item>
@@ -20,7 +20,7 @@
         <item>Manuelle Zeit</item>
         <item>Lichtsensor</item>
         <item>Bildschirmhelligkeit</item>
-        <item>Autoscheinwerfer-Signal (ILL+)</item>
+        <item>Scheinwerfer-Signal (ILL+)</item>
         <item>Standort (nach Gebiet)</item>
         <item>System theme signal</item>
 </string-array>

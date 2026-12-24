@@ -6,7 +6,7 @@
         <item>Kézi idő</item>
         <item>Fény érzékelő</item>
         <item>Kijelző fényerő</item>
-        <item>Autó fényszóró jelzés (ILL+)</item>
+        <item>Fényszóró jelzés (ILL+)</item>
         <item>Hely (terület szerint)</item>
         <item>Automatikus (Rendszer)</item>
         <item>System theme signal</item>
@@ -20,7 +20,7 @@
         <item>Kézi idő</item>
         <item>Fényérzékelő</item>
         <item>Képernyő fényereje</item>
-        <item>Autó fényszóró jelzés (ILL+)</item>
+        <item>Fényszóró jelzés (ILL+)</item>
         <item>Hely (terület szerint)</item>
         <item>System theme signal</item>
 </string-array>
