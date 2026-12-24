@@ -1395,6 +1395,10 @@ class Settings(private val context: Context) {
         get() = prefs.getString("vehicle-year", "2025")!!
         set(value) { prefs.edit().putString("vehicle-year", value).apply() }
 
+    /** The rider set make, model or year themselves; OpenDash's names for the scooter then stay out. */
+    fun hasStoredVehicleIdentity(): Boolean =
+        prefs.contains("vehicle-make") || prefs.contains("vehicle-model") || prefs.contains("vehicle-year")
+
     var vehicleId: String
         get() = prefs.getString("vehicle-id", "headlessunit-001")!!
         set(value) { prefs.edit().putString("vehicle-id", value).apply() }

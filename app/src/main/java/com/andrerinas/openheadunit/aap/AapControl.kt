@@ -4,7 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import com.andrerinas.openheadunit.aap.protocol.Channel
-import com.andrerinas.openheadunit.aap.protocol.messages.DrivingStatusEvent
+import com.andrerinas.openheadunit.aap.protocol.messages.SensorEvent
+import `in`.abhijithvijayan.opendash.auto.OpenDashLink
+import `in`.abhijithvijayan.opendash.auto.OpenDashSensors
 import com.andrerinas.openheadunit.aap.protocol.messages.LocationSourceAnnouncementPolicy
 import com.andrerinas.openheadunit.aap.protocol.messages.LocationUpdateEvent
 import com.andrerinas.openheadunit.aap.protocol.messages.ServiceDiscoveryResponse
@@ -369,7 +371,9 @@ internal class AapControlSensor(
     override fun execute(message: AapMessage): Int {
         when (message.type) {
             Sensors.SensorsMsgType.SENSOR_STARTREQUEST_VALUE -> {
-                val request = message.parse(Sensors.SensorRequest.newBuilder()).build()
+                // buildPartial: a sensor our proto's enum does not name (the energy model, 23)
+                // arrives with its type in the unknown fields, which build() would reject.
+                val request = message.parse(Sensors.SensorRequest.newBuilder()).buildPartial()
                 return sensorStartRequest(request, message.channel)
             }
             else -> AppLog.e("Unsupported Sensor message type: ${message.type}")
@@ -378,9 +382,11 @@ internal class AapControlSensor(
     }
 
     private fun sensorStartRequest(request: Sensors.SensorRequest, channel: Int): Int {
-        AppLog.i("Sensor Start Request sensor: %s, minUpdatePeriod: %d", request.type.name, request.minUpdatePeriod)
+        val type = OpenDashSensors.requestedType(request) ?: -1
+        AppLog.i("Sensor Start Request sensor: %s, minUpdatePeriod: %d",
+            Sensors.SensorType.forNumber(type)?.name ?: type.toString(), request.minUpdatePeriod)
 
-        val accepted = aapTransport.sensorSubscriptions.request(request.type.number, request.minUpdatePeriod) { valid ->
+        val accepted = aapTransport.sensorSubscriptions.request(type, request.minUpdatePeriod) { valid ->
             val msg = AapMessage(channel, Sensors.SensorsMsgType.SENSOR_STARTRESPONSE_VALUE, Sensors.SensorResponse.newBuilder()
                     .setStatus(if (valid) Common.MessageStatus.STATUS_SUCCESS else Common.MessageStatus.STATUS_INVALID_SENSOR)
                     .build())
@@ -388,18 +394,22 @@ internal class AapControlSensor(
             aapTransport.sendSensorResponse(msg)
         }
         if (!accepted || request.minUpdatePeriod == -1L) return 0
-        if (request.type == Sensors.SensorType.DRIVING_STATUS) {
-            aapTransport.send(DrivingStatusEvent(Sensors.SensorBatch.DrivingStatusData.Status.UNRESTRICTED))
+        if (type == Sensors.SensorType.DRIVING_STATUS_VALUE) {
+            // Unrestricted, as upstream, unless OpenDash says the rider is riding.
+            aapTransport.send(SensorEvent(type, OpenDashSensors.drivingStatusBatch(OpenDashLink.drivingStatus())))
+        } else {
+            // OpenDash's battery, range, speed and energy model, so the phone does not wait for a change.
+            OpenDashLink.latestEvent(type)?.let { aapTransport.send(it) }
         }
 
-        if (request.type == Sensors.SensorType.NIGHT) {
+        if (type == Sensors.SensorType.NIGHT_VALUE) {
             AppLog.i("Night sensor requested. Triggering immediate update.")
             val intent = Intent(AapService.ACTION_REQUEST_NIGHT_MODE_UPDATE)
             intent.setPackage(context.packageName)
             context.sendBroadcast(intent)
         }
 
-        if (request.type == Sensors.SensorType.LOCATION &&
+        if (type == Sensors.SensorType.LOCATION_VALUE &&
             LocationSourceAnnouncementPolicy.announcesLocation(
                 settings.useGpsForNavigation,
                 App.provide(context).commManager.isLoopbackSession)) {

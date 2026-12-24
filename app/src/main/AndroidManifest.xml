@@ -17,6 +17,8 @@
         <package android:name="com.roadrover.carinfo" />
         <package android:name="com.dftc.carinput" />
         <package android:name="com.olaelectric.hmiclient" />
+        <!-- OpenDash, whose projection link this app binds during a session (Android 11+). -->
+        <package android:name="in.abhijithvijayan.opendash" />
         <!-- Tengshi stock UI: asked to hand the speakers back after its car screen. -->
         <package android:name="com.ts.MainUI" />
         <intent>
@@ -67,6 +69,9 @@
         android:name="${applicationId}.permission.NAVIGATION_UPDATE"
         android:protectionLevel="signature" />
 
+    <!-- OpenDash's projection link (ProjectionContract.PERMISSION): signature-level, so granted
+         only when this app is signed with OpenDash's key. -->
+    <uses-permission android:name="in.abhijithvijayan.opendash.permission.PROJECTION" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
