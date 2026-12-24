@@ -11,7 +11,7 @@ object DriverCandidatePolicy {
     enum class Verdict { PHONE, UNKNOWN, NOT_A_PHONE }
 
     enum class Reason {
-        AUDIO_GATEWAY, HANDS_FREE_UNIT, LOW_ENERGY_ONLY, CLASS_PHONE, CLASS_NOT_PHONE,
+        IPHONE, AUDIO_GATEWAY, HANDS_FREE_UNIT, LOW_ENERGY_ONLY, CLASS_PHONE, CLASS_NOT_PHONE,
         GATEWAY_BUT_CLASS_NOT_PHONE, GATEWAY_BUT_CLASS_UNCATEGORIZED, PINNED, NO_SIGNAL
     }
 
@@ -30,6 +30,10 @@ object DriverCandidatePolicy {
     /** Hands-Free unit and A2DP Sink: the car's half, which a dongle, a radio or a headset carries. */
     const val HFP_HF_UUID = HfpServiceRecordPolicy.HANDS_FREE_UUID
     const val A2DP_SINK_UUID = "0000110b-0000-1000-8000-00805f9b34fb"
+    /** Apple's iAP over Bluetooth: an iPhone has it, an Android phone never does. */
+    const val IAP_UUID = "00000000-deca-fade-deca-deafdecacafe"
+    /** Android Auto's own wireless record. */
+    const val ANDROID_AUTO_UUID = "4de17a00-52cb-11e6-bdf4-0800200c9a66"
 
     // Values of android.bluetooth.BluetoothClass.Device and BluetoothDevice.DEVICE_TYPE_LE, copied
     // so the policy needs no android import.
@@ -78,6 +82,9 @@ object DriverCandidatePolicy {
         if (pin == Pin.PROVEN) return Classification(Verdict.PHONE, Reason.PINNED)
 
         val records = uuids.orEmpty().map { it.lowercase() }
+        // An iPhone is a phone by class and records but can never run Android Auto (OpenDash
+        // riders pair theirs for CarPlay): dialling it only delays the real phone.
+        if (IAP_UUID in records && ANDROID_AUTO_UUID !in records) return Classification(Verdict.NOT_A_PHONE, Reason.IPHONE)
         val gateway = records.any { it in AUDIO_GATEWAY_UUIDS }
         val ruledOutByClass = hasDeviceClass && (
             majorDeviceClass in NON_PHONE_MAJORS ||
@@ -109,6 +116,7 @@ object DriverCandidatePolicy {
 
     /** The reason in a reporter's words, for the log line beside each device. */
     fun reasonText(classification: Classification, deviceClass: Int = 0): String = when (classification.reason) {
+        Reason.IPHONE -> "an iPhone (Apple's iAP record, no Android Auto record)"
         Reason.AUDIO_GATEWAY -> "advertises the Audio Gateway record"
         Reason.HANDS_FREE_UNIT -> "advertises the Hands-Free unit or A2DP Sink record and no Audio Gateway"
         Reason.LOW_ENERGY_ONLY -> "bonded over Bluetooth LE only"
