@@ -322,6 +322,7 @@ class OnboardingActivity : BaseActivity() {
             showsAndroidAuto = settings.showsAndroidAuto(),
             showsCarPlay = settings.showsCarPlay(),
             showsExternalGps = settings.showsExternalGps(),
+            carPlayBuilt = com.andrerinas.openheadunit.BuildConfig.CARPLAY,
         )
 
     /** The steps actually shown, in order, after removing the ones that do not apply. */
@@ -330,6 +331,7 @@ class OnboardingActivity : BaseActivity() {
             showsAndroidAuto = settings.showsAndroidAuto(),
             showsCarPlay = settings.showsCarPlay(),
             showsExternalGps = settings.showsExternalGps(),
+            carPlayBuilt = com.andrerinas.openheadunit.BuildConfig.CARPLAY,
         )
 
     /** Move forward to the next visible step, or finish on the last one. */

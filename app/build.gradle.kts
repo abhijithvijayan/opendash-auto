@@ -46,7 +46,7 @@ android {
         dir.name.removePrefix("values-")
     }?.sorted() ?: emptyList()
 
-    println("Detected available locales: $availableLocales")
+    println("Detected available locales: $availableLocales (OpenDash Auto ships English only)")
 
     // Which commit an APK was built from. versionName and versionCode do not move between two
     // candidates of the same fix, so they cannot identify a build; this can. A "-dirty" suffix
@@ -103,7 +103,15 @@ android {
 
         // Store available locales in BuildConfig for runtime access
         // This is scanned at build time from values-XX directories
-        buildConfigField("String", "AVAILABLE_LOCALES", "\"${availableLocales.joinToString(",")}\"")
+        // English only (localeFilters below), so the language picker offers no locale the APK lacks.
+        buildConfigField("String", "AVAILABLE_LOCALES", "\"\"")
+        // The CarPlay half of Open Headunit is switched off in this build; R8 drops what only it reaches.
+        buildConfigField("boolean", "CARPLAY", "false")
+
+        // The scooter head units are ARM (SDM450: arm64-v8a, with armeabi-v7a for 32-bit userspace).
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
         buildConfigField("String", "GIT_SHA", "\"$gitDescription\"")
 
         externalNativeBuild {
@@ -111,6 +119,10 @@ android {
                 cppFlags("")
             }
         }
+    }
+
+    androidResources {
+        localeFilters += listOf("en")
     }
 
     flavorDimensions.add("distribution")

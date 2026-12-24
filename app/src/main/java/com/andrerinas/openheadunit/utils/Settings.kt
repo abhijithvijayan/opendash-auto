@@ -1,5 +1,6 @@
 package com.andrerinas.openheadunit.utils
 
+import com.andrerinas.openheadunit.BuildConfig
 import com.andrerinas.openheadunit.connection.usb.UsbAutoStartPolicy
 import com.andrerinas.openheadunit.connection.usb.UsbPlugInPolicy
 import com.andrerinas.openheadunit.connection.usb.UsbSelectionPolicy
@@ -827,8 +828,9 @@ class Settings(private val context: Context) {
 
     var softwareVideoDecoder: SoftwareVideoDecoder
         get() {
-            val value = prefs.getInt("software-video-decoder", SoftwareVideoDecoder.BUNDLED_FFMPEG.value)
-            return SoftwareVideoDecoder.fromInt(value) ?: SoftwareVideoDecoder.BUNDLED_FFMPEG
+            // OpenDash Auto ships without the FFmpeg libraries, so the device's own decoder is the default.
+            val value = prefs.getInt("software-video-decoder", SoftwareVideoDecoder.DEVICE_MEDIACODEC.value)
+            return SoftwareVideoDecoder.fromInt(value) ?: SoftwareVideoDecoder.DEVICE_MEDIACODEC
         }
         set(value) { prefs.edit().putInt("software-video-decoder", value.value).apply() }
 
@@ -982,12 +984,12 @@ class Settings(private val context: Context) {
 
     /** Opens a plugged-in CarPlay box instead of ignoring it. Off until a real box and iPhone pass. */
     var carPlayBoxEnabled: Boolean
-        get() = prefs.getBoolean("carplay-box-enabled", false)
+        get() = BuildConfig.CARPLAY && prefs.getBoolean("carplay-box-enabled", false)
         set(value) { prefs.edit().putBoolean("carplay-box-enabled", value).apply() }
 
     /** Opens an iPhone itself, with no box. Off until an iPhone round passes. */
     var carPlayNativeEnabled: Boolean
-        get() = prefs.getBoolean("carplay-native-enabled", false)
+        get() = BuildConfig.CARPLAY && prefs.getBoolean("carplay-native-enabled", false)
         set(value) { prefs.edit().putBoolean("carplay-native-enabled", value).apply() }
 
     /** Which network wireless CarPlay puts the iPhone on. WiFi Direct unless the user picks a named network. */
@@ -1685,6 +1687,7 @@ class Settings(private val context: Context) {
 
     var projectionPlatform: ProjectionPlatform
         get() {
+            if (!BuildConfig.CARPLAY) return ProjectionPlatform.ANDROID_AUTO
             val stored = ProjectionPlatform.fromKey(prefs.getString("projection-platform", null))
             if (stored != null) return stored
             val migrated = if (carPlayNativeEnabled || carPlayBoxEnabled) {

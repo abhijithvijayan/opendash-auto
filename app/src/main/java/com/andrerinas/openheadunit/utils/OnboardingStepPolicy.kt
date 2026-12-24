@@ -28,7 +28,9 @@ object OnboardingStepPolicy {
         showsAndroidAuto: Boolean,
         showsCarPlay: Boolean,
         showsExternalGps: Boolean,
+        carPlayBuilt: Boolean = true,
     ): Boolean = when (step) {
+        STEP_PLATFORM -> !carPlayBuilt
         STEP_CARPLAY -> !showsCarPlay
         STEP_VEHICLE -> !showsAndroidAuto
         STEP_GPS -> !showsExternalGps
@@ -39,7 +41,8 @@ object OnboardingStepPolicy {
         showsAndroidAuto: Boolean,
         showsCarPlay: Boolean,
         showsExternalGps: Boolean,
+        carPlayBuilt: Boolean = true,
     ): List<Int> = (0 until STEP_COUNT).filter {
-        !isHidden(it, showsAndroidAuto, showsCarPlay, showsExternalGps)
+        !isHidden(it, showsAndroidAuto, showsCarPlay, showsExternalGps, carPlayBuilt)
     }
 }
