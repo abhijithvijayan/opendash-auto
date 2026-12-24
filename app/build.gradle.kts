@@ -89,15 +89,13 @@ android {
     }
 
     defaultConfig {
-        // Keep the original Play Store application id so the app stays the same listing (reviews,
-        // installs, testers) and existing users just get a normal update. Only the display name
-        // changed to Open Headunit. The code package and namespace stay openheadunit, so the
-        // applicationId deliberately differs from the namespace, like com.google.talk for Hangouts.
-        applicationId = "com.andrerinas.headunitrevived"
+        // OpenDash Auto, the scooter build of Open Headunit 4.2.2. The code package and namespace
+        // stay upstream's (com.andrerinas.openheadunit) so upstream changes keep merging.
+        applicationId = "in.abhijithvijayan.opendash.auto"
         minSdk = 16
         targetSdk = 36
-        versionCode = 133
-        versionName = "4.2.2"
+        versionCode = 1
+        versionName = "0.1.0"
         setProperty("archivesBaseName", "${applicationId}_${versionName}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true
@@ -141,39 +139,20 @@ android {
             // keyAlias = property("HEADUNIT_KEYSTORE_ALIAS") as String
             // keyPassword = property("HEADUNIT_KEYSTORE_PASSWORD") as String
         }
+        // Release keys live outside the repository. The path of a key.properties file (storeFile,
+        // storePassword, keyAlias, keyPassword) comes from -PopendashKeyProperties=<path> or the
+        // OPENDASH_KEY_PROPERTIES environment variable. Without one the release build is unsigned.
         create("release") {
-            val defaultStoreFile = when {
-                rootProject.file("headunit-release-key.jks").exists() -> rootProject.file("headunit-release-key.jks")
-                file("../headunit-release-key.jks").exists() -> file("../headunit-release-key.jks")
-                else -> null
-            }
-            if (defaultStoreFile != null) {
-                storeFile = defaultStoreFile
-            }
-            keyAlias = "headunit-revived"
-
-            val keyfile = rootProject.file("key.properties")
-            val signingPropsFile = rootProject.file("secrets.properties")
-
-            if (keyfile.exists()) {
+            val keyPropsPath = (project.findProperty("opendashKeyProperties") as? String)
+                ?: System.getenv("OPENDASH_KEY_PROPERTIES")
+            val keyfile = keyPropsPath?.let { file(it) }
+            if (keyfile != null && keyfile.isFile) {
                 val keyprops = Properties()
-                keyprops.load(FileInputStream(keyfile))
-
-                if (keyprops.containsKey("storeFile")) storeFile = file(keyprops.getProperty("storeFile"))
-                if (keyprops.containsKey("storePassword")) storePassword = keyprops.getProperty("storePassword")
-                if (keyprops.containsKey("keyAlias")) keyAlias = keyprops.getProperty("keyAlias")
-                if (keyprops.containsKey("keyPassword")) keyPassword = keyprops.getProperty("keyPassword")
-            } else if (signingPropsFile.exists()) {
-                val props = Properties()
-                props.load(FileInputStream(signingPropsFile))
-
-                storePassword = props.getProperty("HEADUNIT_KEYSTORE_PASSWORD")
-                keyPassword = props.getProperty("HEADUNIT_KEY_PASSWORD")
-            } else {
-                val envStorePass = System.getenv("HEADUNIT_KEYSTORE_PASSWORD") ?: (project.findProperty("HEADUNIT_KEYSTORE_PASSWORD") as? String)
-                val envKeyPass = System.getenv("HEADUNIT_KEY_PASSWORD") ?: (project.findProperty("HEADUNIT_KEY_PASSWORD") as? String)
-                if (envStorePass != null) storePassword = envStorePass
-                if (envKeyPass != null) keyPassword = envKeyPass
+                FileInputStream(keyfile).use { keyprops.load(it) }
+                keyprops.getProperty("storeFile")?.let { storeFile = keyfile.parentFile.resolve(it).takeIf { f -> f.isFile } ?: file(it) }
+                storePassword = keyprops.getProperty("storePassword")
+                keyAlias = keyprops.getProperty("keyAlias")
+                keyPassword = keyprops.getProperty("keyPassword")
             }
         }
     }
