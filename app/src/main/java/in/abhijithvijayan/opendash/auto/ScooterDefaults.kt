@@ -47,7 +47,7 @@ object ScooterDefaults {
     fun fpsFor(refreshHz: Float): Int = if (refreshHz >= 59f) 60 else 30
 
     fun fps(context: Context): Int {
-        val refresh = try {
+        val refresh = if (android.os.Build.VERSION.SDK_INT < 17) null else try {
             (context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)
                 ?.getDisplay(Display.DEFAULT_DISPLAY)?.refreshRate
         } catch (e: Exception) {
