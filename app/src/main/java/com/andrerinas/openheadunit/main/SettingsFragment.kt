@@ -3682,9 +3682,12 @@ class SettingsFragment : Fragment() {
     private fun showResolutionDialog() {
         val (pw, ph) = realPanelResolution()
         val recommended = com.andrerinas.openheadunit.utils.SystemOptimizer.recommendedResolution(pw, ph)
+        // OpenDash Auto: the panel ceiling (1080p on a 1280x768 panel) only limits the choice; the
+        // one recommended is the scooter's own 800x480, the 5:3 tier that fills either panel.
+        val scooterPick = `in`.abhijithvijayan.opendash.auto.ScooterDefaults.RESOLUTION
         val labels = Settings.Resolution.allResolutions.map { r ->
             when {
-                r.id == recommended.id -> getString(R.string.resolution_recommended_format, r.resName)
+                r.id == scooterPick.id -> getString(R.string.resolution_recommended_format, r.resName)
                 r.width >= HIGH_BANDWIDTH_WIDTH -> getString(R.string.resolution_high_bandwidth_format, r.resName)
                 else -> r.resName
             }
@@ -3701,9 +3704,9 @@ class SettingsFragment : Fragment() {
                     // shared panel ceiling (recommended), which is also what the runtime cap and the
                     // DPI use (issue #767).
                     panelKnown && (picked.width > recommended.width || picked.height > recommended.height) ->
-                        showResolutionTooHighDialog(which, recommended.id, recommended.resName)
+                        showResolutionTooHighDialog(which, scooterPick.id, recommended.resName)
                     picked.width >= HIGH_BANDWIDTH_WIDTH ->
-                        showResolutionBandwidthDialog(which, recommended.id)
+                        showResolutionBandwidthDialog(which, scooterPick.id)
                     else -> applyResolution(which)
                 }
             }
