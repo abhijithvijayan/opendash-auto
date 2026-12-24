@@ -6,22 +6,26 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.media.AudioManager
 import android.os.SystemClock
+import android.view.KeyEvent
 import androidx.core.content.ContextCompat
 import com.andrerinas.openheadunit.App
 import com.andrerinas.openheadunit.connection.carkey.CarKeyReceiver
 import com.andrerinas.openheadunit.input.LockedInputPolicy
 import com.andrerinas.openheadunit.utils.AppLog
+import `in`.abhijithvijayan.opendash.auto.HandlebarTriplePress
 
 /**
  * Ola S1 handlebar volume. The buttons never become key events: the dash only steps STREAM_MUSIC.
  * With Send Volume Buttons To The Phone on, each step goes to the phone as a volume key, and the
  * dash level comes back when the session ends. Registered only where MoveOS is installed.
+ * OpenDash Auto: three quick presses one way skip a track ([HandlebarTriplePress]).
  */
 class OlaVolumeReceiver : BroadcastReceiver(), CarKeyReceiver {
 
     private var context: Context? = null
     private var audioManager: AudioManager? = null
     private var mid = -1
+    private val triplePress = HandlebarTriplePress()
     private var restore = -1
 
     override val isSupported = true
@@ -78,9 +82,22 @@ class OlaVolumeReceiver : BroadcastReceiver(), CarKeyReceiver {
         if (LockedInputPolicy.engaged) return
         // Turned off mid-session: the dash keeps its steps and nothing snaps them back.
         if (!App.provide(context).settings.volumeKeysToPhone) return
-        AppLog.i("OlaVolumeReceiver: dash volume step, sending keycode $key to the phone")
-        // Each step is its own press and no key event copies it, so a quick second press is not dropped.
-        handleClick(context, key, source = ROUTE, downTime = SystemClock.uptimeMillis())
+        val now = SystemClock.uptimeMillis()
+        when (val action = triplePress.step(up = key == KeyEvent.KEYCODE_VOLUME_UP, nowMs = now)) {
+            HandlebarTriplePress.Action.Volume -> {
+                AppLog.i("OlaVolumeReceiver: dash volume step, sending keycode $key to the phone")
+                // Each step is its own press and no key event copies it, so a quick second press is not dropped.
+                handleClick(context, key, source = ROUTE, downTime = now)
+            }
+            is HandlebarTriplePress.Action.Skip -> {
+                // OpenDash Auto: three quick presses skip a track; the two volume steps before it are taken back.
+                val undo = if (action.next) KeyEvent.KEYCODE_VOLUME_DOWN else KeyEvent.KEYCODE_VOLUME_UP
+                val skip = if (action.next) KeyEvent.KEYCODE_MEDIA_NEXT else KeyEvent.KEYCODE_MEDIA_PREVIOUS
+                AppLog.i("OlaVolumeReceiver: triple press, sending keycode $skip to the phone")
+                repeat(2) { handleClick(context, undo, source = ROUTE, downTime = now) }
+                handleClick(context, skip, source = ROUTE, downTime = now)
+            }
+        }
         audioManager?.let { setMusicVolume(it, mid) }
     }
 

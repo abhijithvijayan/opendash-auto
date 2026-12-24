@@ -92,7 +92,7 @@ object OpenDashLink {
     /** Called with every navigation update the phone sent (on the presentation executor). */
     fun navigation(snapshot: AapNavigationHelper.NavigationSnapshot?, stopped: Boolean) {
         val ended = stopped || snapshot == null || !OpenDashNav.guiding(snapshot.clusterStatus?.payload?.status)
-        val update = if (ended) null else OpenDashNav.update(snapshot!!, System.currentTimeMillis() / 1000)
+        val update = if (ended || snapshot == null) null else OpenDashNav.update(snapshot, System.currentTimeMillis() / 1000)
         main.post {
             if (update == null) {
                 if (ended) endNav()
