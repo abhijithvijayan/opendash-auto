@@ -4385,6 +4385,8 @@ class AapService : Service() {
                             carPlayWirelessManagerIfMade?.deferBackground(
                                 com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.NativeDriverSelectionPolicy.CHOSEN_EXCLUSIVE_MS
                             )
+                            // Connect means whichever way works: a running head unit server too.
+                            launcher.manager.sharedServices.probePhoneServerAfter(0L)
                             launcher.handshakeManager?.selectDriver(
                                 mac,
                                 intent?.getBooleanExtra(EXTRA_EXPLICIT_PICK, false) ?: false,

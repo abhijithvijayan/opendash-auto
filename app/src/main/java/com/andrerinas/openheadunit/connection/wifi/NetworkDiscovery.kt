@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
 import android.os.Build
 import com.andrerinas.openheadunit.App
+import `in`.abhijithvijayan.opendash.auto.PhoneServerProbe
 import com.andrerinas.openheadunit.connection.HeldServerSocket
 import com.andrerinas.openheadunit.connection.SameEndpointConnectPolicy
 import com.andrerinas.openheadunit.utils.AppLog
@@ -95,6 +96,9 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
          * running scan has to report its own kind or it would silently lose its re-arm.
          */
         fun onScanFinished(wasOneShot: Boolean)
+
+        /** Asked right before the head unit server is dialled in a gateway-only look: why not, or null. */
+        fun probeRefusal(): String? = null
     }
 
     /**
@@ -197,6 +201,10 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
             reportedIps.clear()
             probeHelperPort = readProbeHelperPort()
             try {
+                if (gatewayOnly()) {
+                    probeGatewayServer()
+                    return@launch
+                }
                 // On the phone's hotspot with no WiFi joined there is nobody to find: skip the
                 // sweep, and let the loop come back as it always does. Joining the hotspot kicks
                 // a sweep at once (AapService.onWifiJoinDetected), so this costs no time.
@@ -240,6 +248,23 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
     } catch (e: Exception) {
         AppLog.d("NetworkDiscovery: could not read the wireless mode, probing 5289 anyway")
         true
+    }
+
+    /** Unreadable settings count as limited: a needless sweep is worse than a late look. */
+    private fun gatewayOnly(): Boolean = try {
+        PhoneServerProbe.gatewayOnly(App.provide(context).settings.wifiConnectionMode)
+    } catch (e: Exception) {
+        true
+    }
+
+    /** One dial to the joined network's gateway, for the route that otherwise waits on Bluetooth. */
+    private suspend fun probeGatewayServer() {
+        val target = PhoneServerProbe.target(NetworkAddresses.stationIpv4(context), dhcpGatewaySuspect()) ?: return
+        listener.probeRefusal()?.let {
+            AppLog.i("NetworkDiscovery: not looking for the head unit server, $it")
+            return
+        }
+        checkAndReport(target)
     }
 
     /** Logged once per wait, not once per loop turn. */

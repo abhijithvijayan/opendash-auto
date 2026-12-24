@@ -1343,6 +1343,15 @@ class MainActivity : BaseActivity() {
         if (requestCode == permissionRequestCode) {
             hasRequestedPermissionsThisSession = true
             AppLog.i("MainActivity: Permissions request completed.")
+            // The service armed before this answer, and Wi-Fi Direct needs location: arm it again.
+            val locationGranted = permissions.indices.any {
+                permissions[it] == android.Manifest.permission.ACCESS_FINE_LOCATION &&
+                    grantResults.getOrNull(it) == PackageManager.PERMISSION_GRANTED
+            }
+            if (locationGranted && !App.provide(this).commManager.isBusy) {
+                AapService.applyWirelessSettings(this, startWireless = false)
+                AapService.applyWirelessSettings(this, startWireless = true)
+            }
         }
     }
 
@@ -1690,21 +1699,10 @@ class MainActivity : BaseActivity() {
 
     fun checkSetupFlow() {
         val appSettings = Settings(this)
-        // Show the intelligent onboarding wizard once whenever the stored version is
-        // older than the current one (covers fresh installs and upgraders alike).
-        val wizardPending = appSettings.onboardingVersion < OnboardingActivity.CURRENT_ONBOARDING_VERSION
-        if (wizardPending && !OnboardingActivity.deferredThisSession) {
-            // The wizard's permissions step handles runtime permissions, so don't also prompt here.
-            // The wizard has a task of its own (see the manifest), so a Home intent that clears
-            // this singleTask activity's task leaves it alive. NEW_TASK with the same plain intent
-            // brings that task back as it was, at the step and screen the user left, instead of
-            // starting a second wizard, however many times this runs.
-            startActivity(Intent(this, OnboardingActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } else if (!wizardPending) {
-            // Onboarding already completed (e.g. upgraders): request runtime permissions directly.
-            requestPermissions()
+        if (appSettings.onboardingVersion < OnboardingActivity.CURRENT_ONBOARDING_VERSION) {
+            appSettings.skipOnboarding(OnboardingActivity.CURRENT_ONBOARDING_VERSION)
         }
-        // Wizard deferred this session ("Do it later"): wait until it runs on the next launch.
+        requestPermissions()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

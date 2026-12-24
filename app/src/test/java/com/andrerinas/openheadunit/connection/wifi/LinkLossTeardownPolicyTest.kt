@@ -58,6 +58,17 @@ class LinkLossTeardownPolicyTest {
     }
 
     @Test
+    fun `station wifi going down closes a native session that runs on the head unit server`() {
+        for (transport in NativeStrategy.entries) {
+            assertTrue(LinkLossTeardownPolicy.shouldTearDown(
+                LinkLossTrigger.WIFI_STATION_DISABLING,
+                WifiLauncherMock.create(WifiLauncherMode.NATIVE, HelperStrategy.COMMON_WIFI, transport),
+                peerIsHeadUnitServer = true,
+            ))
+        }
+    }
+
+    @Test
     fun `station wifi going down leaves a session on our own access point alone`() {
         assertFalse(
             LinkLossTeardownPolicy.shouldTearDown(

@@ -24,6 +24,12 @@ abstract class WifiLauncher(val manager: WifiLauncherManager) {
 
     abstract fun hasLocalDiscovery(): Boolean
 
+    /**
+     * Whether this route also uses the phone's head unit server if the rider has started it. Apart
+     * from [hasLocalDiscovery], which sweeps the network and advertises this unit on it.
+     */
+    open fun probesPhoneServer(): Boolean = false
+
     abstract fun start(noInfoToasts: Boolean)
 
     abstract fun stop(seq: WifiLauncherStopSequence)
