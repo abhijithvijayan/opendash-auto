@@ -17,6 +17,7 @@ import com.andrerinas.openheadunit.BuildConfig
 import com.andrerinas.openheadunit.aap.AapNavigationHelper
 import com.andrerinas.openheadunit.aap.protocol.messages.SensorEvent
 import com.andrerinas.openheadunit.utils.AppLog
+import `in`.abhijithvijayan.opendash.applog.AppEventLog
 import `in`.abhijithvijayan.opendash.projection.ProjectionContract as C
 
 /**
@@ -125,7 +126,11 @@ object OpenDashLink {
 
     private fun onMessage(msg: Message) {
         when (msg.what) {
-            C.MSG_WELCOME -> AppLog.i("OpenDashLink: OpenDash link version ${msg.data?.getInt(C.K_VERSION, 0)}")
+            C.MSG_WELCOME -> {
+                val version = msg.data?.getInt(C.K_VERSION, 0)
+                AppLog.i("OpenDashLink: OpenDash link version $version")
+                AppEventLog.event("link/welcome", "version=$version", forward = false)
+            }
             C.MSG_VEHICLE -> {
                 val data = msg.data ?: return
                 @Suppress("DEPRECATION")
@@ -167,9 +172,11 @@ object OpenDashLink {
             context.bindService(serviceIntent(), connection, Context.BIND_AUTO_CREATE)
         } catch (e: SecurityException) {
             AppLog.w("OpenDashLink: OpenDash refused the bind: ${e.message}")
+            AppEventLog.event("link/refused", e.javaClass.simpleName)
             false
         }
         AppLog.i("OpenDashLink: binding OpenDash's link: $binding")
+        AppEventLog.event("link/bind", if (binding) "requested" else "not_possible")
     }
 
     private fun unbind() {
@@ -181,8 +188,10 @@ object OpenDashLink {
                 AppLog.w("OpenDashLink: was not bound: ${e.message}")
             }
         }
+        if (binding) AppEventLog.event("link/unbind", "session=$session")
         binding = false
         remote = null
+        AppEventLog.forward = null
         lastSent.clear()
         val hadNight = vehicle.night != null
         vehicle = VehicleState()
@@ -201,6 +210,8 @@ object OpenDashLink {
             if (service == null) return
             remote = Messenger(service)
             AppLog.i("OpenDashLink: connected to OpenDash")
+            AppEventLog.event("link/connected", "session=$session")
+            AppEventLog.forward = { event, detail -> main.post { sendEvent(event, detail) } }
             send(C.MSG_HELLO, Bundle().apply {
                 putInt(C.K_VERSION, C.VERSION)
                 putString(C.K_APP, C.APP_ANDROID_AUTO)
@@ -213,11 +224,14 @@ object OpenDashLink {
         override fun onServiceDisconnected(name: ComponentName?) {
             // OpenDash died; Android rebinds by itself when it comes back.
             AppLog.w("OpenDashLink: OpenDash's link went away")
+            AppEventLog.forward = null
             remote = null
+            AppEventLog.event("link/disconnected", "session=$session")
         }
 
         override fun onBindingDied(name: ComponentName?) {
             AppLog.w("OpenDashLink: OpenDash's link died")
+            AppEventLog.event("link/died", "session=$session")
             val context = appContext
             unbind()
             if (context != null && session != C.SESSION_IDLE) bind(context)
@@ -230,8 +244,13 @@ object OpenDashLink {
             to.send(Message.obtain(null, what).apply { this.data = data; replyTo = incoming })
         } catch (e: RemoteException) {
             AppLog.w("OpenDashLink: send $what failed: ${e.message}")
+            if (what != C.MSG_EVENT) AppEventLog.event("link/send_failed", "what=$what ${e.javaClass.simpleName}", forward = false)
         }
     }
+
+    /** One line of this app's log for OpenDash's ([C.MSG_EVENT]); already masked by [AppEventLog]. */
+    private fun sendEvent(event: String, detail: String) =
+        send(C.MSG_EVENT, Bundle().apply { putString(C.K_EVENT, event); putString(C.K_DETAIL, detail) })
 
     private fun navBundle(u: NavUpdate) = Bundle().apply {
         putString(C.K_NAV_MANEUVER, u.maneuver)

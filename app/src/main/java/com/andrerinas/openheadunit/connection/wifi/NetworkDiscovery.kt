@@ -262,8 +262,10 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
         val target = PhoneServerProbe.target(NetworkAddresses.stationIpv4(context), dhcpGatewaySuspect()) ?: return
         listener.probeRefusal()?.let {
             AppLog.i("NetworkDiscovery: not looking for the head unit server, $it")
+            `in`.abhijithvijayan.opendash.applog.AppEventLog.event("discovery/gateway", "skipped: $it", forward = false)
             return
         }
+        `in`.abhijithvijayan.opendash.applog.AppEventLog.event("discovery/gateway", "dial", forward = false)
         checkAndReport(target)
     }
 

@@ -382,6 +382,15 @@ object BluetoothHelper {
         if (summary != lastCandidateSummary) {
             lastCandidateSummary = summary
             AppLog.i(summary)
+            // Counts and reasons only: the rider's log never names a paired device.
+            val hiddenReasons = candidates.hidden.groupingBy { it.classification.reason.name.lowercase() }.eachCount()
+                .entries.joinToString(",") { "${it.key}:${it.value}" }
+            `in`.abhijithvijayan.opendash.applog.AppEventLog.event(
+                "bt/candidates",
+                all.groupingBy { it.verdict.name.lowercase() }.eachCount().entries.joinToString(" ") { "${it.key}=${it.value}" } +
+                    (if (hiddenReasons.isEmpty()) "" else " hidden=$hiddenReasons"),
+                forward = false,
+            )
         } else {
             AppLog.d(summary)
         }

@@ -1436,6 +1436,13 @@ class AapService : Service() {
         }
         com.andrerinas.openheadunit.connection.bluetooth.xyauto.XyAutoMediaSession.open(this, this)
         observeConnectionState()
+        // OpenAuto: each bring-up step in the log the companion shares (the flow is conflated, so a
+        // step that passes in a moment can be missing).
+        serviceScope.launch {
+            ConnectionStageTracker.stage.collect { stage ->
+                `in`.abhijithvijayan.opendash.applog.AppEventLog.event("stage", stage?.name?.lowercase() ?: "none", forward = false)
+            }
+        }
         // ESP32 relay PROJECTION_UP must keep landing; 10s without a recorded write ends the session.
         // Only when this session is on the relay transport (not USB / other modes with a saved board).
         Esp32RelaySession.onProjectionRecordFailed = {
@@ -1646,6 +1653,13 @@ class AapService : Service() {
         val uptime =
             if (projectingSinceMs == 0L) 0L else SystemClock.elapsedRealtime() - projectingSinceMs
         AppLog.i("AapService: session state $state${if (reason.isEmpty()) "" else " ($reason)"}")
+        `in`.abhijithvijayan.opendash.applog.AppEventLog.event(
+            "session",
+            "state=$state transport=$transport${if (reason.isEmpty()) "" else " reason=$reason"}" +
+                if (uptime > 0) " projected_s=${uptime / 1000}" else "",
+            // OpenDash already has the state itself (MSG_SESSION); it gets the ones with a reason.
+            forward = reason.isNotEmpty(),
+        )
         try {
             sendBroadcast(SessionStateIntent(state, transport, reason, uptime))
         } catch (e: Exception) {
