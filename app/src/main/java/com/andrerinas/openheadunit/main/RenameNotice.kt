@@ -21,11 +21,16 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
  */
 object RenameNotice {
 
+    private const val SHOWN_IN_OPENAUTO = false
+
     private var dialog: AlertDialog? = null
 
     fun isShowing(): Boolean = dialog?.isShowing == true
 
     fun maybeShow(activity: Activity?, settings: Settings) {
+        // OpenAuto never had the old name, and a head unit that boots at its build date would date
+        // the install before the rename and show it.
+        if (!SHOWN_IN_OPENAUTO) return
         if (activity == null || ActivityState.isGone(activity)) return
         if (settings.renameNoticeShown) return
         if (dialog?.isShowing == true) return
