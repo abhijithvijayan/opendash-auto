@@ -17,6 +17,12 @@ object ScooterScope {
     /** OpenDash is the home app: OpenAuto must never take that role. */
     const val CAR_LAUNCHER = false
 
+    /**
+     * Opening by itself at boot, screen-on, a Wi-Fi network or a phone's Bluetooth would put
+     * OpenAuto over OpenDash's home screen. The rider opens it from OpenDash.
+     */
+    const val AUTO_START = false
+
     /** The connection types the scooter offers: Wi-Fi alone (an empty set would mean all of them). */
     val CONNECTION_MODES: Set<Settings.ConnectionMode> = setOf(Settings.ConnectionMode.WIFI)
 }

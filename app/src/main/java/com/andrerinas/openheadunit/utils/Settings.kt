@@ -1942,7 +1942,7 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putBoolean("auto-start-on-usb", value).apply() }
 
     var autoStartOnBoot: Boolean
-        get() = prefs.getBoolean("auto-start-on-boot", false)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.AUTO_START && prefs.getBoolean("auto-start-on-boot", false)
         set(value) { prefs.edit().putBoolean("auto-start-on-boot", value).apply() }
 
     /** With [autoStartOnBoot], start only the service and leave the screen to the phone connecting. */
@@ -1951,11 +1951,11 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putBoolean("auto-start-on-boot-in-background", value).apply() }
 
     var autoStartOnScreenOn: Boolean
-        get() = prefs.getBoolean("auto-start-on-screen-on", false)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.AUTO_START && prefs.getBoolean("auto-start-on-screen-on", false)
         set(value) { prefs.edit().putBoolean("auto-start-on-screen-on", value).apply() }
 
     var autoStartOnWifi: Boolean
-        get() = prefs.getBoolean("auto-start-on-wifi", false)
+        get() = `in`.abhijithvijayan.opendash.auto.ScooterScope.AUTO_START && prefs.getBoolean("auto-start-on-wifi", false)
         set(value) { prefs.edit().putBoolean("auto-start-on-wifi", value).apply() }
 
     var autoStartWifiSsid: String
@@ -2066,7 +2066,7 @@ class Settings(private val context: Context) {
                 macs = if (legacyMac.isNotEmpty()) setOf(legacyMac) else emptySet()
                 prefs.edit().putStringSet("auto-start-bt-macs", macs).apply()
             }
-            return macs
+            return if (`in`.abhijithvijayan.opendash.auto.ScooterScope.AUTO_START) macs else emptySet()
         }
         set(value) {
             prefs.edit().putStringSet("auto-start-bt-macs", value).apply()
@@ -2565,7 +2565,7 @@ class Settings(private val context: Context) {
             } else {
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             }
-            return prefs.getBoolean(KEY_AUTO_START_ON_BOOT, false)
+            return `in`.abhijithvijayan.opendash.auto.ScooterScope.AUTO_START && prefs.getBoolean(KEY_AUTO_START_ON_BOOT, false)
         }
 
         /**
@@ -2679,7 +2679,7 @@ class Settings(private val context: Context) {
             } else {
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             }
-            return prefs.getBoolean(KEY_AUTO_START_ON_SCREEN_ON, false)
+            return `in`.abhijithvijayan.opendash.auto.ScooterScope.AUTO_START && prefs.getBoolean(KEY_AUTO_START_ON_SCREEN_ON, false)
         }
 
         fun syncAutoStartOnScreenOnToDeviceStorage(context: Context, enabled: Boolean) {
@@ -2781,7 +2781,7 @@ class Settings(private val context: Context) {
             } else {
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             }
-            return prefs.getBoolean(KEY_AUTO_START_ON_WIFI, false)
+            return `in`.abhijithvijayan.opendash.auto.ScooterScope.AUTO_START && prefs.getBoolean(KEY_AUTO_START_ON_WIFI, false)
         }
 
         fun syncAutoStartOnWifiToDeviceStorage(context: Context, enabled: Boolean) {
@@ -2888,7 +2888,7 @@ class Settings(private val context: Context) {
                 val legacyMac = prefs.getString(KEY_AUTO_START_BT_MAC, "") ?: ""
                 macs = if (legacyMac.isNotEmpty()) setOf(legacyMac) else emptySet()
             }
-            return macs
+            return if (`in`.abhijithvijayan.opendash.auto.ScooterScope.AUTO_START) macs else emptySet()
         }
 
         fun syncAutoStartBtMacsToDeviceStorage(context: Context, macs: Set<String>) {

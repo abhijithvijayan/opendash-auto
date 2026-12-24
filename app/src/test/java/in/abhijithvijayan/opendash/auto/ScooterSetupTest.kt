@@ -90,6 +90,24 @@ class ScooterSetupTest {
         assertFalse(settings.enableCarLauncher)
     }
 
+    @Test fun `nothing opens OpenAuto by itself over the dashboard`() {
+        prefs.edit()
+            .putBoolean("auto-start-on-boot", true)
+            .putBoolean("auto-start-on-screen-on", true)
+            .putBoolean("auto-start-on-wifi", true)
+            .putStringSet("auto-start-bt-macs", setOf("AA:BB:CC:DD:EE:FF"))
+            .commit()
+        val settings = Settings(context)
+        assertFalse(settings.autoStartOnBoot)
+        assertFalse(settings.autoStartOnScreenOn)
+        assertFalse(settings.autoStartOnWifi)
+        assertTrue(settings.autoStartBluetoothDeviceMacs.isEmpty())
+        Settings.syncAutoStartOnBootToDeviceStorage(context, true)
+        Settings.syncAutoStartBtMacsToDeviceStorage(context, setOf("AA:BB:CC:DD:EE:FF"))
+        assertFalse(Settings.isAutoStartOnBootEnabled(context))
+        assertTrue(Settings.getAutoStartBtMacs(context).isEmpty())
+    }
+
     @Test fun `a reset applies the scooter setup again`() {
         val settings = Settings(context)
         settings.reset()

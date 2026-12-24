@@ -162,7 +162,7 @@
             android:hardwareAccelerated="true"
             android:launchMode="singleTask"
             android:resizeableActivity="true"
-            android:supportsPictureInPicture="true"
+            android:supportsPictureInPicture="false"
             android:theme="@style/AppTheme">
 
         </activity>
@@ -198,66 +198,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
-            <!-- Navigation Role Registration (allows selecting as default nav app) -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.APP_MAPS" />
-                <category android:name="android.intent.category.APP_NAVIGATION" />
-            </intent-filter>
-
-            <!-- Navigation Intent Filter (handles system navigate actions) -->
-            <intent-filter>
-                <action android:name="android.intent.action.NAVIGATE" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-
-            <!-- Navigation Intent Filters & Deep Links -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:scheme="headunit" />
-                <data android:host="selfmode" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:scheme="geo" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:scheme="google.navigation" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="maps.google.com"
-                    android:scheme="http" />
-                <data
-                    android:host="maps.google.com"
-                    android:scheme="https" />
-            </intent-filter>
+            <!-- OpenDash Auto: no map, navigation or geo link filters and no launcher shortcuts:
+                 OpenAuto is opened from OpenDash, not offered for every map link. -->
         </activity>
 
         <activity
