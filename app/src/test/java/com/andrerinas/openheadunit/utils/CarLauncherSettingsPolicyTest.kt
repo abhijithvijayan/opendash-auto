@@ -55,7 +55,7 @@ class CarLauncherSettingsPolicyTest {
     }
 
     @Test
-    fun `when car launcher is active, redundant settings are overridden safely`() {
+    fun `a stored car launcher mode never turns on, so nothing is overridden`() {
         val mockContext = mock(Context::class.java)
         val mockPrefs = mock(SharedPreferences::class.java)
         val mockPm = mock(PackageManager::class.java)
@@ -72,12 +72,12 @@ class CarLauncherSettingsPolicyTest {
             .thenReturn(Settings.ExitAction.OEM_LAUNCHER.value)
 
         val settings = Settings(mockContext)
-        assertTrue(settings.isCarLauncherActive)
-        // Overrides applied:
-        assertFalse(settings.killOnDisconnect)
-        assertFalse(settings.reopenOnReconnection)
-        // OEM_LAUNCHER is mapped to APP_HOME:
-        assertEquals(Settings.ExitAction.APP_HOME, settings.aaExitAction)
+        // OpenDash Auto: OpenDash is the home app, whatever an old build or a backup stored.
+        assertFalse(settings.enableCarLauncher)
+        assertFalse(settings.isCarLauncherActive)
+        assertTrue(settings.killOnDisconnect)
+        assertTrue(settings.reopenOnReconnection)
+        assertEquals(Settings.ExitAction.OEM_LAUNCHER, settings.aaExitAction)
         // Raw preferences are preserved:
         assertTrue(settings.rawKillOnDisconnect)
         assertTrue(settings.rawReopenOnReconnection)

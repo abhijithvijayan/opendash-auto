@@ -2479,9 +2479,8 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
      * which is what a user reported as "PiP does nothing".
      */
     // enterPiP acts from Android 8.0 only; offering it on 7.x left an option that did nothing.
-    private fun supportsPictureInPicture(): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
-            packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+    // OpenDash Auto: never, so no floating window stays over the dashboard (the manifest declares none).
+    private fun supportsPictureInPicture(): Boolean = false
 
     private fun moveToBackground() {
         // Sending the home intent by itself leaves the front to whichever home app the system picks,

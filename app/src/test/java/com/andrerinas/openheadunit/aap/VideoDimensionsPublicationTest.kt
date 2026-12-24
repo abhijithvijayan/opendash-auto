@@ -584,65 +584,23 @@ class VideoDimensionsPublicationTest {
             assertEquals(800 to 480, f.storedSize())
         }
     }
-    private fun pipKeepsOneDimensionPublication(overlap: Boolean) {
+    // OpenDash Auto: picture-in-picture is never entered, so no floating window stays over the
+    // dashboard; upstream's two PiP dimension tests had nothing left to read.
+    @Test @Config(sdk = [33])
+    fun `PiP is never entered on a scooter`() {
         Fixture().use { f ->
             val previousPip = App.isPiPActive
-            val entered = CountDownLatch(1)
-            val resume = CountDownLatch(1)
-            val failure = AtomicReference<Throwable>()
-            val submitted = AtomicReference<PictureInPictureParams>()
-            f.own(Thread.currentThread())
-            f.publish(800, 480)
-            f.drainUi()
-            if (!overlap) f.publish(1920, 1080)
-            val proxy = spy(f.decoder)
-            // Pause after the real immutable read; no lock covers the following UI work.
-            // The output worker may publish while the platform PiP request is being prepared.
-            doAnswer {
-                val dimensions = f.decoder.videoSize
-                entered.countDown()
-                check(resume.await(5, TimeUnit.SECONDS)) { "PiP dimension read was not released" }
-                dimensions
-            }.whenever(proxy).videoSize
-            AapProjectionActivity::class.java.getDeclaredField("videoDecoder\$delegate")
-                .apply { isAccessible = true }.set(f.activity, lazyOf(proxy))
-            val packageManager = mock<PackageManager>()
-            whenever(packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)).thenReturn(true)
-            whenever(f.activity.packageManager).thenReturn(packageManager)
-            doAnswer { submitted.set(it.getArgument(0)); true }
-                .whenever(f.activity).enterPictureInPictureMode(any())
-            val enterPip = AapProjectionActivity::class.java.getDeclaredMethod("enterPiP").apply { isAccessible = true }
-            val ui = Thread {
-                try { enterPip.invoke(f.activity) }
-                catch (error: Throwable) { failure.set(error.cause ?: error) }
-            }
             try {
-                ui.start()
-                assertTrue("PiP never read the decoder dimensions", entered.await(5, TimeUnit.SECONDS))
-                if (overlap) f.publish(1920, 1080)
-                resume.countDown()
-                ui.join(3_000)
-                assertFalse("PiP request did not finish", ui.isAlive)
-                failure.get()?.let { throw AssertionError("PiP request failed", it) }
-                assertEquals(if (overlap) Rational(800, 480) else Rational(1920, 1080), submitted.get()?.aspectRatio)
-                f.drainUi()
-                assertEquals("reading PiP dimensions must not retire a queued current notification",
-                    1920 to 1080, f.storedSize())
+                val packageManager = mock<PackageManager>()
+                whenever(packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)).thenReturn(true)
+                whenever(f.activity.packageManager).thenReturn(packageManager)
+                AapProjectionActivity::class.java.getDeclaredMethod("enterPiP").apply { isAccessible = true }
+                    .invoke(f.activity)
+                verify(f.activity, never()).enterPictureInPictureMode(any<PictureInPictureParams>())
+                assertFalse(App.isPiPActive)
             } finally {
-                resume.countDown()
-                ui.join(3_000)
                 App.isPiPActive = previousPip
             }
         }
-    }
-
-    @Test @Config(sdk = [33])
-    fun `PiP cannot combine dimensions from different output publications`() {
-        pipKeepsOneDimensionPublication(overlap = true)
-    }
-
-    @Test @Config(sdk = [33])
-    fun `PiP uses the current complete dimensions without overlapping output`() {
-        pipKeepsOneDimensionPublication(overlap = false)
     }
 }

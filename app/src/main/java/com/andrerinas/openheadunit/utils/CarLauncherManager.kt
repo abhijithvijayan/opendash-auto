@@ -18,6 +18,7 @@ object CarLauncherManager {
      * Checks if the CarLauncherAlias component is currently enabled in PackageManager.
      */
     fun isLauncherEnabled(context: Context): Boolean {
+        if (!`in`.abhijithvijayan.opendash.auto.ScooterScope.CAR_LAUNCHER) return false
         return try {
             val pm = context.packageManager ?: return false
             val component = ComponentName(context, ALIAS_CLASS_NAME)
@@ -33,6 +34,8 @@ object CarLauncherManager {
      * Enables or disables the CarLauncherAlias component.
      */
     fun setLauncherEnabled(context: Context, enabled: Boolean) {
+        // OpenDash Auto: the alias is gone from the manifest; OpenDash stays the home app.
+        if (!`in`.abhijithvijayan.opendash.auto.ScooterScope.CAR_LAUNCHER) return
         try {
             val pm = context.packageManager
             val component = ComponentName(context, ALIAS_CLASS_NAME)
@@ -96,6 +99,7 @@ object CarLauncherManager {
      * Older units, and units without the role, get the system Home settings instead.
      */
     fun promptSetDefaultLauncher(context: Context, roleRequest: ActivityResultLauncher<Intent>) {
+        if (!`in`.abhijithvijayan.opendash.auto.ScooterScope.CAR_LAUNCHER) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
                 val roleManager = context.getSystemService(RoleManager::class.java)
@@ -121,6 +125,7 @@ object CarLauncherManager {
      * anyone could answer it (a denied-always app, or a ROM that refuses it) opens the Home settings.
      */
     fun onRoleRequestResult(context: Context) {
+        if (!`in`.abhijithvijayan.opendash.auto.ScooterScope.CAR_LAUNCHER) return
         val held = isDefaultLauncher(context)
         val elapsedMs = SystemClock.elapsedRealtime() - roleRequestedAt
         when {

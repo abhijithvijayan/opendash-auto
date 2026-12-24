@@ -471,9 +471,9 @@
     <string name="bluetooth_address_message">This head unit\'s own address, which the phone uses to recognise it. Find it under Settings, About, Status, or on the paired phone under the gear beside this device. Leave empty to detect one automatically.</string>
     <string name="invalid_bluetooth_address">That is not a Bluetooth address. Enter six pairs of hex digits, like 0C:32:3A:2D:5D:4A.</string>
     <string name="reset">Reset</string>
-    <string name="reset_settings">Reset to Defaults</string>
-    <string name="reset_settings_confirm">Are you sure you want to reset all settings to their default values? This will restart the app.</string>
-    <string name="reset_settings_description">Clears all configuration, cached data and auto-connect preferences. The app will restart to apply the factory defaults.</string>
+    <string name="reset_settings">Reset OpenAuto</string>
+    <string name="reset_settings_confirm">Put every OpenAuto setting back as it came? OpenAuto restarts.</string>
+    <string name="reset_settings_description">Puts every setting back as it came. OpenAuto restarts.</string>
     <string name="gps_for_navigation">Use this unit\'s GPS in Android Auto</string>
     <string name="gps_for_navigation_description">Android Auto takes the car\'s position from this unit, not from the phone.</string>
     <string name="gps_for_navigation_help">Chooses where Android Auto gets the car\'s position for maps and navigation. On: this app sends this unit\'s own GPS position to the phone. Off: the phone uses its own location. Turn it on when this unit has a GPS antenna with a better view of the sky than the phone. The app sends only a real GPS fix, never a network position. If this unit loses its GPS fix for a while, the phone uses its own location again. Turning this off does not turn off this unit\'s GPS. Applies at the next connection.</string>
@@ -615,8 +615,8 @@
     <string name="start_log_capture_in_silent">Unable to start recording: Silent logging level selected</string>
     <string name="stop_log_capture">Stop Capturing Logs</string>
     <string name="stop_log_capture_description">Recording in progress… tap to stop.</string>
-    <string name="export_logs">Export Logs</string>
-    <string name="export_logs_description">Save logs for debugging.</string>
+    <string name="export_logs">Send a report</string>
+    <string name="export_logs_description">Saves what OpenAuto did, to share when something goes wrong.</string>
 
 
     <string name="not_set">Not Set</string>
@@ -705,8 +705,8 @@
     <string name="no_paired_bt_devices">No paired Bluetooth devices found</string>
     <string name="auto_disconnect_bt_label">Auto-disconnect on Bluetooth</string>
     <string name="select_bt_disconnect_device">Select the Bluetooth device to watch</string>
-    <string name="native_phones_label">Phones for wireless Android Auto</string>
-    <string name="native_phones_help">In Native Android Auto mode, this unit wakes Android Auto on the phone through the phone\'s Bluetooth hands-free profile. List your phones in the order you want them tried. The first phone is the preferred phone. A phone that connected before is tried next, then every other paired phone. The list also decides which phone connects first. While a higher phone is connected over Bluetooth, a lower or unlisted phone waits up to 20 seconds.</string>
+    <string name="native_phones_label">Phones</string>
+    <string name="native_phones_help">OpenAuto wakes Android Auto on your phone over Bluetooth. With more than one phone paired, list them in the order to try. The first phone is the preferred phone. A phone that connected before is tried next, then every other paired phone. The list also decides which phone connects first. While a higher phone is connected over Bluetooth, a lower or unlisted phone waits up to 20 seconds.</string>
     <string name="native_phones_all">Every paired phone is woken, the most recent first</string>
     <string name="native_phones_edit">Edit phones</string>
     <string name="native_phones_empty_message">No phone is listed. Every paired phone is woken, the most recent first.</string>
@@ -893,12 +893,12 @@
 
     <!-- Audio Settings -->
     <string name="category_audio">Audio</string>
-    <string name="enable_audio_sink">Audio Sink</string>
-    <string name="enable_audio_sink_description">Plays Android Auto sound through this unit. Turn it off to keep the sound on the phone, for example when the phone already feeds the car\'s speakers. The unit then shows the picture only. Calls never use this audio: they play on the Bluetooth hands-free device connected to the phone (car, intercom or headset), or on the phone itself.</string>
-    <string name="enable_audio_sink_summary">Play Android Auto sound on this unit. Off: the phone plays it.</string>
-    <string name="maps_audio_only">Maps Audio Only</string>
-    <string name="maps_audio_only_summary">Navigation guidance only: no music, no phone calls on this unit.</string>
-    <string name="maps_audio_only_description">Announces the guidance and system-sound channels but not the media channel, so the phone sends no music and no media app can play through this unit. It also withholds the hands-free address, so Android Auto keeps telephony disabled and calls stay on the phone. Assistant replies share the guidance channel, so an assistant answer will still be heard.</string>
+    <string name="enable_audio_sink">Sound on the scooter</string>
+    <string name="enable_audio_sink_description">Plays Android Auto sound on the scooter. Turn it off to keep the sound on the phone, for example when a helmet headset is paired to the phone. The scooter then shows the picture only. Calls always play on the phone\'s Bluetooth headset or intercom, or on the phone itself.</string>
+    <string name="enable_audio_sink_summary">Play Android Auto sound on the scooter. Off: the phone plays it.</string>
+    <string name="maps_audio_only">Directions only</string>
+    <string name="maps_audio_only_summary">Only directions play on the scooter: no music and no calls.</string>
+    <string name="maps_audio_only_description">Only directions and system sounds play on the scooter; music stays on the phone. It also withholds the hands-free address, so Android Auto keeps telephony disabled and calls stay on the phone. Assistant replies share the guidance channel, so an assistant answer will still be heard.</string>
     <string name="static_audio_focus">Static Audio Focus</string>
     <string name="static_audio_focus_description">Tells the phone that audio focus is always held. This stops the sound dropping out on generic head units that report focus wrongly. It also lowers the music volume by software during spoken navigation. Leave it off unless the sound drops out.</string>
     <string name="static_audio_focus_summary">Tell the phone audio focus is always held, to stop audio routing losses.</string>
@@ -1089,8 +1089,8 @@
 
     <!-- Info Settings -->
     <string name="category_info">Info</string>
-    <string name="about">About &amp; Support</string>
-    <string name="about_description">Get more information about OpenAuto.</string>
+    <string name="about">About and licences</string>
+    <string name="about_description">Credits and licences.</string>
 
     <!-- Support / report a problem screen -->
     <string name="support">Report a problem</string>
@@ -1661,14 +1661,14 @@
     <!-- Native AA credential pre-flight: what this unit can and cannot tell the phone about its own network -->
 
     <!-- The failure banner on the main screen. One per condition, shown after a failed attempt. -->
-    <string name="connection_issue_banner_bt_silent">Your phone connected over Bluetooth, but this unit\'s Bluetooth could not send it anything. Tap to pick a mode that does not need it, such as Wireless Helper.</string>
-    <string name="connection_issue_banner_bssid">Your phone was not told which network to join, because this unit would not share its WiFi address. Turn on Location, or tap to enter the address by hand.</string>
+    <string name="connection_issue_banner_bt_silent">Your phone connected over Bluetooth, but the scooter\'s Bluetooth could not send it anything. Turn Bluetooth off and on on the phone and try again, or use your phone\'s hotspot with the head unit server.</string>
+    <string name="connection_issue_banner_bssid">Your phone was not told which network to join, because the scooter would not share its Wi-Fi address. Turn on Location and try again.</string>
     <string name="connection_issue_banner_hotspot_off">This unit\'s hotspot is off, so your phone had no network to join. Turn it on, or tap to let the app switch it on.</string>
     <string name="connection_issue_banner_local_hotspot">This unit could not start its own hotspot, so your phone had no network to join. Tap to turn on \'Use the system hotspot\'.</string>
     <string name="use_system_hotspot">Use the system hotspot</string>
     <string name="use_system_hotspot_summary">Off: the app starts its own hotspot and needs no setup.</string>
     <string name="use_system_hotspot_help">Off: on Android 8 and later the app starts its own local hotspot, and nothing needs to be set up. The name, password, interface and channel rows do nothing then, so they are hidden. Your values stay saved. On: the app uses this unit\'s own hotspot as before, and you can set the name, password and interface by hand.</string>
-    <string name="connection_issue_banner_hotspot_config">This unit will not share its hotspot name and password with the app. Tap to enter them by hand.</string>
+    <string name="connection_issue_banner_hotspot_config">The scooter will not share its hotspot name and password. Tap to go back to Wi-Fi Direct.</string>
     <string name="connection_issue_banner_wifi_direct_stuck">WiFi Direct on this unit is stuck and only a WiFi restart frees it. Tap to restart WiFi.</string>
     <string name="wifi_restart_running">Restarting WiFi…</string>
     <string name="wifi_restart_failed">Could not restart WiFi. Switch it off and on here.</string>
@@ -1693,7 +1693,7 @@
     <string name="connection_issue_banner_stale_endpoint">Your phone is trying an old network address for this unit. If it does not connect, forget this unit in Android Auto on your phone and connect again.</string>
     <string name="connection_issue_banner_hands_free_held">Another device is using this unit\'s hands-free connection, which Android Auto needs. Disconnect that device and this unit will try again.</string>
     <string name="connection_issue_banner_phone_refused_hands_free">Your phone turned down this unit\'s Bluetooth connection, which Android Auto needs. Phones take two Bluetooth audio devices at a time, and the car\'s own Bluetooth plus earbuds or a headset fill them. Disconnect one and this unit will connect by itself.</string>
-    <string name="connection_issue_banner_hands_free_record_refused">This unit\'s Bluetooth refused the hands-free setup Android Auto needs, so wireless may not start. A cable or another wireless mode does not need it.</string>
+    <string name="connection_issue_banner_hands_free_record_refused">The scooter\'s Bluetooth refused the hands-free setup Android Auto needs, so it may not start. Your phone\'s hotspot with the head unit server does not need it.</string>
     <string name="connection_issue_banner_home_wifi_rejoined">This unit keeps rejoining your home WiFi during Android Auto, which can make the picture stutter, mostly on 2.4 GHz units. Tap to turn off auto-reconnect for that network, or wait until you are out of its range.</string>
     <string name="connection_issue_banner_stale_usb_accessory">Android Auto on the phone stopped answering over USB, and the app could not restart it. Unplug the phone, wait five seconds, and plug it back in.</string>
     <string name="connection_issue_banner_dismiss">Dismiss</string>
@@ -2232,4 +2232,16 @@
     <string name="bg_color_green">Green</string>
     <string name="bg_color_blue">Blue</string>
     <string name="bg_color_hex_hint">Color (#RRGGBB)</string>
+
+    <!-- OpenDash Auto: the home after half a minute with nothing connected (NotConnectedHint). -->
+    <string name="scooter_hint_title">Not connected yet?</string>
+    <string name="scooter_hint_pair">Pair your Android phone with the scooter in Bluetooth.</string>
+    <string name="scooter_hint_pair_button">Open Bluetooth</string>
+    <string name="scooter_hint_server">The scooter is on your phone\'s hotspot. Start the head unit server on your phone.</string>
+    <string name="scooter_hint_server_button">Show me</string>
+    <string name="scooter_hint_server_title">Use your phone\'s hotspot</string>
+    <string name="scooter_hint_server_steps">1. Join the scooter to your phone\'s hotspot.\n2. On the phone, open the Android Auto settings, tap Version ten times, then ⋮ → Start head unit server.\n\nOpenAuto connects by itself.</string>
+    <string name="scooter_hint_wake">Unlock your phone, keep Wi-Fi and Bluetooth on, and open Android Auto.</string>
+    <string name="scooter_hint_wake_button">Try again</string>
+    <string name="home_back_to_dashboard">Back to dashboard</string>
 </resources>

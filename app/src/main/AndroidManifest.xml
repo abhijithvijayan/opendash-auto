@@ -162,16 +162,14 @@
             android:hardwareAccelerated="true"
             android:launchMode="singleTask"
             android:resizeableActivity="true"
-            android:supportsPictureInPicture="true"
+            android:supportsPictureInPicture="false"
             android:theme="@style/AppTheme">
 
         </activity>
 
         <!--
-            excludeFromRecents/noHistory/taskAffinity: this is a translucent trampoline the system
-            launches on every USB attach once it is the default handler. Without them it lands in
-            the app's own task and lingers there, so a later attach can be delivered to a stale
-            instance instead of starting a fresh one.
+            OpenDash Auto: no USB_DEVICE_ATTACHED filter. The scooter's USB port is inside the
+            scooter, so no rider plugs a phone in; the activity stays only for upstream code.
         -->
         <activity
             android:name=".app.UsbAttachedActivity"
@@ -181,14 +179,7 @@
             android:launchMode="singleTop"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@style/AppTheme.Translucent">
-            <intent-filter>
-                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
-                android:resource="@xml/usb_device_filter" />
-        </activity>
+            android:theme="@style/AppTheme.Translucent" />
 
 
         <activity
@@ -207,79 +198,9 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
-            <!-- Navigation Role Registration (allows selecting as default nav app) -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.APP_MAPS" />
-                <category android:name="android.intent.category.APP_NAVIGATION" />
-            </intent-filter>
-
-            <!-- Navigation Intent Filter (handles system navigate actions) -->
-            <intent-filter>
-                <action android:name="android.intent.action.NAVIGATE" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
-
-            <!-- Navigation Intent Filters & Deep Links -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:scheme="headunit" />
-                <data android:host="selfmode" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:scheme="geo" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:scheme="google.navigation" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="maps.google.com"
-                    android:scheme="http" />
-                <data
-                    android:host="maps.google.com"
-                    android:scheme="https" />
-            </intent-filter>
+            <!-- OpenDash Auto: no map, navigation or geo link filters and no launcher shortcuts:
+                 OpenAuto is opened from OpenDash, not offered for every map link. -->
         </activity>
-
-        <activity-alias
-            android:name=".CarLauncherAlias"
-            android:targetActivity=".main.MainActivity"
-            android:enabled="false"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity-alias>
 
         <activity
             android:name=".main.SettingsActivity"
@@ -383,20 +304,6 @@
                 <action android:name="com.andrerinas.openheadunit.ACTION_LOG_MARKER" />
                 <action android:name="com.andrerinas.openheadunit.ACTION_SCREEN_OFF" />
                 <action android:name="com.andrerinas.openheadunit.ACTION_SCREEN_ON" />
-            </intent-filter>
-        </receiver>
-
-        <receiver
-            android:name=".app.ScreenOffAdminReceiver"
-            android:exported="true"
-            android:label="@string/screen_off_admin_label"
-            android:description="@string/screen_off_admin_description"
-            android:permission="android.permission.BIND_DEVICE_ADMIN">
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/screen_off_admin" />
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
             </intent-filter>
         </receiver>
 

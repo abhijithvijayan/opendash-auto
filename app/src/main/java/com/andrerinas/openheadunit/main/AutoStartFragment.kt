@@ -21,8 +21,6 @@ import com.andrerinas.openheadunit.App
 import com.andrerinas.openheadunit.R
 import com.andrerinas.openheadunit.main.settings.SettingItem
 import com.andrerinas.openheadunit.main.settings.SettingsAdapter
-import com.andrerinas.openheadunit.main.settings.confirmRemoveScreenOffGrant
-import com.andrerinas.openheadunit.main.settings.requestScreenOffGrant
 import com.andrerinas.openheadunit.aap.AapService
 import com.andrerinas.openheadunit.app.BtAutoDisconnectPolicy
 import com.andrerinas.openheadunit.app.ExternalPowerDisconnectPolicy
@@ -489,35 +487,7 @@ class AutoStartFragment : Fragment() {
                 onClick = { showExternalPowerDelayDialog() }
             ))
 
-            items.add(SettingItem.ToggleSettingEntry(
-                stableId = "externalPowerScreenOff",
-                nameResId = R.string.external_power_screen_off_label,
-                descriptionResId = R.string.external_power_screen_off_summary,
-                helpResId = R.string.external_power_screen_off_description,
-                isChecked = pendingExternalPowerScreenOff == true,
-                onCheckedChanged = { isChecked ->
-                    pendingExternalPowerScreenOff = isChecked
-                    checkChanges()
-                    updateSettingsList()
-                }
-            ))
-
-            if (pendingExternalPowerScreenOff == true) {
-                val granted = ScreenPower.hasLockGrant(requireContext())
-                items.add(SettingItem.SettingEntry(
-                    stableId = "externalPowerScreenGrant",
-                    nameResId = R.string.external_power_grant_label,
-                    value = getString(if (granted) R.string.external_power_grant_allowed else R.string.external_power_grant_missing),
-                    onClick = {
-                        if (granted) confirmRemoveScreenOffGrant(this@AutoStartFragment, "AutoStartFragment") { updateSettingsList() }
-                        else requestScreenOffGrant(requireContext(), "AutoStartFragment")
-                    }
-                ))
-                items.add(SettingItem.InfoBanner(
-                    stableId = "externalPowerScreenGrantHint",
-                    textResId = R.string.external_power_grant_uninstall_hint
-                ))
-            }
+            // OpenDash Auto: no "turn the screen off too": it needed a device admin grant, which blocks uninstalling.
         }
 
         if (Build.VERSION.SDK_INT <= 32) {

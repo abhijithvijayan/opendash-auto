@@ -29,8 +29,6 @@ import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.zjsocket.ZjSoc
 import com.andrerinas.openheadunit.utils.OemAppManager
 import com.andrerinas.openheadunit.utils.CarLauncherManager
 import com.andrerinas.openheadunit.utils.OnboardingLauncherPolicy
-import com.andrerinas.openheadunit.utils.UpdateChecker
-import com.andrerinas.openheadunit.utils.UpdateLinkPolicy
 import androidx.activity.OnBackPressedCallback
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
@@ -73,8 +71,6 @@ import com.andrerinas.openheadunit.main.settings.DisplaysChoices
 import com.andrerinas.openheadunit.main.settings.SettingItem
 import com.andrerinas.openheadunit.main.settings.showNumericInputDialog
 import com.andrerinas.openheadunit.main.settings.SettingsAdapter
-import com.andrerinas.openheadunit.main.settings.confirmRemoveScreenOffGrant
-import com.andrerinas.openheadunit.main.settings.requestScreenOffGrant
 import com.andrerinas.openheadunit.main.settings.SettingsCategory
 import com.andrerinas.openheadunit.main.settings.SettingsFilterPolicy
 import com.andrerinas.openheadunit.main.settings.SettingsHeaderController
@@ -147,58 +143,7 @@ class SettingsFragment : Fragment() {
     // The complete, unfiltered list built by updateSettingsList(); rendering filters this.
     private var fullSettingsList: List<SettingItem> = emptyList()
 
-    // Curated everyday options shown in the Basic tab. Advanced shows everything.
-    // Wireless items here only appear in Basic when the user connects wirelessly (see filterSettings).
-    private val basicSettingIds = setOf(
-        // General
-        "autoOptimize", "projectionPlatform", "connectionMode", "appLanguage", "listenForUsbDevices", "autoRequestUsbPermission", "usbWirelessDongle",
-        // Apple CarPlay
-        "carPlayBoxEnabled", "carPlayNativeEnabled", "carPlayNativeStatus", "carPlayIdentityImport", "carPlayBluetoothAddress",
-        "carPlayWirelessLink", "carPlayNetworkSsid", "carPlayNetworkPassword",
-        // Wireless (shown in Basic only when WiFi is among the selected connection modes).
-        // The hotspot entries come along with the transport choice: they only render once Hotspot
-        // is picked, and on a device that will not let an app read its hotspot configuration the
-        // manual name is the only way to finish setting the route up.
-        "wifiConnectionMode",
-        // Headunit Server (Auto) only. Which network the two share is the one thing a user on the
-        // phone's hotspot has to say for the unit to wait for it, and it decides nothing else.
-        "headunitServerNetwork", "headunitServerAutoWifiScan",
-        "nativeApTransport", "useSystemHotspot", "hotspotBand",
-        // The WiFi Direct band, for the same reason as the hotspot one beside it: it is the first
-        // thing to try when a wireless session connects and shows no picture, and a user sent to
-        // Advanced to find it is a user who never finds it.
-        "wifiDirectBand",
-        // And the channel within the band, which is the same kind of first thing to try: a
-        // network on a channel the phone's regulatory domain forbids is one it never lists.
-        "fiveGhzChannel",
-        "hotspotSsidOverride", "hotspotPasswordOverride",
-        // "What is my head unit's WiFi password" is an everyday question, not an Advanced one.
-        "wifiDirectLastNetwork", "wifiDirectGroupIdentity",
-        // Which phone Native AA wakes: the first thing to set when two phones share the car.
-        "nativePhones", "nativeOnlyListedPhones",
-        // Which Bluetooth the phone pairs with, and the ESP32 relay page it leads to once chosen.
-        "bluetoothLink", "Esp32Relay",
-        "hotspotInterfaceOverride",
-        // Dark mode
-        "darkModeSettings",
-        // Automation
-        "autoStartSettings", "autoConnectSettings", "enableCarLauncher",
-        // Navigation
-        "gpsNavigation",
-        // Graphic
-        "resolution", "dpiPixelDensity", "viewMode", "screenOrientation", "displays",
-        "startInFullscreenMode",
-        // Theming
-        "loadingScreen", "customization",
-        // Video
-        "videoCodec", "fpsLimit",
-        // Input
-        "keymap",
-        // Audio
-        "enableAudioSink", "audioStreamSettings", "audioMatchingMode", "audioMatchingModeHint", "useAAudioOutput", "micSettings", "audioVolumeOffsets",
-        // Info
-        "version", "about", "support"
-    )
+    // OpenDash Auto: the Basic tab lists ScooterSettings.BASIC (see filterSettings).
 
     // Local state to hold changes before saving
     private val pending = SettingsPendingCopy()
@@ -2588,23 +2533,6 @@ class SettingsFragment : Fragment() {
                 }
             ))
 
-            // Locking needs the same device admin grant as "Turn the screen off too".
-            if (relockSeconds > 0) {
-                val granted = ScreenPower.hasLockGrant(requireContext())
-                items.add(SettingItem.SettingEntry(
-                    stableId = "relockScreenGrant",
-                    nameResId = R.string.external_power_grant_label,
-                    value = getString(if (granted) R.string.external_power_grant_allowed else R.string.external_power_grant_missing),
-                    onClick = { _ ->
-                        if (granted) confirmRemoveScreenOffGrant(this@SettingsFragment, "SettingsFragment") { updateSettingsList() }
-                        else requestScreenOffGrant(requireContext(), "SettingsFragment")
-                    }
-                ))
-                items.add(SettingItem.InfoBanner(
-                    stableId = "relockScreenGrantHint",
-                    textResId = R.string.external_power_grant_uninstall_hint
-                ))
-            }
         }
 
         if (!isCarLauncherActive) {
@@ -3475,14 +3403,7 @@ class SettingsFragment : Fragment() {
             onClick = { /* Read only */ }
         ))
 
-        items.add(SettingItem.SettingEntry(
-            stableId = "check_for_updates",
-            nameResId = R.string.check_for_updates,
-            value = getString(R.string.check_for_updates_description),
-            onClick = {
-                handleCheckForUpdates()
-            }
-        ))
+        // OpenDash Auto: no update check of its own: OpenDash and its Companion bring updates.
 
         items.add(SettingItem.SettingEntry(
             stableId = "support",
@@ -3621,12 +3542,13 @@ class SettingsFragment : Fragment() {
     // The rules live in SettingsFilterPolicy so they can be tested without the views.
     private fun filterSettings(full: List<SettingItem>): List<SettingItem> =
         SettingsFilterPolicy.filter(
-            items = full,
+            // OpenDash Auto: only the rows a scooter can use, and its own short Basic page.
+            items = `in`.abhijithvijayan.opendash.auto.ScooterSettings.visible(full),
             query = searchQuery,
             advanced = settings.isAdvancedSettingsActive,
             showsUsb = settings.showsUsb(),
             showsWifi = settings.showsWifi(),
-            basicIds = basicSettingIds,
+            basicIds = `in`.abhijithvijayan.opendash.auto.ScooterSettings.BASIC,
             text = { getString(it) },
             showsAndroidAuto = settings.showsAndroidAuto(),
             showsCarPlay = settings.showsCarPlay(),
@@ -3701,9 +3623,12 @@ class SettingsFragment : Fragment() {
     private fun showResolutionDialog() {
         val (pw, ph) = realPanelResolution()
         val recommended = com.andrerinas.openheadunit.utils.SystemOptimizer.recommendedResolution(pw, ph)
+        // OpenDash Auto: the panel ceiling (1080p on a 1280x768 panel) only limits the choice; the
+        // one recommended is the scooter's own 800x480, the 5:3 tier that fills either panel.
+        val scooterPick = `in`.abhijithvijayan.opendash.auto.ScooterDefaults.RESOLUTION
         val labels = Settings.Resolution.allResolutions.map { r ->
             when {
-                r.id == recommended.id -> getString(R.string.resolution_recommended_format, r.resName)
+                r.id == scooterPick.id -> getString(R.string.resolution_recommended_format, r.resName)
                 r.width >= HIGH_BANDWIDTH_WIDTH -> getString(R.string.resolution_high_bandwidth_format, r.resName)
                 else -> r.resName
             }
@@ -3720,9 +3645,9 @@ class SettingsFragment : Fragment() {
                     // shared panel ceiling (recommended), which is also what the runtime cap and the
                     // DPI use (issue #767).
                     panelKnown && (picked.width > recommended.width || picked.height > recommended.height) ->
-                        showResolutionTooHighDialog(which, recommended.id, recommended.resName)
+                        showResolutionTooHighDialog(which, scooterPick.id, recommended.resName)
                     picked.width >= HIGH_BANDWIDTH_WIDTH ->
-                        showResolutionBandwidthDialog(which, recommended.id)
+                        showResolutionBandwidthDialog(which, scooterPick.id)
                     else -> applyResolution(which)
                 }
             }
@@ -6120,68 +6045,6 @@ class SettingsFragment : Fragment() {
         }
 
         alertDialog.show()
-    }
-
-    private fun handleCheckForUpdates() {
-        val ctx = context ?: return
-        ToastUtils.showToast(ctx, R.string.checking_for_updates, Toast.LENGTH_SHORT, force = true)
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            val result = UpdateChecker.check(ctx)
-            if (!isAdded) return@launch
-
-            result.fold(
-                onSuccess = { info ->
-                    if (info.isUpdateAvailable) {
-                        val message = if (info.isPlayStore) {
-                            getString(R.string.update_available_playstore_message, info.latestVersionName)
-                        } else {
-                            getString(R.string.update_available_github_message, info.latestVersionName)
-                        }
-
-                        val builder = MaterialAlertDialogBuilder(ctx, R.style.DarkAlertDialog)
-                            .setTitle(R.string.update_available_title)
-                            .setMessage(message)
-                            .setNegativeButton(R.string.cancel, null)
-
-                        if (info.isPlayStore) {
-                            builder.setPositiveButton(R.string.open_play_store) { _, _ ->
-                                UpdateChecker.openPlayStore(ctx)
-                            }
-                        } else {
-                            val (primary, secondary) = UpdateLinkPolicy.choices(info.apkUrl)
-                            val open = { choice: UpdateLinkPolicy.Choice ->
-                                val apk = choice == UpdateLinkPolicy.Choice.APK
-                                val link = if (apk) info.apkUrl ?: info.releaseUrl else info.releaseUrl
-                                AppLog.i("SettingsFragment: opening update link (${if (apk) "apk" else "release page"}) $link")
-                                UpdateChecker.openGitHubReleases(ctx, link)
-                            }
-                            val label = { choice: UpdateLinkPolicy.Choice ->
-                                if (choice == UpdateLinkPolicy.Choice.APK) R.string.download_apk else R.string.open_github_releases
-                            }
-                            builder.setPositiveButton(label(primary)) { _, _ -> open(primary) }
-                            if (secondary != null) {
-                                builder.setNeutralButton(label(secondary)) { _, _ -> open(secondary) }
-                            }
-                        }
-                        builder.show()
-                    } else {
-                        MaterialAlertDialogBuilder(ctx, R.style.DarkAlertDialog)
-                            .setTitle(R.string.update_not_available_title)
-                            .setMessage(getString(R.string.update_not_available_message, info.currentVersionName))
-                            .setPositiveButton(android.R.string.ok, null)
-                            .show()
-                    }
-                },
-                onFailure = {
-                    MaterialAlertDialogBuilder(ctx, R.style.DarkAlertDialog)
-                        .setTitle(R.string.check_for_updates)
-                        .setMessage(R.string.update_check_failed)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .show()
-                }
-            )
-        }
     }
 }
 

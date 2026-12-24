@@ -71,12 +71,13 @@ class SettingsRestoreHandlerTest {
         assertEquals(listOf(AapService.ACTION_START_WIRELESS), context.services.map { it.action })
     }
 
-    @Test fun `removing wireless connection mode stops instead of starting the launcher`() {
+    // OpenDash Auto: Wi-Fi is the scooter's only connection, so a USB-only import cannot drop it.
+    @Test fun `a USB-only connection mode keeps wireless running`() {
         settings.connectionModes = setOf(Settings.ConnectionMode.WIFI)
         val before = SettingsRestoreHandler.capture(context, settings)
         settings.connectionModes = setOf(Settings.ConnectionMode.USB)
         SettingsRestoreHandler.apply(context, settings, before, setOf("connection-modes"))
-        assertEquals(listOf(AapService.ACTION_STOP_WIRELESS), context.services.map { it.action })
+        assertEquals(emptyList<String>(), context.services.map { it.action })
     }
 
     @Test fun `all existing appearance triggers still require settings screen recreation`() {

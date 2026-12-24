@@ -51,7 +51,6 @@ import com.andrerinas.openheadunit.utils.AppLog
 import com.andrerinas.openheadunit.utils.ScreenPower
 import com.andrerinas.openheadunit.utils.AppPermissions
 import com.andrerinas.openheadunit.utils.CarLauncherManager
-import com.andrerinas.openheadunit.utils.OnboardingLauncherPolicy
 import com.andrerinas.openheadunit.utils.ConnectionIssue
 import com.andrerinas.openheadunit.utils.ConnectionIssues
 import com.andrerinas.openheadunit.utils.DisplayTargets
@@ -230,18 +229,9 @@ class MainActivity : BaseActivity() {
         val appSettings = Settings(this)
         requestedOrientation = appSettings.screenOrientation.androidOrientation
 
-        // Sync UsbAttachedActivity and CarLauncher component states with settings.
+        // OpenDash Auto: USB is held off and there is no car launcher alias to sync (ScooterScope).
         lifecycleScope.launch(Dispatchers.IO) {
             Settings.setUsbAttachedActivityEnabled(applicationContext, appSettings.listenForUsbDevices)
-            val launcherStored = appSettings.enableCarLauncher
-            val held = CarLauncherManager.isDefaultLauncher(applicationContext)
-            if (OnboardingLauncherPolicy.syncsAlias(launcherStored, held)) {
-                CarLauncherManager.syncWithSettings(applicationContext, launcherStored)
-            } else {
-                // A granted home role starts this screen and clears the one that asked, before it can store the mode.
-                appSettings.enableCarLauncher = OnboardingLauncherPolicy.launcherModeOnOpen(launcherStored, held)
-                AppLog.i("MainActivity: the app is the home app with launcher mode not stored yet, storing car launcher mode")
-            }
         }
 
         setFullscreen()
@@ -1606,10 +1596,11 @@ class MainActivity : BaseActivity() {
                 }
                 return
             }
-            ConnectionIssue.BLUETOOTH_SENT_NO_DATA -> getString(R.string.wireless_mode)
-            ConnectionIssue.BSSID_UNAVAILABLE -> getString(R.string.static_bssid_title)
-            ConnectionIssue.HOTSPOT_CONFIG_UNREADABLE ->
-                getString(R.string.connection_issue_remedy_hotspot_query)
+            // OpenDash Auto: the wireless mode and the typed BSSID rows are not offered on a scooter;
+            // both remedies are in the banner text.
+            ConnectionIssue.BLUETOOTH_SENT_NO_DATA -> return
+            ConnectionIssue.BSSID_UNAVAILABLE -> return
+            ConnectionIssue.HOTSPOT_CONFIG_UNREADABLE -> getString(R.string.native_ap_transport)
             ConnectionIssue.HOTSPOT_NOT_RUNNING -> getString(R.string.auto_enable_hotspot)
             ConnectionIssue.LOCAL_HOTSPOT_FAILED -> getString(R.string.use_system_hotspot)
             ConnectionIssue.WIFI_DIRECT_GROUP_REFUSED -> getString(R.string.native_ap_transport)

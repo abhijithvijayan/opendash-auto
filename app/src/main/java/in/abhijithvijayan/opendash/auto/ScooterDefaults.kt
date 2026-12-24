@@ -32,7 +32,13 @@ object ScooterDefaults {
     const val CODEC = "H.264"
     val ORIENTATION = Settings.ScreenOrientation.LANDSCAPE
     const val VEHICLE_TYPE = VehicleTypePolicy.MOTORCYCLE
-    const val DISPLAY_NAME = "OpenAuto"
+    /** The name the phone shows for the scooter in its Android Auto history. */
+    const val DISPLAY_NAME = "OpenDash"
+    const val HEAD_UNIT_MAKE = "OpenDash"
+    const val HEAD_UNIT_MODEL = "OpenAuto"
+
+    /** The handlebar volume buttons go to the phone: it is what makes the triple-press skip work. */
+    const val VOLUME_KEYS_TO_PHONE = true
 
     /** Leaving the phone's hotspot for a better Wi-Fi Direct band would cut the head unit server and the internet. */
     val STATION_STAND_DOWN = StationStandDownMode.NEVER
