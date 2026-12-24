@@ -60,8 +60,11 @@
         android:name="android.hardware.bluetooth"
         android:required="false" />
 
+    <!-- Named after the installed package, so a build under another application id does not
+         claim the same permission as this one (Android refuses to install the second app that
+         declares a permission another signer already owns). -->
     <permission
-        android:name="com.andrerinas.headunitrevived.permission.NAVIGATION_UPDATE"
+        android:name="${applicationId}.permission.NAVIGATION_UPDATE"
         android:protectionLevel="signature" />
 
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
