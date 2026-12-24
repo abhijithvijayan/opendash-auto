@@ -73,8 +73,6 @@ import com.andrerinas.openheadunit.main.settings.DisplaysChoices
 import com.andrerinas.openheadunit.main.settings.SettingItem
 import com.andrerinas.openheadunit.main.settings.showNumericInputDialog
 import com.andrerinas.openheadunit.main.settings.SettingsAdapter
-import com.andrerinas.openheadunit.main.settings.confirmRemoveScreenOffGrant
-import com.andrerinas.openheadunit.main.settings.requestScreenOffGrant
 import com.andrerinas.openheadunit.main.settings.SettingsCategory
 import com.andrerinas.openheadunit.main.settings.SettingsFilterPolicy
 import com.andrerinas.openheadunit.main.settings.SettingsHeaderController
@@ -2588,23 +2586,6 @@ class SettingsFragment : Fragment() {
                 }
             ))
 
-            // Locking needs the same device admin grant as "Turn the screen off too".
-            if (relockSeconds > 0) {
-                val granted = ScreenPower.hasLockGrant(requireContext())
-                items.add(SettingItem.SettingEntry(
-                    stableId = "relockScreenGrant",
-                    nameResId = R.string.external_power_grant_label,
-                    value = getString(if (granted) R.string.external_power_grant_allowed else R.string.external_power_grant_missing),
-                    onClick = { _ ->
-                        if (granted) confirmRemoveScreenOffGrant(this@SettingsFragment, "SettingsFragment") { updateSettingsList() }
-                        else requestScreenOffGrant(requireContext(), "SettingsFragment")
-                    }
-                ))
-                items.add(SettingItem.InfoBanner(
-                    stableId = "relockScreenGrantHint",
-                    textResId = R.string.external_power_grant_uninstall_hint
-                ))
-            }
         }
 
         if (!isCarLauncherActive) {

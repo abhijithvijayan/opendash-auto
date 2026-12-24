@@ -2,12 +2,9 @@ package com.andrerinas.openheadunit.utils
 
 import android.app.Activity
 import android.app.KeyguardManager
-import android.app.admin.DevicePolicyManager
-import android.content.ComponentName
 import android.content.Context
 import android.os.Build
 import android.os.PowerManager
-import com.andrerinas.openheadunit.app.ScreenOffAdminReceiver
 
 object ScreenPower {
 
@@ -46,26 +43,16 @@ object ScreenPower {
         }
     }
 
-    fun adminComponent(context: Context) = ComponentName(context, ScreenOffAdminReceiver::class.java)
+    /**
+     * OpenDash Auto has no device admin: an active one blocks uninstalling the app, so OpenDash and
+     * its Companion could not remove it. Without it the screen cannot be turned off from here.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    fun hasLockGrant(context: Context): Boolean = false
 
-    /** True when the user has granted the force-lock device admin. */
-    fun hasLockGrant(context: Context): Boolean = try {
-        val dpm = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        dpm.isAdminActive(adminComponent(context))
-    } catch (e: Exception) {
-        false
-    }
-
-    /** Locks and darkens the screen. False without the grant, or when the system refuses. */
-    fun turnOff(context: Context): Boolean {
-        if (!hasLockGrant(context)) return false
-        return try {
-            (context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager).lockNow()
-            true
-        } catch (e: SecurityException) {
-            false
-        }
-    }
+    /** Always false: see [hasLockGrant]. */
+    @Suppress("UNUSED_PARAMETER")
+    fun turnOff(context: Context): Boolean = false
 
     /** A two-second bright wake lock that lights a dark panel; on a lit one it shows nothing. */
     @Suppress("DEPRECATION")
