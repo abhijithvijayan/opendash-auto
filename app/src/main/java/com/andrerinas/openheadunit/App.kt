@@ -46,6 +46,7 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        `in`.abhijithvijayan.opendash.applog.AppEventLog.install(this, "openauto")
         registerActivityLifecycleCallbacks(this)
 
         try {

@@ -162,6 +162,11 @@ internal class ServiceDiscoveryResponse private constructor(proto: Control.Servi
                         geometry.pixelAspectRatioE4
                     ))
                     AppLog.i("[ServiceDiscovery] PixelAspectRatioE4 is: ${geometry.pixelAspectRatioE4} (10000 = square)")
+                    `in`.abhijithvijayan.opendash.applog.AppEventLog.event(
+                        "video",
+                        "size=${geometry.width}x${geometry.height} margins=${phoneWidthMargin}x${phoneHeightMargin} " +
+                            "density=${densityDecision.announced} codec=$effectiveCodec fps=$announcedFps par=${geometry.pixelAspectRatioE4}",
+                    )
 
                     val announcedFrameRateType = when (announcedFps) {
                         30 -> Control.Service.MediaSinkService.VideoConfiguration.VideoFrameRateType._30
@@ -198,6 +203,11 @@ internal class ServiceDiscoveryResponse private constructor(proto: Control.Servi
                             fallbackW, fallbackH, geometry.pixelAspectRatioE4
                         )
                         AppLog.i("[ServiceDiscovery] Offering a $fallback fallback, margins ${margins.width}x${margins.height}, density $fallbackDensity")
+                        `in`.abhijithvijayan.opendash.applog.AppEventLog.event(
+                            "video/fallback",
+                            "size=${fallbackSize.first}x${fallbackSize.second} margins=${margins.width}x${margins.height} density=$fallbackDensity",
+                            forward = false,
+                        )
                         AppLog.i("[ServiceDiscovery] Fallback layout is: " + com.andrerinas.openheadunit.utils.AnnouncedDensityPolicy.describeLayout(
                             densityDecision.copy(announced = fallbackDensity), fallbackW, fallbackH, geometry.pixelAspectRatioE4
                         ))

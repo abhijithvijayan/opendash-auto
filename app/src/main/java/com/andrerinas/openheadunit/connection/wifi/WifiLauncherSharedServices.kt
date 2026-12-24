@@ -76,6 +76,12 @@ class WifiLauncherSharedServices(val service: AapService) {
 
     fun update(active: WifiLauncher) {
         launcher = active
+        `in`.abhijithvijayan.opendash.applog.AppEventLog.event(
+            "path",
+            "${active.javaClass.simpleName} wifi_direct=${active.hasWifiDirect()} server=${active.hasWirelessServer()} " +
+                "sweep=${active.hasLocalDiscovery()} gateway=${active.probesPhoneServer()}",
+            forward = false,
+        )
         if (active.hasWifiDirect()) {
             startWifiDirect()
         } else {
