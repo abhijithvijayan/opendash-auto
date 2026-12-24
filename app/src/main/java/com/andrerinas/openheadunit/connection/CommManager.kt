@@ -453,6 +453,10 @@ class CommManager(
     val isWirelessSession: Boolean
         get() = _connection is SocketProjectionConnection
 
+    /** `true` when this unit dialled the phone's head unit server, so the phone's network carries it. */
+    val isPhoneServerSession: Boolean
+        get() = isWirelessSession && outgoingEndpoint?.second == 5277
+
     /**
      * Identity of an opened, accepted radio socket. The launcher can remain active while an
      * IP/deep-link client dials out, so launcher state alone cannot authorize scan control.

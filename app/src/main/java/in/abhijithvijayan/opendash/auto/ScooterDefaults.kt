@@ -1,5 +1,6 @@
 package `in`.abhijithvijayan.opendash.auto
 
+import com.andrerinas.openheadunit.connection.wifi.direct.StationStandDownMode
 import android.content.Context
 import android.hardware.display.DisplayManager
 import android.view.Display
@@ -32,6 +33,9 @@ object ScooterDefaults {
     val ORIENTATION = Settings.ScreenOrientation.LANDSCAPE
     const val VEHICLE_TYPE = VehicleTypePolicy.MOTORCYCLE
     const val DISPLAY_NAME = "OpenAuto"
+
+    /** Leaving the phone's hotspot for a better Wi-Fi Direct band would cut the head unit server and the internet. */
+    val STATION_STAND_DOWN = StationStandDownMode.NEVER
 
     /** Android Auto offers 30 or 60 frames a second: 60 only where the panel refreshes that fast. */
     fun fpsFor(refreshHz: Float): Int = if (refreshHz >= 59f) 60 else 30

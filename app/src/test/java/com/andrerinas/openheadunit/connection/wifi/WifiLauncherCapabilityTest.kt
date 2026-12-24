@@ -52,6 +52,16 @@ class WifiLauncherCapabilityTest {
     }
 
     @Test
+    fun `only native also uses the phone's head unit server`() {
+        for (strategy in NativeStrategy.entries) {
+            assertTrue(WifiLauncherMock.create(WifiLauncherMode.NATIVE, nativeStrategy = strategy).probesPhoneServer())
+        }
+        assertFalse(WifiLauncherMock.create(WifiLauncherMode.AUTO).probesPhoneServer())
+        assertFalse(WifiLauncherMock.create(WifiLauncherMode.MANUAL).probesPhoneServer())
+        assertFalse(WifiLauncherMock.create(WifiLauncherMode.HELPER).probesPhoneServer())
+    }
+
+    @Test
     fun `local discovery matches the set that registers an NSD record`() {
         assertTrue(WifiLauncherMock.create(WifiLauncherMode.AUTO).hasLocalDiscovery())
         assertFalse(WifiLauncherMock.create(WifiLauncherMode.MANUAL).hasLocalDiscovery())

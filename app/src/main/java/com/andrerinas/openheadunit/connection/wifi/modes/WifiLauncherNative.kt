@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import com.andrerinas.openheadunit.App
+import `in`.abhijithvijayan.opendash.auto.PhoneServerProbe
 import com.andrerinas.openheadunit.connection.CommManager
 import com.andrerinas.openheadunit.connection.ConnectionStage
 import com.andrerinas.openheadunit.connection.ConnectionStageTracker
@@ -98,6 +99,16 @@ class WifiLauncherNative : WifiLauncher {
     override fun hasWirelessServer() = true
 
     override fun hasLocalDiscovery() = false
+
+    override fun probesPhoneServer() = true
+
+    /** Why the head unit server must not be dialled now, or null. See [PhoneServerProbe]. */
+    fun phoneServerProbeRefusal(): String? = PhoneServerProbe.refusal(
+        sessionBusy = App.provide(service).commManager.isBusy,
+        userExited = service.userExitedAA,
+        handshakeInFlight = handshakeManager?.isHandshakeInFlight() == true,
+        phoneJoining = handshakeManager?.isHandoffSettling() == true,
+    )
 
     override fun start(noInfoToasts: Boolean) {
         val wifiDirect = manager.sharedServices.wifiDirectManager
@@ -414,6 +425,8 @@ class WifiLauncherNative : WifiLauncher {
 
     /** SSL is done on a wireless session: the handshake's phone is learned. */
     fun onSessionSecured() {
+        // The server was dialled at an address: which paired phone answered is not known.
+        if (App.provide(service).commManager.isPhoneServerSession) return
         handshakeManager?.onSessionSecured()
     }
 
@@ -424,7 +437,9 @@ class WifiLauncherNative : WifiLauncher {
      */
     fun onSessionEstablished() {
         handshakeManager?.onSessionEstablished()
-        if (strategy != NativeStrategy.HOTSPOT && App.provide(service).commManager.isWirelessSession) {
+        val commManager = App.provide(service).commManager
+        // A session over the phone's own network says nothing about the group either.
+        if (strategy != NativeStrategy.HOTSPOT && commManager.isWirelessSession && !commManager.isPhoneServerSession) {
             manager.sharedServices.wifiDirectManager?.noteSessionHosted()
         }
     }
@@ -438,6 +453,12 @@ class WifiLauncherNative : WifiLauncher {
     fun rearmAfterSessionEnd(wakePhone: Boolean) {
         handshakeManager?.noteSessionEnded(wakePhone)
         reopenListeners()
+        // The same rule as the wake: a phone that ended the session itself is not pulled back.
+        if (wakePhone) {
+            manager.sharedServices.probePhoneServerAfter(
+                PhoneServerProbe.delayAfterSessionMs(App.provide(service).commManager.silentPeerFailures)
+            )
+        }
     }
 
     /**

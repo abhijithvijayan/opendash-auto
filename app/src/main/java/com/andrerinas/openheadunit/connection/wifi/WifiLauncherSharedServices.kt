@@ -15,6 +15,7 @@ import com.andrerinas.openheadunit.connection.UnresponsivePeerPolicy
 import com.andrerinas.openheadunit.connection.wifi.direct.P2pTeardownTracker
 import com.andrerinas.openheadunit.connection.wifi.direct.WifiDirectManager
 import com.andrerinas.openheadunit.connection.wifi.direct.WifiRadioSwitchPolicy
+import com.andrerinas.openheadunit.connection.wifi.modes.WifiLauncherNative
 import com.andrerinas.openheadunit.connection.wifi.server.WirelessServer
 import com.andrerinas.openheadunit.connection.wifi.server.WirelessServerHistory
 import com.andrerinas.openheadunit.connection.wifi.server.WirelessServerRestartPolicy
@@ -50,7 +51,31 @@ class WifiLauncherSharedServices(val service: AapService) {
     var hotspotTeardown: Job? = null
         private set
 
+    /** The one pending rescan. A second one would leave two loops running side by side. */
+    private var rescanJob: Job? = null
+
+    private fun rescanAfter(delayMs: Long) {
+        rescanJob?.cancel()
+        rescanJob = service.serviceScope.launch {
+            delay(delayMs)
+            if (wirelessServer == null) {
+                AppLog.i("AapService: Discovery loop ends — the wireless server is gone")
+            } else if (App.provide(service).commManager.isBusy) {
+                AppLog.i("AapService: Discovery loop ends — a connection is live or being set up")
+            } else {
+                startLocalDiscovery()
+            }
+        }
+    }
+
+    /** Looks for the phone's head unit server again once a session or attempt has ended. */
+    fun probePhoneServerAfter(delayMs: Long) = rescanAfter(delayMs)
+
+    /** The route these services run for; null once they are stopped. */
+    private var launcher: WifiLauncher? = null
+
     fun update(active: WifiLauncher) {
+        launcher = active
         if (active.hasWifiDirect()) {
             startWifiDirect()
         } else {
@@ -59,10 +84,11 @@ class WifiLauncherSharedServices(val service: AapService) {
             P2pTeardownTracker.releaseKeptGroup()
         }
         if (active.hasWirelessServer()) startWirelessServer(active) else stopWirelessServer()
-        if (active.hasLocalDiscovery()) startLocalDiscovery(oneShot = false) else stopLocalDiscovery()
+        if (active.hasLocalDiscovery() || active.probesPhoneServer()) startLocalDiscovery(oneShot = false) else stopLocalDiscovery()
     }
 
     fun stopAll(keepGroup: Boolean = false) {
+        launcher = null
         stopWifiDirect(keepGroup)
         stopWirelessServer()
         stopLocalDiscovery()
@@ -208,7 +234,8 @@ class WifiLauncherSharedServices(val service: AapService) {
         if (wirelessServer == null && !oneShot)
             return
 
-        scanningState.value = true
+        // The home screen's "searching" belongs to a sweep; the default route waits on Bluetooth.
+        if (launcher?.probesPhoneServer() != true) scanningState.value = true
 
         // [BUG_FIX] Reused rather than rebuilt. This used to stop the old instance and replace it,
         // which defeated NetworkDiscovery's own guard: the replacement's scanJob is null, so it saw
@@ -289,17 +316,11 @@ class WifiLauncherSharedServices(val service: AapService) {
                             UnresponsivePeerPolicy.rescanDelayMs(commManager.silentPeerFailures)
                         }
 
-                        service.serviceScope.launch {
-                            delay(delayMs)
-                            if (wirelessServer == null) {
-                                AppLog.i("AapService: Discovery loop ends — the wireless server is gone")
-                            } else if (commManager.isBusy) {
-                                AppLog.i("AapService: Discovery loop ends — a connection is live or being set up")
-                            } else {
-                                startLocalDiscovery()
-                            }
-                        }
+                        rescanAfter(delayMs)
                     }
+
+                    override fun probeRefusal(): String? =
+                        (launcher as? WifiLauncherNative)?.phoneServerProbeRefusal()
                 },
             )
         }
@@ -311,6 +332,8 @@ class WifiLauncherSharedServices(val service: AapService) {
     }
 
     private fun stopLocalDiscovery() {
+        rescanJob?.cancel()
+        rescanJob = null
         if (localDiscovery == null)
             return
 

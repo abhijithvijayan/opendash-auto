@@ -1016,7 +1016,7 @@ class Settings(private val context: Context) {
         get() = when {
             prefs.contains("stand-down-station-mode") -> prefs.getInt("stand-down-station-mode", 0)
             prefs.getBoolean("stand-down-station-for-wifi-direct", false) -> 1
-            else -> 0
+            else -> `in`.abhijithvijayan.opendash.auto.ScooterDefaults.STATION_STAND_DOWN.ordinal
         }
         set(value) {
             val clears = StationStandDownReassertPolicy.modeChangeClearsVerdict(stationStandDownMode, value)
@@ -1621,6 +1621,16 @@ class Settings(private val context: Context) {
             return prefs.getInt("onboarding-version", 0)
         }
         set(value) { prefs.edit().putInt("onboarding-version", value).apply() }
+
+    /**
+     * OpenAuto has no wizard: the scooter's defaults need no choices, and permissions are asked for
+     * on the home screen. The upstream notice about picking a connection mode goes with it. The
+     * wizard's disclaimer was not shown, so it is not marked as accepted.
+     */
+    fun skipOnboarding(currentVersion: Int) {
+        onboardingVersion = currentVersion
+        aa174NoticeShown = true
+    }
 
     // One-shot: the wizard changed the rendering backend, so on the next projection we ask the user
     // to confirm the picture is visible (a wrong renderer can leave a black screen while audio still
