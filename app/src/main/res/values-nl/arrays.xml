@@ -6,7 +6,7 @@
         <item>Handmatige tijd</item>
         <item>Lichtsensor</item>
         <item>Schermhelderheid</item>
-        <item>Koplampsignaal auto (ILL+)</item>
+        <item>Koplampsignaal (ILL+)</item>
         <item>Locatie (op gebied)</item>
         <item>Automatisch (Systeem)</item>
         <item>System theme signal</item>
@@ -20,7 +20,7 @@
         <item>Handmatige tijd</item>
         <item>Lichtsensor</item>
         <item>Schermhelderheid</item>
-        <item>Koplampsignaal auto (ILL+)</item>
+        <item>Koplampsignaal (ILL+)</item>
         <item>Locatie (op gebied)</item>
         <item>System theme signal</item>
 </string-array>

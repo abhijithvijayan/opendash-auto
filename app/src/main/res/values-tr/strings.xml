@@ -93,7 +93,7 @@
     <string name="night_overlay_speed_value">%1$d km/s</string>
     <string name="night_mode">Koyu Mod (Android Auto)</string>
     <string name="night_mode_carplay">Koyu Mod (CarPlay)</string>
-    <string name="night_mode_help">Android Auto\'nun koyu görünümü ne zaman göstereceğini seçer. Uygulama telefona gündüz veya gece bilgisini verir ve telefon ekranlarını değiştirir. Otomatik, gün doğumu ve batımını izler. Araç farı sinyali, bildiren ünitelerde ILL+ sinyalini okur. Diğer modlar yukarıdaki uygulama ayarındaki gibi çalışır.</string>
+    <string name="night_mode_help">Android Auto\'nun koyu görünümü ne zaman göstereceğini seçer. Uygulama telefona gündüz veya gece bilgisini verir ve telefon ekranlarını değiştirir. Otomatik, gün doğumu ve batımını izler. Far sinyali, scooter bildiriyorsa ILL+ sinyalini okur. Diğer modlar yukarıdaki uygulama ayarındaki gibi çalışır.</string>
     <string name="night_mode_threshold">Gece Modu Eşiği</string>
     <string name="enter_threshold_value">Eşik Değerini Girin</string>
     <string name="threshold_lux_desc">Lüks değeri (0–10000). Bu değerin altı = Gece.</string>
@@ -163,11 +163,11 @@
     <string name="reconnection_required_title">Yeniden Bağlantı Gerekli</string>
     <string name="reconnection_required_message">Cihaz bekleme durumunda. Android Auto\'yu tekrar başlatmak için lütfen USB kablosunu çıkarıp tekrar takın.</string>
 
-    <string name="bluetooth_address_s">Ünitenin Bluetooth adresi</string>
-    <string name="bluetooth_address_summary">Telefonun bu üniteyi tanımak için kullandığı adres.</string>
-    <string name="bluetooth_address_help">Bu ünitenin kendi Bluetooth adresi. Telefon, her bağlantı modunda üniteyi bu adresle tanır. Ayarlar, Hakkında, Durum bölümünde ya da eşleştirilmiş telefonda bu cihazın yanındaki dişli simgesinde bulabilirsiniz. Otomatik algılanması için boş bırakın. “USB\'de telefonun medya sesini açık tut” seçeneği, USB oturumunda Android Auto\'nun telefonun Bluetooth medya sesini kapatmasını engeller. Aramalar bu durumda telefonda kalabilir.</string>
+    <string name="bluetooth_address_s">Scooter Bluetooth adresi</string>
+    <string name="bluetooth_address_summary">Telefonun bu scooter\'ı tanımak için kullandığı adres.</string>
+    <string name="bluetooth_address_help">Scooter\'ın kendi Bluetooth adresi. Telefon, her bağlantı modunda scooter\'ı bu adresle tanır. Ayarlar, Hakkında, Durum bölümünde ya da eşleştirilmiş telefonda bu cihazın yanındaki dişli simgesinde bulabilirsiniz. Otomatik algılanması için boş bırakın.</string>
     <string name="enter_bluetooth_mac">Bluetooth MAC adresi girin</string>
-    <string name="bluetooth_address_message">Bu cihazın kendi adresi; telefon onu bu adresle tanır. Ayarlar, Hakkında, Durum bölümünde ya da eşleştirilmiş telefonda bu cihazın yanındaki dişli simgesinde bulabilirsiniz. Otomatik olarak algılanması için boş bırakın.</string>
+    <string name="bluetooth_address_message">Scooter\'ın kendi adresi; telefon onu bu adresle tanır. Ayarlar, Hakkında, Durum bölümünde ya da eşleştirilmiş telefonda bu cihazın yanındaki dişli simgesinde bulabilirsiniz. Otomatik olarak algılanması için boş bırakın.</string>
     <string name="invalid_bluetooth_address">Bu bir Bluetooth adresi değil. Altı çift onaltılık rakam girin, örneğin 0C:32:3A:2D:5D:4A.</string>
     <string name="reset">Sıfırla</string>
     <string name="gps_for_navigation">Android Auto\'da bu ünitenin GPS\'ini kullan</string>
@@ -298,7 +298,7 @@
     <string name="log_source_applog_file">Doğrudan dosyaya</string>
     <string name="log_source_help">Logcat, uygulamanın satırlarını sistemin satırlarıyla birlikte kaydeder. Hata raporunda en çok bu işe yarar. Doğrudan dosyaya yalnızca uygulamanın kendi satırlarını kaydeder; Logcat\'in hiçbir şey kaydetmediği cihazlar içindir. Logcat hiçbir şey kaydetmediğinde uygulama kendiliğinden Doğrudan dosyaya seçeneğine geçer.</string>
     <string name="log_location">Günlük Kayıt Konumu</string>
-    <string name="log_location_help">Günlük dosyaları için klasörü seçer. Varsayılan, bunları uygulamanın kendi depolama alanında tutar. İndirilenler Klasörü, bunları İndirilenler altındaki OpenHeadunitLogs klasörüne koyar. Android 10\'dan itibaren bu, uygulamanın kendi depolama alanındaki İndirilenler klasörüdür. Uygulama önce depolama izni isteyebilir. Uygulama en fazla 10 günlük dosyası tutar.</string>
+    <string name="log_location_help">Günlük dosyaları için klasörü seçer. Varsayılan, bunları uygulamanın kendi depolama alanında tutar. İndirilenler Klasörü, bunları İndirilenler altındaki OpenAutoLogs klasörüne koyar. Android 10\'dan itibaren bu, uygulamanın kendi depolama alanındaki İndirilenler klasörüdür. Uygulama önce depolama izni isteyebilir. Uygulama en fazla 10 günlük dosyası tutar.</string>
     <string name="log_location_default">Varsayılan (Uygulama Depolaması)</string>
     <string name="log_location_downloads">İndirilenler Klasörü</string>
     <string name="start_log_capture">Günlük Kaydını Başlat</string>
@@ -690,9 +690,9 @@
 
     <string name="kill_on_disconnect">Bağlantı kesilince uygulamayı kapat</string>
     <string name="kill_on_disconnect_description">Android Auto bağlantısı kesildiğinde uygulamayı otomatik olarak kapatır.</string>
-    <string name="kill_on_disconnect_help">Android Auto bağlantısı kesildiğinde uygulamayı kapatır, böylece ünite kendi ekranlarına döner. Ünite her yolculuktan sonra kendi başlatıcısını göstermeliyse açın. Bu uygulama araç başlatıcısı olduğu sürece hiçbir şey yapmaz. Yeniden bağlanınca tekrar aç, Açılışta başlat veya Ekran açıldığında başlat açıksa uygulama önce sizi uyarır, çünkü bu seçenekler uygulamanın açık kalmasını ister.</string>
+    <string name="kill_on_disconnect_help">Android Auto bağlantısı kesildiğinde uygulamayı kapatır, böylece scooter gösterge paneline döner. Gösterge panelinin her yolculuktan sonra geri gelmesi gerekiyorsa açın. Yeniden bağlanınca tekrar aç, Açılışta başlat veya Ekran açıldığında başlat açıksa uygulama önce sizi uyarır, çünkü bu seçenekler uygulamanın açık kalmasını ister.</string>
     <string name="kill_on_disconnect_warning_title">Uyarı</string>
-    <string name="kill_on_disconnect_warning">Aşağıdaki yeniden bağlanma ayarları, bağlantı kesildiğinde uygulamanın kapanmasıyla çakışacak:\n\n%1$s\n\nİlk bağlantı ayarlarınız (otomatik bağlan, otomatik başlat) ana ünite açıldığında yine de çalışır. Ancak ilk bağlantı kesildikten sonra uygulama yeniden bağlanmayı denemek yerine hemen kapanır.\n\nNot: Bazı sonradan takılan ana üniteler hiçbir zaman tam kapanmaz, hazırda bekleme durumuna geçer. Bu, ekranı kilitlenen ama hiç kapanmayan bir telefona benzer. Bu seçenek açıksa uygulama ilk bağlantı kesilmesinden sonra kapanır ve bir sonraki kontak açılışında kendiliğinden açılmayabilir.\n\nYukarıda listelenen yeniden bağlanma ayarlarını kapatmak ister misiniz?</string>
+    <string name="kill_on_disconnect_warning">Aşağıdaki yeniden bağlanma ayarları, bağlantı kesildiğinde uygulamanın kapanmasıyla çakışacak:\n\n%1$s\n\nİlk bağlantı ayarlarınız (otomatik bağlan, otomatik başlat) scooter açıldığında yine de çalışır. Ancak ilk bağlantı kesildikten sonra uygulama yeniden bağlanmayı denemek yerine hemen kapanır.\n\nNot: Scooter\'ın ekranı hiçbir zaman tam kapanmayabilir; ekranı kilitlenen ama hiç kapanmayan bir telefon gibi uyku durumuna geçebilir. Bu seçenek açıksa uygulama ilk bağlantı kesilmesinden sonra kapanır ve scooter\'ı bir sonraki açışınızda kendiliğinden açılmayabilir.\n\nYukarıda listelenen yeniden bağlanma ayarlarını kapatmak ister misiniz?</string>
     <string name="kill_on_disconnect_disable_and_enable">Devre dışı bırak ve etkinleştir</string>
     <string name="kill_on_disconnect_enable_anyway">Yine de etkinleştir</string>
     <string name="kill_on_disconnect_conflicts_disabled">Çakışan ayarlar devre dışı bırakıldı</string>
@@ -758,9 +758,9 @@
     <string name="automation_connect_not_a_phone">Eşlenmiş bu cihaz bir telefon değil.</string>
     <string name="automation_connect_not_paired">Bu Bluetooth adresi eşlenmemiş.</string>
     <string name="automation_connect_live_session">Başka bir telefon zaten bağlı.</string>
-    <string name="native_aa_poke_not_running">Bu ana ünitede kablosuz Bluetooth çalışmıyor. Ayarları kontrol edin.</string>
+    <string name="native_aa_poke_not_running">Scooter\'da kablosuz Bluetooth çalışmıyor. Ayarları kontrol edin.</string>
     <string name="not_supported_nativeaa">Yerel Kablosuz desteklenmiyor olabilir</string>
-    <string name="not_supported_nativeaa_desc">Cihazınız Yerel Kablosuz için gereken Bluetooth veya Wi-Fi özelliklerini desteklemiyor olabilir. Yine de deneyebilirsiniz ancak başarısız olursa lütfen bunun yerine \"Kablosuz Yardımcı\" veya \"Otomatik (Headunit Sunucusu)\" modunu kullanın.</string>
+    <string name="not_supported_nativeaa_desc">Scooter, Yerel Kablosuz için gereken Bluetooth veya Wi-Fi özelliklerini desteklemiyor olabilir. Yine de deneyebilirsiniz ancak başarısız olursa lütfen bunun yerine \"Kablosuz Yardımcı\" veya \"Otomatik (Headunit Sunucusu)\" modunu kullanın.</string>
 
     <string name="wait_for_wifi">Wi-Fi Direct öncesinde Wi-Fi bağlantısını bekle</string>
     <string name="wait_for_wifi_description">Açılışta Wi-Fi Direct başlatılmadan önce Wi-Fi bağlantısı beklenir. Multimedya sisteminiz açıldıktan sonra Wi-Fi\'a bağlanmak için birkaç saniyeye ihtiyaç duyuyorsa bunu etkinleştirin.</string>
@@ -841,7 +841,7 @@
     <!-- New strings merged from 2.3.1 -->
     <string name="bt_devices_selected">cihaz seçildi</string>
     <string name="static_audio_focus">Statik Ses Odağı</string>
-    <string name="static_audio_focus_description">Telefona ses odağının her zaman tutulduğunu bildirir. Bu, odağı yanlış bildiren genel ünitelerde ses kesilmesini önler. Ayrıca navigasyon sesli yönlendirmeleri sırasında müzik sesini yazılımla kısar. Ses kesilmiyorsa kapalı bırakın.</string>
+    <string name="static_audio_focus_description">Telefona ses odağının her zaman tutulduğunu bildirir. Bu, scooter\'ın odağı yanlış bildirdiği durumlarda ses kesilmesini önler. Ayrıca navigasyon sesli yönlendirmeleri sırasında müzik sesini yazılımla kısar. Ses kesilmiyorsa kapalı bırakın.</string>
     <string name="static_audio_focus_summary">Telefona ses odağının her zaman tutulduğunu bildirir, ses kesilmelerini önler.</string>
     <string name="bluetooth_adapter_label">Bluetooth Adaptörü</string>
     <string name="bluetooth_adapter_description">Bağlantı kurulumu (handshake) için kullanılacak Bluetooth adaptörünü seçin. Çift Bluetooth\'lu sistemlerde işe yarar.</string>
@@ -1166,7 +1166,7 @@
     <string name="support">Sorun bildir</string>
     <string name="support_description">GitHub\'da hata arayın veya bildirin.</string>
     <string name="support_title">Sorun bildir</string>
-    <string name="support_help">Bir hata veya sorunla karşılaşırsanız lütfen önce GitHub Issues listesinde arayın. Henüz kimse bildirmediyse yeni bir konu açın ve ne olduğunu, multimedya sisteminizi ve sorunu yeniden oluşturma adımlarını açıklayın.</string>
+    <string name="support_help">Bir hata veya sorunla karşılaşırsanız lütfen önce GitHub Issues listesinde arayın. Henüz kimse bildirmediyse yeni bir konu açın ve ne olduğunu, scooter\'ınızı ve sorunu yeniden oluşturma adımlarını açıklayın.</string>
     <string name="support_open_issues">GitHub Issues sayfasını aç</string>
     <string name="support_scan_qr">Veya Issues listesini başka bir cihazda açmak için bu QR kodunu tarayın.</string>
     <string name="support_github_account_warning">Not: Konu oluşturmak için ücretsiz bir GitHub hesabına ihtiyacınız var.</string>
@@ -1181,9 +1181,9 @@
     <string name="support_rules_button">Bildirme kuralları</string>
     <string name="support_rules_english_desc">Lütfen sorunuzu her zaman İngilizce yazın. Proje sorumlusu ve yardım eden kişilerin çoğunun ortak dili İngilizce, birçok dilde yazılmış bir konu ise kimsenin kimseye yardım edemediği küçük bir Babil Kulesi\'ne dönüşür. Kimse İngilizcenizi, seviyenizi ya da yazış biçiminizi yargılamaz, hata yapmaktan çekinmeyin. İşe yararsa, Google Translate veya DeepL gibi bir çevirmen ya da ChatGPT veya Claude gibi bir yapay zeka mesajınızı sizin için İngilizce olarak yazıp düzenleyebilir.</string>
     <string name="support_rules_device_title">Cihazınızı belirtin</string>
-    <string name="support_rules_device_desc">Android Auto\'yu yansıtan cihazın (multimedya sisteminiz veya ekranınız) Android sürümünü ve biliyorsanız marka ile modelini yazın.</string>
+    <string name="support_rules_device_desc">Scooter\'ınızın modeli ve yazılım sürümü ile telefonun markası, modeli ve Android sürümü.</string>
     <string name="support_rules_connection_title">Nasıl bağlandığınızı belirtin</string>
-    <string name="support_rules_connection_desc">USB kablo, USB kablosuz adaptör, WiFi Direct, WiFi (headunit sunucusu) veya Self Mode. Kablosuz bağlantı kullanıyorsanız adaptör veya dongle modelini de ekleyin.</string>
+    <string name="support_rules_connection_desc">Wi-Fi Direct, telefonunuzun hotspot\'u (headunit sunucusu) veya ortak bir Wi-Fi ağı.</string>
     <string name="support_rules_appversion_title">Uygulama sürümünü ekleyin</string>
     <string name="support_rules_appversion_desc">Hakkında ekranında gösterilen Open Headunit sürümü.</string>
     <string name="support_rules_logs_title">Olduğu anda günlükleri ekleyin</string>
@@ -1224,7 +1224,7 @@
     <string name="perm_notifications_title">Bildirimler</string>
     <string name="perm_notifications_help">Android Auto çalışırken sürekli bildirimi gösterir.</string>
     <string name="perm_overlay_title">Diğer uygulamaların üzerinde göster</string>
-    <string name="perm_overlay_help">Uygulamanın, otomatik başlatma dahil, araç ekranını diğer uygulamaların üzerinde açmasını sağlar.</string>
+    <string name="perm_overlay_help">Uygulamanın Android Auto\'yu scooter\'ın ekranında diğer uygulamaların üzerinde açmasını sağlar.</string>
     <string name="perm_write_settings_title">Sistem ayarlarını değiştir</string>
     <string name="perm_write_settings_help">Uygulamanın kablosuz bağlantılar için hotspot\'u otomatik açmasını sağlar.</string>
     <string name="perm_storage_title">Depolama</string>
@@ -1276,18 +1276,18 @@
     <string name="speed_volume_off">Kapalı</string>
     <string name="speed_volume_low">Düşük</string>
     <string name="speed_volume_high">Yüksek</string>
-    <string name="speed_volume_help">Bu ünitenin GPS\'ini kullanarak araç hızlandıkça sesi birer adım yükseltir ve yavaşladıkça bu adımları geri alır.\n\nKapalı: Ses, ayarladığınız yerde kalır.\n\nDüşük: Hız her 30 km/sa arttığında bir adım, en fazla 3 adım.\n\nYüksek: Hız her 20 km/sa arttığında bir adım, en fazla 5 adım.\n\nSes düğmelerini telefona gönder açıksa adımlar telefona, değilse bu ünitenin medya ses seviyesine gider.</string>
+    <string name="speed_volume_help">Scooter\'ın GPS\'ini kullanarak scooter hızlandıkça sesi birer adım yükseltir ve yavaşladıkça bu adımları geri alır.\n\nKapalı: Ses, ayarladığınız yerde kalır.\n\nDüşük: Hız her 30 km/sa arttığında bir adım, en fazla 3 adım.\n\nYüksek: Hız her 20 km/sa arttığında bir adım, en fazla 5 adım.\n\nSes düğmelerini telefona gönder açıksa adımlar telefona, değilse scooter\'ın medya ses seviyesine gider.</string>
     <string name="playback_focus_mode">Oynatma sırasında diğer sesleri duraklat</string>
     <string name="playback_focus_mode_auto">Otomatik</string>
     <string name="playback_focus_mode_always">Her zaman</string>
     <string name="playback_focus_mode_never">Hiçbir zaman</string>
-    <string name="playback_focus_mode_help">Otomatik: Android Auto sesi çalarken ana ünitedeki başka bir oynatıcıyı (örneğin radyoyu) duraklatır. Bunun yerine telefonun kendi oynatmasını durdurduğu anlaşılırsa, ki ana ünite telefonun Bluetooth hoparlörü olduğunda böyle olur, bunu yapmayı bırakır ve hatırlar. Yeniden denemesi için bu modu tekrar seçin.\n\nHer zaman: Android Auto çalarken diğer sesleri her zaman duraklatır. Bluetooth açıkken müziğiniz bir iki saniye sonra duruyorsa Otomatik\'e dönün.\n\nHiçbir zaman: Sistem ses odağına hiç dokunmaz. Ana ünitedeki diğer sesler Android Auto\'nun üzerinde çalmaya devam edebilir.</string>
+    <string name="playback_focus_mode_help">Otomatik: Android Auto sesi çalarken scooter\'daki başka bir oynatıcıyı (örneğin gösterge panelinin müziğini) duraklatır. Bunun yerine telefonun kendi oynatmasını durdurduğu anlaşılırsa, ki scooter telefonun Bluetooth hoparlörü olduğunda böyle olur, bunu yapmayı bırakır ve hatırlar. Yeniden denemesi için bu modu tekrar seçin.\n\nHer zaman: Android Auto çalarken diğer sesleri her zaman duraklatır. Bluetooth açıkken müziğiniz bir iki saniye sonra duruyorsa Otomatik\'e dönün.\n\nHiçbir zaman: Sistem ses odağına hiç dokunmaz. Scooter\'daki diğer sesler Android Auto\'nun üzerinde çalmaya devam edebilir.</string>
     <string name="playback_focus_mode_static_hint">Statik Ses Odağı açıkken bu, telefon bağlandığı andan itibaren geçerlidir ve yalnızca ses çalarken değil, oturum boyunca sürer.</string>
     <string name="boot_loop_paused_title">Kablosuz başlatma duraklatıldı</string>
     <string name="boot_loop_paused_generic">Bu cihaz, Open Headunit kablosuz bağlantıyı başlattıktan kısa süre sonra art arda üç kez yeniden başladı. Bu yüzden kablosuz bağlantı bu kez kapalı bırakıldı. USB çalışmaya devam eder. Yeniden açmak için uygulamayı açın.</string>
-    <string name="boot_loop_paused_native_wifi_direct">Bu cihaz, Open Headunit kablosuz bağlantıyı başlattıktan kısa süre sonra art arda üç kez yeniden başladı. Bu yüzden kablosuz bağlantı bu kez kapalı bırakıldı. Bazı ana ünitelerde, bir telefon Wi-Fi Direct ağına katıldığında Wi-Fi yongası tüm sistemi çökertir. Android Auto modunu ana ünite hotspot\'una geçirmeyi deneyin. USB çalışmaya devam eder.</string>
+    <string name="boot_loop_paused_native_wifi_direct">Scooter\'ın ekranı, OpenAuto kablosuz bağlantıyı başlattıktan kısa süre sonra art arda üç kez yeniden başladı. Bu yüzden kablosuz bağlantı bu kez kapalı bırakıldı. Bazı sistemlerde, bir telefon Wi-Fi Direct ağına katıldığında Wi-Fi yongası tüm sistemi çökertir. Bunun yerine telefonunuzun hotspot\'unu deneyin.</string>
     <string name="vehicle_make_hint">Gerçek bir araba markası seçerseniz Android Auto çıkış düğmesinde o markanın logosu görünür. Ancak Android Auto bu durumda Play Store dışından yüklenen uygulamaları listelemeyi bırakır. Bu uygulamaların yeniden listelenmesi için değeri tekrar \"Google\" yapın.</string>
-    <string name="external_bt_nativeaa">Native Wireless bu ana ünitede çalışamaz</string>
+    <string name="external_bt_nativeaa">Native Wireless bu scooter\'da çalışamaz</string>
     <string name="external_bt_nativeaa_desc">Telefonunuz, Android\'in uygulamalara sunduğu Bluetooth ile değil, bu ünitenin kendi Bluetooth modülüyle (%1$s) eşleşir. Bu yüzden kablosuz bağlantı kurulum adımı o modüle hiçbir zaman ulaşmaz.\n\nBu uygulama o modüle yalnızca ZJ/ZLink hizmeti üzerinden ulaşabilir, ancak bu ünitede o hizmet çalışmıyor. Bunun yerine USB\'yi veya bir Wi-Fi modunu kullanın.</string>
     <string name="external_bt_module_nativeaa">ZJ/ZLink modülü üzerinden Yerel Kablosuz</string>
     <string name="external_bt_module_nativeaa_desc">Telefonunuz, Android\'in uygulamalara sunduğu Bluetooth ile değil, bu ünitenin kendi Bluetooth modülüyle (%1$s) eşleşir. Bu yüzden kablosuz bağlantı kurulum adımı modülün ZJ/ZLink hizmeti üzerinden gönderilir.\n\nBu yöntem deneyseldir ve tek giriş yolu o hizmettir. Telefonunuz Android Auto\'yu hiç başlatmazsa USB\'yi veya bir Wi-Fi modunu kullanın.</string>
@@ -1397,7 +1397,7 @@
     <string name="connection_issue_banner_video_link_too_slow">Wi-Fi bağlantısı video için çok yavaştı, bu yüzden uygulama telefondan en fazla 720p ve 30 FPS\'ye kadar istiyor. Daha düşük bir çözünürlüğü kendiniz ayarlamak için dokunun. 5 GHz\'lik bir ağ da yardımcı olur.</string>
     <string name="connection_issue_banner_five_ghz_channel_refused">Bu ünite seçtiğiniz 5 GHz kanalını kullanmak istemedi ve bazı telefonların göremediği bir kanal seçti. Wi-Fi Direct\'i her yerde çalışan 2,4 GHz\'e geçirmek için dokunun.</string>
     <string name="connection_issue_banner_headunit_server_deaf">Telefonunuzdaki Android Auto ana ünite sunucusu yanıt vermeyi bıraktı. Telefonda, Android Auto geliştirici ayarlarından sunucuyu durdurup yeniden başlatın.</string>
-    <string name="connection_issue_banner_aa_projection_role">Bu cihazdaki Android Auto, Android 13 ve sonrasının gerektirdiği araç yansıtma rolüne sahip değil; bu yüzden Bağımsız Mod bağlandığında durur. Bağımsız Mod yalnızca Android Auto\'nun bu role sahip bir sistem uygulaması olduğu cihazlarda çalışır.</string>
+    <string name="connection_issue_banner_aa_projection_role">Bu cihazdaki Android Auto, Android 13 ve sonrasının gerektirdiği yansıtma rolüne sahip değil; bu yüzden Bağımsız Mod bağlandığında durur. Bağımsız Mod yalnızca Android Auto\'nun bu role sahip bir sistem uygulaması olduğu yerlerde çalışır.</string>
     <string name="connection_issue_banner_hands_free_held">Başka bir cihaz, Android Auto\'nun ihtiyaç duyduğu eller serbest bağlantısını kullanıyor. O cihazın bağlantısını kesin, bu ünite tekrar deneyecek.</string>
     <string name="connection_issue_banner_dismiss">Kapat</string>
     <string name="auto_connect_pill_cancel">Bağlanmayı durdur</string>
@@ -1426,7 +1426,7 @@
     <string name="native_aa_setup_qr_no_credentials">Bu cihazın ağ adı veya parolası henüz bilinmiyor. Erişim noktasını açın ya da yukarıdan elle girin.</string>
     <string name="native_aa_setup_qr_no_bssid">Bu cihazın Wi-Fi adresi (BSSID) okunamadı. Android Auto, tek bir adrese sabitleyemediği ağı kabul etmez.</string>
     <string name="native_aa_setup_qr_no_address">Bu cihazın o ağdaki kendi adresi henüz bilinmiyor.</string>
-    <string name="native_aa_setup_qr_no_bluetooth">Bu cihazın Bluetooth adresi okunamadı. Telefonun bu üniteyi daha sonra tanıması için bu adres gerekir. Adresi Kablosuz bağlantı bölümüne girin. Eşlenen telefonda adres, bu cihazın yanındaki dişli simgesinin altında görünür.</string>
+    <string name="native_aa_setup_qr_no_bluetooth">Scooter\'ın Bluetooth adresi okunamadı. Telefonun scooter\'ı daha sonra tanıması için bu adres gerekir. Adresi Kablosuz bağlantı bölümüne girin; eşlenen telefonda adres, bu cihazın yanındaki dişli simgesinin altında görünür.</string>
     <string name="native_aa_setup_qr_dongle">Bu cihazın Bluetooth adı kablosuz bir adaptör gibi görünüyor ve telefon bunu farklı bir cihaz türü olarak ele alır. Bu cihazda Bluetooth adını değiştirip tekrar deneyin.</string>
     <string name="hide_phone_signal_label">Telefonun sinyal gücünü gizle</string>
     <string name="hide_phone_signal_help">Android Auto\'dan telefonun sinyal gücünü bu ünitenin ekranında göstermemesini ister. Bazı yeni Android Auto sürümleri bu isteği yok sayar. Sonraki bağlantıda uygulanır.</string>
@@ -1445,11 +1445,11 @@
     <string name="failed_aa_not_system">Başarısız: Android Auto bir sistem uygulaması olarak yüklü değil!</string>
     <string name="failed_aa_not_installed">Başarısız: Android Auto yüklü değil!</string>
     <string name="raise_projection_during_call">Aramalar sırasında Android Auto\'da kal</string>
-    <string name="raise_projection_during_call_description">Bir arama ekranı Android Auto\'yu kapattığında Android Auto\'yu öne getirir. Telefonda Bağımsız Mod\'da ve aramaları kendisi alan ünitelerde çalışır. FYT ve bazı diğer ünitelerde üniteden kendi arama çubuğunu göstermemesini ister. Her ünitede veya donanım yazılımı sürümünde çalışmayabilir.</string>
+    <string name="raise_projection_during_call_description">Bir arama ekranı Android Auto\'yu kapattığında Android Auto\'yu öne getirir. Scooter\'ın aramaları kendisi aldığı durumlarda çalışır ve scooter\'dan kendi arama çubuğunu göstermemesini ister. Her scooter\'da veya yazılım sürümünde çalışmayabilir.</string>
     <string name="raise_projection_during_call_summary">Android Auto\'yu arama ekranının önüne getirir. Her ünitede çalışmayabilir.</string>
     <string name="keep_calls_on_phone">Aramaları telefonda tut</string>
     <string name="keep_calls_on_phone_summary">Android Auto sırasında aramalar telefonda kalır. Ses telefondan gelir.</string>
-    <string name="keep_calls_on_phone_description">Android Auto çalışırken aramalar telefonda kalır. Bazı ünitelerde uygulama üniteden telefon için kendi eller serbest özelliğini kapatmasını ister. Diğerlerinde telefonun eller serbest bağlantısını tutar, bu yüzden bu ünitenin kendi Bluetooth telefon uygulaması onu kullanamaz. Aramalar telefonda çalar ve telefonun mikrofonuyla yapılır, ünitenin arama ekranı görünmez. Arama sesi arabanın hoparlörlerinden gelmez. Android Auto bittikten sonra bu ünite, telefon ona yeniden bağlanana kadar aramaları alamayabilir. Bunu yalnızca bu ünite üzerinden aramalar kötü duyuluyorsa veya ünitenin arama ekranı Android Auto\'yu kapatıyorsa kullanın.</string>
+    <string name="keep_calls_on_phone_description">Android Auto çalışırken aramalar telefonda kalır. OpenAuto telefonun eller serbest bağlantısını tutar, bu yüzden scooter\'ın kendi Bluetooth telefon uygulaması onu kullanamaz. Aramalar telefonda çalar ve telefonun mikrofonuyla yapılır, scooter\'ın arama ekranı görünmez. Arama sesi scooter\'ın hoparlöründen gelmez. Android Auto bittikten sonra scooter, telefon ona yeniden bağlanana kadar aramaları alamayabilir. Bunu yalnızca scooter üzerinden aramalar kötü duyuluyorsa veya scooter\'ın arama ekranı Android Auto\'yu kapatıyorsa kullanın.</string>
     <string name="show_over_lock_screen">Kilit ekranının üzerinde göster</string>
     <string name="show_over_lock_screen_summary">Kilitliyken harita ve yol tarifi görünür kalır. Dokunma ve tuşlar çalışmaz.</string>
     <string name="show_over_lock_screen_help">Android Auto görüntüsünü kilit ekranının üzerinde gösterir; böylece harita ve yol tarifi kilit açmadan okunabilir. Bu cihaz kilitliyken telefona hiçbir şey ulaşmaz: dokunmalar, tuşlar, döner kumanda ve ses tuşu bekletilir ve harita öne getirilir. Tek istisna, parça ve oynatma için medya tuşlarını gönderebilen “Kilitliyken hareketler” ayarıdır. PIN, desen veya şifrenizle kilidi açmak için Geri tuşuna basın; ardından her şey her zamanki gibi çalışır. Telefonun kendisindeki müzik, aramalar ve sesli asistan bundan etkilenmez.</string>
@@ -1465,14 +1465,14 @@
     <string name="relock_idle_help">Kilidi açılmış bir cihaz, ekranı açık olduğu sürece açık kalır ve yansıtma ekranı açık tutar. Burada bir süre ayarlanırsa, bu süre boyunca yansıtmaya dokunulmadığında ve hiçbir tuşa basılmadığında cihaz kendini kilitler. Ekran kısa bir süre kararır, ardından kilitli görünümü yeniden gösterir. Bunun için ekranı kapatma izni gerekir ve süre yalnızca yansıtma öndeyken sayılır.</string>
     <string name="audio_stream_settings">Ses akışları</string>
     <string name="audio_stream_settings_description">Her Android Auto kanalının hangi sistem akışında çalacağını seçin.</string>
-    <string name="audio_stream_settings_info">Android Auto sesi üç kanaldan gönderir: Medya, Yönlendirme ve Sistem sesleri. Her biri ana üniteye bir sistem akışı üzerinden iletilir. Seçtiğiniz akış, hangi ses tuşunu izleyeceğini ve birçok ana ünitede amplifikatörün onun için hiç açılıp açılmayacağını belirler. Kaydetmeden önce akışta test tonu dinlemek için hoparlör düğmesini kullanın.</string>
+    <string name="audio_stream_settings_info">Android Auto sesi üç kanaldan gönderir: Medya, Yönlendirme ve Sistem sesleri. Her biri scooter\'a bir sistem akışı üzerinden iletilir. Seçtiğiniz akış, hangi ses tuşunu izleyeceğini ve hoparlörün onu çalıp çalmayacağını belirler. Kaydetmeden önce akışta test tonu dinlemek için hoparlör düğmesini kullanın.</string>
     <string name="audio_routing">Ses Yönlendirme</string>
     <string name="audio_routing_summary">Android Auto ve CarPlay sesinin sistem için nasıl etiketlendiği.</string>
     <string name="audio_routing_auto">Otomatik</string>
     <string name="audio_routing_streams">Android akışları</string>
-    <string name="audio_routing_car">Araç ses kullanımları (Android Automotive)</string>
-    <string name="audio_routing_help">Otomatik: Android Automotive araçta araç ses kullanımları, diğer tüm ana ünitelerde Android akışları.\n\nAndroid akışları: Her kanal eskisi gibi aşağıda seçilen akışta çalar. Araç ses kullanımlarıyla ses kayboluyorsa bunu seçin.\n\nAraç ses kullanımları: Sesi aracın yerleşik uygulamaları gibi etiketler; böylece yönlendirmeler navigasyon ses seviyesini kullanır ve müziği duraklatmak yerine kısar. Ana üniteniz sesi bu şekilde yönlendiriyor ama algılanmıyorsa bunu seçin.</string>
-    <string name="audio_routing_car_hint">Araç ses kullanımları etkin, bu yüzden aşağıdaki akış seçimleri geçerli değil.</string>
+    <string name="audio_routing_car">Ses kullanımları (Android Automotive)</string>
+    <string name="audio_routing_help">Otomatik: Android Automotive\'de ses kullanımları, scooter dahil diğer her yerde Android akışları.\n\nAndroid akışları: Her kanal eskisi gibi aşağıda seçilen akışta çalar. Ses kullanımlarıyla ses kayboluyorsa bunu seçin.\n\nSes kullanımları: Sesi yerleşik Android Automotive uygulamaları gibi etiketler; böylece yönlendirmeler navigasyon ses seviyesini kullanır ve müziği duraklatmak yerine kısar. Scooter sesi bu şekilde yönlendiriyor ama algılanmıyorsa bunu seçin.</string>
+    <string name="audio_routing_car_hint">Ses kullanımları etkin, bu yüzden aşağıdaki akış seçimleri geçerli değil.</string>
     <string name="audio_channel_media">Medya</string>
     <string name="audio_channel_media_description">Uygulama oynatımı: müzik, podcast, radyo ve sesli kitaplar. Stereo gönderilen tek kanal (48 kHz).</string>
     <string name="audio_channel_media_summary">Uygulama oynatma: müzik, podcast, radyo, sesli kitap. Stereo, 48 kHz.</string>
@@ -1503,7 +1503,7 @@
     <string name="audio_stream_assistant">Asistan</string>
     <string name="audio_stream_unnamed_format">Akış %1$d</string>
     <string name="audio_stream_unavailable_format">Akış %1$d (bu cihazda yok)</string>
-    <string name="audio_stream_vendor_info">Bu ana ünitede standart Android\'de bulunmayan çıkış akışları var. Aşağıda kendi sisteminin verdiği adlarla listelenir. Aracın amplifikatörü çoğu zaman gerçekte bunlara bağlıdır. Bir kanal sessiz kalıyorsa hoparlör düğmesiyle bunları deneyin.</string>
+    <string name="audio_stream_vendor_info">Scooter\'da standart Android\'de bulunmayan çıkış akışları var. Aşağıda kendi sisteminin verdiği adlarla listelenir. Hoparlörü çoğu zaman gerçekte bunlara bağlıdır. Bir kanal sessiz kalıyorsa hoparlör düğmesiyle bunları deneyin.</string>
     <string name="onb_audio_title">Ses</string>
     <string name="onb_audio_help">Android Auto\'nun bu ünitede doğru ses verip vermediğini kontrol edelim. Başlamadan önce radyonun sesini açın.</string>
     <string name="onb_audio_output_title">Çıkış</string>
@@ -1527,12 +1527,12 @@
     <string name="native_driver_selection_timeout">Otomatik Bağlantı Geri Sayımı</string>
     <string name="native_driver_selection_timeout_help">Otomatik modda, sürücü listesi açıldığında geri sayım yapar ve ardından en olası telefona bağlanır. Bu, 3 ile 30 saniye arasında geri sayımı ayarlar. Kendiniz seçmek için bitmeden önce bir telefona dokunun. Her Zaman Sor modunda geri sayım yoktur.</string>
     <string name="switch_driver">Telefonu Değiştir</string>
-    <string name="driver_device_connected">Araçta / Bağlı</string>
+    <string name="driver_device_connected">Scooter\'da / Bağlı</string>
     <string name="driver_device_paired">Eşlendi</string>
     <string name="driver_device_preferred">Tercih Edilen</string>
     <string name="driver_device_last_used">Son Bağlanan</string>
     <string name="driver_selection_auto_in">%2$s cihazına %1$d sn içinde otomatik bağlanılıyor...</string>
-    <string name="driver_selection_dialog_title">Sürücü Telefonunu Seçin</string>
+    <string name="driver_selection_dialog_title">Scooter\'ı Kullananın Telefonunu Seçin</string>
     <string name="driver_none">Yok</string>
     <string name="show_all_devices">Tüm Bluetooth cihazlarını göster</string>
     <string name="show_only_phones">Yalnızca telefonları göster</string>
@@ -1584,14 +1584,14 @@
     <string name="five_ghz_channel">5 GHz kanalı</string>
     <string name="five_ghz_channel_auto">Otomatik</string>
     <string name="five_ghz_channel_option">Kanal %1$d (%2$d MHz)</string>
-    <string name="five_ghz_channel_hint">Kanal bir istektir, garanti değildir. Birçok ünite ağı yalnızca kendi Wi-Fi sürücüsünün seçtiği kanalda oluşturur ve uygulama bunu ancak denedikten sonra söyleyebilir. Hiçbir 5 GHz kanalı işe yaramıyorsa ve telefonunuz ağı hâlâ göremiyorsa çözüm, yukarıdaki frekans bandı ayarıdır.</string>
+    <string name="five_ghz_channel_hint">Kanal bir istektir, garanti değildir. Scooter ağı yalnızca kendi Wi-Fi sürücüsünün seçtiği yerde oluşturabilir ve uygulama bunu ancak denedikten sonra söyleyebilir. Hiçbir 5 GHz kanalı işe yaramıyorsa ve telefonunuz ağı hâlâ göremiyorsa çözüm, yukarıdaki frekans bandı ayarıdır.</string>
     <string name="wifi_direct_stable_identity">Aynı Wi-Fi Direct ağını koru</string>
     <string name="wifi_direct_stable_identity_description">Telefonunuzun zaten bildiği bir ağa yeniden bağlanması için her seferinde aynı ağ adını ve şifreyi kullanır. Bunları yenilemek için aşağıdaki satırı kullanın.</string>
     <string name="wifi_direct_stable_identity_summary">Telefonunuz yeniden katılabilsin diye tek bir ağ adı ve parola kullanır.</string>
     <string name="wifi_direct_new_identity">Yeni Wi-Fi Direct ağ kimliği</string>
-    <string name="wifi_direct_new_identity_help">Bu Android sürümünde Wi-Fi Direct adını ve parolasını sistem seçer. Bu, sistemin kayıtlı grubunu unutmasını sağlar, böylece yeni bir ad ve parola seçer. Telefon bunun ardından üniteyi Bluetooth üzerinden yeni bir ana ünite olarak yeniden kurar. Telefon artık katılamadığı bir ağı denemeyi sürdürüyorsa kullanın.</string>
+    <string name="wifi_direct_new_identity_help">Bu Android sürümünde Wi-Fi Direct adını ve parolasını sistem seçer. Bu, sistemin kayıtlı grubunu unutmasını sağlar, böylece yeni bir ad ve parola seçer. Telefon bunun ardından scooter\'ı Bluetooth üzerinden yeni bir scooter olarak yeniden kurar. Telefon artık katılamadığı bir ağı denemeyi sürdürüyorsa kullanın.</string>
     <string name="wifi_direct_new_identity_none">Sonraki bağlantıda belirlenecek</string>
-    <string name="wifi_direct_new_identity_confirm">Sonraki bağlantıdan itibaren kullanılacak yeni bir grup adı ve şifresi belirler. Telefonunuz, yeni bir ana üniteymiş gibi Bluetooth üzerinden bu ağa göre ayarlanır. Telefon artık katılamadığı bir ağı denemeye devam ediyorsa bunu yapın.</string>
+    <string name="wifi_direct_new_identity_confirm">Sonraki bağlantıdan itibaren kullanılacak yeni bir grup adı ve şifresi belirler. Telefonunuz, yeni bir scooter\'mış gibi Bluetooth üzerinden bu ağa göre ayarlanır. Telefon artık katılamadığı bir ağı denemeye devam ediyorsa bunu yapın.</string>
     <string name="wifi_direct_new_identity_done">Bir sonraki bağlantıdan itibaren yeni ağ kimliği kullanılacak.</string>
     <string name="wifi_direct_new_identity_applied">Yeni bir ağ kimliği şimdi hazırlanıyor. Telefonunuzdan bir sonraki bağlantıda bu ağa katılması istenecek.</string>
     <string name="wifi_direct_stable_identity_description_legacy">Bu Android sürümünde adı sistem belirler ve uygulama belirli bir ad isteyemez. Sistemin bir ad koruduğu her yerde telefonunuzun bildiği bir ağa yeniden bağlanması için bunu açık bırakın ve yenilemek için aşağıdaki satırı kullanın.</string>
@@ -1709,7 +1709,7 @@
     <string name="wifi_direct_group_identity_help">Telefonun bu üniteye katılmak için aldığı Wi-Fi Direct adı ve parolası. Uygulamanın seçmesine izin verin veya kendiniz yazın. “Benim için yenilerini seç”, uygulamanın yeni bir çift seçmesini sağlar. Parolayı değiştirirseniz uygulama adı da değiştirir; çünkü telefon aynı adlı ve yeni parolalı bir ağa yeniden katılamaz.</string>
     <string name="wifi_direct_group_identity_auto">Uygulama seçti. Kendi adınızı ve şifrenizi ayarlamak için dokunun.</string>
     <string name="wifi_direct_group_identity_pick_new">Benim için yenilerini seç</string>
-    <string name="wifi_direct_group_identity_message">Telefonunuza bu ana üniteye katılması için verilen ad ve şifre. Şifreyi değiştirmek adı da değiştirir, çünkü telefon adı aynı kalıp şifresi değişen bir ağa yeniden katılamaz.</string>
+    <string name="wifi_direct_group_identity_message">Telefonunuza scooter\'a katılması için verilen ad ve şifre. Şifreyi değiştirmek adı da değiştirir, çünkü telefon adı aynı kalıp şifresi değişen bir ağa yeniden katılamaz.</string>
     <string name="wifi_direct_group_identity_name_hint">Ağ adı</string>
     <string name="wifi_direct_group_identity_passphrase_hint">Şifre, 8 ila 63 karakter</string>
     <string name="wifi_direct_group_identity_invalid_name">Bu ad kullanılamaz. MyCar gibi kısa bir ad yazın veya DIRECT- ile başlayıp ardından iki harf ya da rakam gelen, en fazla 32 karakterlik tam bir ad yazın.</string>
@@ -1889,14 +1889,14 @@
     <!-- Wi-Fi restart, Shizuku scan control and head unit Bluetooth -->
     <string name="hct_aa_wake_not_sent">Bağlantı durumu değiştiği için telefonun yeniden bağlanması başlatılmadı. Mevcut bağlantı işlemi bittikten sonra tekrar deneyin.</string>
     <string name="hct_aa_selection_pending">Önceki telefon bağlantısı hâlâ işleniyor. Bu seçim onun yerini almadı.</string>
-    <string name="hct_aa_wake_unconfirmed">Ana ünite Android Auto bağlantısını tamamlamadı. Yeniden denemek için telefonu tekrar seçin veya Bluetooth ayarlarından yeniden bağlayın. Open Headunit hâlâ Android Auto\'yu bekliyor.</string>
-    <string name="hct_aa_no_paired_phone">Ana ünitenin Bluetooth listesinde kayıtlı telefon bulunamadı. Telefonu ana ünitenin Bluetooth uygulamasından eşleyin, sonra burada seçin.</string>
-    <string name="hct_aa_waiting_existing_bluetooth">Bluetooth zaten bağlı. Ana ünitenin Android Auto\'yu açması bekleniyor; mevcut bağlantı yeniden başlatılmayacak.</string>
+    <string name="hct_aa_wake_unconfirmed">Scooter Android Auto bağlantısını tamamlamadı. Yeniden denemek için telefonu tekrar seçin veya Bluetooth ayarlarından yeniden bağlayın. OpenAuto hâlâ Android Auto\'yu bekliyor.</string>
+    <string name="hct_aa_no_paired_phone">Scooter\'ın Bluetooth listesinde kayıtlı telefon bulunamadı. Telefonunuzu scooter\'ın Bluetooth ayarlarından eşleyin, sonra burada seçin.</string>
+    <string name="hct_aa_waiting_existing_bluetooth">Bluetooth zaten bağlı. Scooter\'ın Android Auto\'yu açması bekleniyor; mevcut bağlantı yeniden başlatılmayacak.</string>
     <string name="hct_aa_bluetooth_busy">Bluetooth meşgul. Android Auto, etkin bir aramayı veya bağlantıyı yeniden başlatmaz.</string>
-    <string name="hct_aa_handoff_unavailable">Ana ünite bir Android Auto bağlantısı sağlamadı. Open Headunit bu denemeyi durdurdu.</string>
-    <string name="bt_manufacturer_devices_title">Ana ünite üzerinden eşlenen cihazlar</string>
-    <string name="bt_manufacturer_devices_message">Ana ünite bu cihazları kendi Bluetooth listesine kaydetti:\n\n%1$s\n\nAndroid bunları eşlenmiş olarak göstermiyor. Burada Android Bluetooth tetikleyicileri veya telefonu uyandırma için seçilemezler. Bu kayıtlı liste, cihazların bağlı olup olmadığını veya bir Android Auto bağlantısının kullanılabilir olup olmadığını göstermez.</string>
-    <string name="bt_manufacturer_devices_android_unavailable">Ana ünite bu cihazları kendi Bluetooth listesine kaydetti:\n\n%1$s\n\nAndroid Bluetooth listesi şu anda kullanılamıyor. Bu kayıtlı liste tek başına Android Bluetooth tetikleyicileri veya telefonu uyandırma için kullanılamaz. Cihazların bağlı olup olmadığını veya bir Android Auto bağlantısının kullanılabilir olup olmadığını göstermez.</string>
+    <string name="hct_aa_handoff_unavailable">Scooter bir Android Auto bağlantısı sağlamadı. OpenAuto bu denemeyi durdurdu.</string>
+    <string name="bt_manufacturer_devices_title">Scooter üzerinden eşlenen cihazlar</string>
+    <string name="bt_manufacturer_devices_message">Scooter bu cihazları kendi Bluetooth listesine kaydetti:\n\n%1$s\n\nAndroid bunları eşlenmiş olarak göstermiyor. Burada Android Bluetooth tetikleyicileri veya telefonu uyandırma için seçilemezler. Bu kayıtlı liste, cihazların bağlı olup olmadığını veya bir Android Auto bağlantısının kullanılabilir olup olmadığını göstermez.</string>
+    <string name="bt_manufacturer_devices_android_unavailable">Scooter bu cihazları kendi Bluetooth listesine kaydetti:\n\n%1$s\n\nAndroid Bluetooth listesi şu anda kullanılamıyor. Bu kayıtlı liste tek başına Android Bluetooth tetikleyicileri veya telefonu uyandırma için kullanılamaz. Cihazların bağlı olup olmadığını veya bir Android Auto bağlantısının kullanılabilir olup olmadığını göstermez.</string>
     <string name="connection_issue_banner_wifi_direct_stuck">Bu ünitede Wi-Fi Direct takıldı ve yalnızca Wi-Fi\'ı yeniden başlatmak onu serbest bırakır. Wi-Fi\'ı yeniden başlatmak için dokunun.</string>
     <string name="wifi_restart_running">Wi-Fi yeniden başlatılıyor…</string>
     <string name="wifi_restart_failed">Wi-Fi yeniden başlatılamadı. Buradan kapatıp açın.</string>

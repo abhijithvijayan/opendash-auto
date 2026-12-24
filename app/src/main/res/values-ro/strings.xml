@@ -92,7 +92,7 @@
     <string name="night_overlay_speed_value">%1$d km/h</string>
     <string name="night_mode">Mod întunecat (Android Auto)</string>
     <string name="night_mode_carplay">Mod întunecat (CarPlay)</string>
-    <string name="night_mode_help">Alege când arată Android Auto aspectul întunecat. Aplicația spune telefonului zi sau noapte, iar telefonul își schimbă ecranele. Auto urmează răsăritul și apusul. Semnal faruri auto citește semnalul ILL+ pe unitățile care îl raportează. Celelalte moduri funcționează ca în setarea aplicației de mai sus.</string>
+    <string name="night_mode_help">Alege când arată Android Auto aspectul întunecat. Aplicația spune telefonului zi sau noapte, iar telefonul își schimbă ecranele. Auto urmează răsăritul și apusul. Semnal faruri citește semnalul ILL+ acolo unde scuterul îl raportează. Celelalte moduri funcționează ca în setarea aplicației de mai sus.</string>
     <string name="night_mode_threshold">Prag mod de noapte</string>
     <string name="enter_threshold_value">Introdu valoarea pragului</string>
     <string name="threshold_lux_desc">Valoare Lux (0–10000). Sub aceasta = Noapte.</string>
@@ -157,11 +157,11 @@
     <string name="reconnection_required_title">Reconectare necesară</string>
     <string name="reconnection_required_message">Dispozitivul este în așteptare. Deconectează și reconectează cablul USB pentru a reporni Android Auto.</string>
 
-    <string name="bluetooth_address_s">Adresa Bluetooth a unității</string>
-    <string name="bluetooth_address_summary">Adresa după care telefonul recunoaște această unitate.</string>
-    <string name="bluetooth_address_help">Adresa Bluetooth proprie a acestei unități. Telefonul o folosește ca s-o recunoască, în orice mod de conectare. O găsești în Setări, Despre, Stare sau pe telefonul asociat, sub pictograma roată dințată de lângă acest dispozitiv. Lasă gol pentru detectare automată. Opțiunea „Păstrează activ audio media al telefonului prin USB” împiedică Android Auto să oprească audio media Bluetooth al telefonului într-o sesiune USB. Apelurile pot rămâne atunci pe telefon.</string>
+    <string name="bluetooth_address_s">Adresa Bluetooth a scuterului</string>
+    <string name="bluetooth_address_summary">Adresa după care telefonul recunoaște acest scuter.</string>
+    <string name="bluetooth_address_help">Adresa Bluetooth proprie a scuterului. Telefonul o folosește ca să recunoască scuterul, în orice mod de conectare. O găsești în Setări, Despre, Stare sau pe telefonul asociat, sub pictograma roată dințată de lângă acest dispozitiv. Lasă gol pentru detectare automată.</string>
     <string name="enter_bluetooth_mac">Introdu adresa MAC Bluetooth</string>
-    <string name="bluetooth_address_message">Adresa proprie a acestei unități, după care o recunoaște telefonul. O găsești în Setări, Despre, Stare sau pe telefonul asociat, sub pictograma roată dințată de lângă acest dispozitiv. Lasă gol pentru detectare automată.</string>
+    <string name="bluetooth_address_message">Adresa proprie a scuterului, după care îl recunoaște telefonul. O găsești în Setări, Despre, Stare sau pe telefonul asociat, sub pictograma roată dințată de lângă acest dispozitiv. Lasă gol pentru detectare automată.</string>
     <string name="invalid_bluetooth_address">Aceasta nu este o adresă Bluetooth. Introdu șase perechi de cifre hexazecimale, de exemplu 0C:32:3A:2D:5D:4A.</string>
     <string name="reset">Resetează</string>
     <string name="gps_for_navigation">Folosește GPS-ul acestei unități în Android Auto</string>
@@ -292,7 +292,7 @@
     <string name="log_source_applog_file">Direct în fișier</string>
     <string name="log_source_help">Logcat înregistrează liniile aplicației împreună cu cele ale sistemului. Ajută cel mai mult într-un raport de eroare. Direct în fișier înregistrează doar liniile proprii ale aplicației, pentru dispozitivele în care Logcat nu înregistrează nimic. Aplicația trece singură la Direct în fișier când Logcat nu înregistrează nimic.</string>
     <string name="log_location">Locul de salvare a jurnalelor</string>
-    <string name="log_location_help">Alege dosarul pentru fișierele jurnal. Implicit le păstrează în spațiul propriu al aplicației. Dosarul Descărcări le pune într-un dosar OpenHeadunitLogs din Descărcări. De la Android 10, acesta este dosarul Descărcări din spațiul propriu al aplicației. Aplicația poate cere mai întâi permisiunea de stocare. Aplicația păstrează cel mult 10 fișiere jurnal.</string>
+    <string name="log_location_help">Alege dosarul pentru fișierele jurnal. Implicit le păstrează în spațiul propriu al aplicației. Dosarul Descărcări le pune într-un dosar OpenAutoLogs din Descărcări. De la Android 10, acesta este dosarul Descărcări din spațiul propriu al aplicației. Aplicația poate cere mai întâi permisiunea de stocare. Aplicația păstrează cel mult 10 fișiere jurnal.</string>
     <string name="log_location_default">Implicit (stocarea aplicației)</string>
     <string name="log_location_downloads">Dosar Descărcări</string>
     <string name="start_log_capture">Începe capturarea jurnalelor</string>
@@ -688,9 +688,9 @@
     <string name="enable_rotary_summary">Anunță suportul pentru butonul rotativ. Dezactivează dacă atingerea nu merge bine.</string>
     <string name="kill_on_disconnect">Închide aplicația la deconectare</string>
     <string name="kill_on_disconnect_description">Închide automat aplicația când Android Auto se deconectează.</string>
-    <string name="kill_on_disconnect_help">Închide aplicația când Android Auto se deconectează, astfel încât unitatea revine la ecranele ei. Activează-l dacă unitatea trebuie să afișeze propriul launcher după fiecare drum. Nu face nimic cât timp aceasta este aplicația launcher a mașinii. Dacă Redeschide la reconectare, Pornire la boot sau Pornire la aprinderea ecranului este activată, aplicația te avertizează mai întâi, pentru că aceste opțiuni cer aplicația deschisă.</string>
+    <string name="kill_on_disconnect_help">Închide aplicația când Android Auto se deconectează, astfel încât scuterul revine la bord. Activează-l dacă bordul trebuie să revină după fiecare drum. Dacă Redeschide la reconectare, Pornire la boot sau Pornire la aprinderea ecranului este activată, aplicația te avertizează mai întâi, pentru că aceste opțiuni cer aplicația deschisă.</string>
     <string name="kill_on_disconnect_warning_title">Avertisment</string>
-    <string name="kill_on_disconnect_warning">Următoarele setări de reconectare intră în conflict cu închiderea aplicației la deconectare:\n\n%1$s\n\nSetările pentru conectarea inițială (conectare automată, pornire automată) vor funcționa în continuare când pornește unitatea auto. Totuși, după prima deconectare, aplicația se va închide imediat, în loc să încerce reconectarea.\n\nNotă: unele unități auto montate ulterior nu se opresc niciodată complet, ci intră în hibernare, ca un telefon cu ecranul blocat, dar care nu se oprește de fapt. Dacă această opțiune este activată, aplicația se va închide după prima deconectare și este posibil să nu se redeschidă automat la următoarea pornire a motorului.\n\nVrei să dezactivezi setările de reconectare enumerate mai sus?</string>
+    <string name="kill_on_disconnect_warning">Următoarele setări de reconectare intră în conflict cu închiderea aplicației la deconectare:\n\n%1$s\n\nSetările pentru conectarea inițială (conectare automată, pornire automată) vor funcționa în continuare când pornește scuterul. Totuși, după prima deconectare, aplicația se va închide imediat, în loc să încerce reconectarea.\n\nNotă: ecranul scuterului s-ar putea să nu se oprească niciodată complet, ci să intre în repaus, ca un telefon cu ecranul blocat, dar care nu se oprește de fapt. Dacă această opțiune este activată, aplicația se va închide după prima deconectare și este posibil să nu se redeschidă automat data viitoare când pornești scuterul.\n\nVrei să dezactivezi setările de reconectare enumerate mai sus?</string>
     <string name="kill_on_disconnect_disable_and_enable">Dezactivează și activează</string>
     <string name="kill_on_disconnect_enable_anyway">Activează oricum</string>
     <string name="kill_on_disconnect_boot_warning">Ai activat „Pornire la boot”. Dacă aplicația se închide la deconectare, iar dispozitivul intră în hibernare în loc să se oprească, aplicația poate să nu se redeschidă automat la următoarea pornire a motorului, deoarece nu apare niciun eveniment de boot: dispozitivul doar iese din repaus.</string>
@@ -747,9 +747,9 @@
     <string name="hotspot_permission_title">Permisiune necesară</string>
     <string name="hotspot_permission_message">Funcția de hotspot necesită permisiunea \"Modificare setări de sistem\". Activeaz-o în ecranul următor.</string>
 
-    <string name="native_aa_poke_not_running">Bluetooth wireless nu rulează pe această unitate. Verificați setările.</string>
+    <string name="native_aa_poke_not_running">Bluetooth wireless nu rulează pe scuter. Verificați setările.</string>
     <string name="not_supported_nativeaa">Este posibil ca Native Wireless să nu fie acceptat</string>
-    <string name="not_supported_nativeaa_desc">Este posibil ca dispozitivul dvs. să nu accepte funcțiile Bluetooth sau Wi-Fi necesare pentru Native Wireless. Puteți încerca oricum, dar dacă nu reușiți, folosiți în schimb modul „Wireless Helper” sau „Auto (Headunit Server)”.</string>
+    <string name="not_supported_nativeaa_desc">Este posibil ca scuterul să nu accepte funcțiile Bluetooth sau Wi-Fi necesare pentru Native Wireless. Puteți încerca oricum, dar dacă nu reușiți, folosiți în schimb modul „Wireless Helper” sau „Auto (Headunit Server)”.</string>
     <string name="shortcut_selfmode_title">Mod Self</string>
     <string name="shortcut_selfmode_desc">Pornește Android Auto pe acest dispozitiv</string>
     <string name="wait_for_wifi">Așteaptă WiFi înainte de WiFi Direct</string>
@@ -868,7 +868,7 @@
     <!-- New strings merged from 2.3.1 -->
     <string name="bt_devices_selected">dispozitive selectate</string>
     <string name="static_audio_focus">Focus audio static</string>
-    <string name="static_audio_focus_description">Spune telefonului că focalizarea audio este mereu ținută. Asta oprește pierderile de sunet pe unitățile generice care raportează greșit focalizarea. Reduce și volumul muzicii prin software în timpul indicațiilor vocale de navigare. Lasă-l dezactivat, în afară de cazul în care sunetul se întrerupe.</string>
+    <string name="static_audio_focus_description">Spune telefonului că focalizarea audio este mereu ținută. Asta oprește pierderile de sunet acolo unde scuterul raportează greșit focalizarea. Reduce și volumul muzicii prin software în timpul indicațiilor vocale de navigare. Lasă-l dezactivat, în afară de cazul în care sunetul se întrerupe.</string>
     <string name="static_audio_focus_summary">Spune telefonului că focalizarea audio este mereu ținută, ca să oprească pierderile de sunet.</string>
     <string name="bluetooth_adapter_label">Adaptor Bluetooth</string>
     <string name="bluetooth_adapter_description">Selectați adaptorul/controlerul Bluetooth de utilizat pentru handshake. Util pentru sistemele cu Bluetooth dual.</string>
@@ -1171,7 +1171,7 @@
     <string name="support">Raportează o problemă</string>
     <string name="support_description">Caută sau raportează erori pe GitHub.</string>
     <string name="support_title">Raportează o problemă</string>
-    <string name="support_help">Dacă întâmpini o eroare sau o problemă, caută mai întâi în lista de probleme de pe GitHub. Dacă nimeni nu a raportat-o încă, deschide o problemă nouă și descrie ce se întâmplă, unitatea ta auto și pașii pentru a o reproduce.</string>
+    <string name="support_help">Dacă întâmpini o eroare sau o problemă, caută mai întâi în lista de probleme de pe GitHub. Dacă nimeni nu a raportat-o încă, deschide o problemă nouă și descrie ce se întâmplă, scuterul tău și pașii pentru a o reproduce.</string>
     <string name="support_open_issues">Deschide pagina de probleme GitHub</string>
     <string name="support_scan_qr">Sau scanează acest cod QR pentru a deschide lista de probleme pe un alt dispozitiv.</string>
     <string name="support_github_account_warning">Notă: ai nevoie de un cont GitHub gratuit pentru a crea o problemă.</string>
@@ -1181,9 +1181,9 @@
     <string name="support_rules_button">Reguli de raportare</string>
     <string name="support_rules_english_desc">Te rugăm să scrii întotdeauna problema ta în engleză. Este singura limbă comună pentru cel care întreține proiectul și pentru cei mai mulți dintre cei care ajută aici, iar un fir în mai multe limbi se transformă repede într-un mic turn Babel în care nimeni nu poate ajuta pe nimeni. Nu te judecă nimeni: nici nivelul de engleză, nici felul în care scrii, deci nu-ți face griji pentru greșeli. Dacă te ajută, un traducător precum Google Translate sau DeepL, ori un AI precum ChatGPT sau Claude, poate scrie și ordona mesajul în engleză în locul tău.</string>
     <string name="support_rules_device_title">Spune ce rulează aplicația</string>
-    <string name="support_rules_device_desc">Versiunea Android a dispozitivului care proiectează Android Auto (unitatea ta auto sau ecranul) și marca și modelul acestuia, dacă le știi.</string>
+    <string name="support_rules_device_desc">Modelul și versiunea de software ale scuterului tău, precum și marca, modelul și versiunea Android ale telefonului.</string>
     <string name="support_rules_connection_title">Spune cum te conectezi</string>
-    <string name="support_rules_connection_desc">Cablu USB, adaptor wireless USB, WiFi Direct, WiFi (headunit server) sau Self Mode. Dacă este wireless, adaugă modelul adaptorului sau dongle-ului.</string>
+    <string name="support_rules_connection_desc">Wi-Fi Direct, hotspotul telefonului (headunit server) sau o rețea Wi-Fi comună.</string>
     <string name="support_rules_appversion_title">Include versiunea aplicației</string>
     <string name="support_rules_appversion_desc">Versiunea Open Headunit, afișată pe ecranul Despre.</string>
     <string name="support_rules_logs_title">Atașează logurile, imediat după ce se întâmplă</string>
@@ -1227,7 +1227,7 @@
     <string name="perm_notifications_title">Notificări</string>
     <string name="perm_notifications_help">Afișează notificarea permanentă cât timp rulează Android Auto.</string>
     <string name="perm_overlay_title">Afișare peste alte aplicații</string>
-    <string name="perm_overlay_help">Permite aplicației să deschidă ecranul mașinii peste alte aplicații, inclusiv la pornirea automată.</string>
+    <string name="perm_overlay_help">Permite aplicației să deschidă Android Auto pe ecranul scuterului peste alte aplicații.</string>
     <string name="perm_write_settings_title">Modificarea setărilor de sistem</string>
     <string name="perm_write_settings_help">Permite aplicației să activeze automat hotspotul pentru conexiunile wireless.</string>
     <string name="perm_storage_title">Stocare</string>
@@ -1279,18 +1279,18 @@
     <string name="speed_volume_off">Dezactivat</string>
     <string name="speed_volume_low">Redus</string>
     <string name="speed_volume_high">Ridicat</string>
-    <string name="speed_volume_help">Crește volumul câte un pas pe măsură ce mașina accelerează, folosind GPS-ul acestei unități, și retrage acești pași când încetinește.\n\nDezactivat: Volumul rămâne unde l-ai setat.\n\nRedus: Un pas la fiecare 30 km/h, până la 3 pași.\n\nRidicat: Un pas la fiecare 20 km/h, până la 5 pași.\n\nPașii merg la telefon când Trimite butoanele de volum către telefon este activat, altfel la volumul media al acestei unități.</string>
+    <string name="speed_volume_help">Crește volumul câte un pas pe măsură ce scuterul accelerează, folosind GPS-ul scuterului, și retrage acești pași când încetinește.\n\nDezactivat: Volumul rămâne unde l-ai setat.\n\nRedus: Un pas la fiecare 30 km/h, până la 3 pași.\n\nRidicat: Un pas la fiecare 20 km/h, până la 5 pași.\n\nPașii merg la telefon când Trimite butoanele de volum către telefon este activat, altfel la volumul media al scuterului.</string>
     <string name="playback_focus_mode">Pune pe pauză alt sunet în timpul redării</string>
     <string name="playback_focus_mode_auto">Automat</string>
     <string name="playback_focus_mode_always">Întotdeauna</string>
     <string name="playback_focus_mode_never">Niciodată</string>
-    <string name="playback_focus_mode_help">Automat: Pune pe pauză alt player de pe unitatea auto (de exemplu radioul) cât timp se aude Android Auto. Dacă se dovedește că oprește în schimb redarea de pe telefon, ceea ce se întâmplă când unitatea este difuzorul Bluetooth al telefonului, nu mai face asta și reține acest lucru. Alege din nou acest mod ca să mai încerce o dată.\n\nÎntotdeauna: Pune întotdeauna pe pauză alt sunet cât timp se aude Android Auto. Dacă muzica se oprește după o secundă sau două de fiecare dată când Bluetooth este activ, revino la Automat.\n\nNiciodată: Nu modifică niciodată focusul audio al sistemului. Alt sunet de pe unitatea auto poate continua să se audă peste Android Auto.</string>
+    <string name="playback_focus_mode_help">Automat: Pune pe pauză alt player de pe scuter (de exemplu muzica de pe bord) cât timp se aude Android Auto. Dacă se dovedește că oprește în schimb redarea de pe telefon, ceea ce se întâmplă când scuterul este difuzorul Bluetooth al telefonului, nu mai face asta și reține acest lucru. Alege din nou acest mod ca să mai încerce o dată.\n\nÎntotdeauna: Pune întotdeauna pe pauză alt sunet cât timp se aude Android Auto. Dacă muzica se oprește după o secundă sau două de fiecare dată când Bluetooth este activ, revino la Automat.\n\nNiciodată: Nu modifică niciodată focusul audio al sistemului. Alt sunet de pe scuter poate continua să se audă peste Android Auto.</string>
     <string name="playback_focus_mode_static_hint">Cu Focus audio static activat, aceasta se aplică din momentul în care se conectează telefonul și ține toată sesiunea, nu doar cât se redă sunet.</string>
     <string name="boot_loop_paused_title">Pornirea wireless a fost oprită</string>
     <string name="boot_loop_paused_generic">Dispozitivul a repornit de trei ori la rând, la scurt timp după ce Open Headunit a pornit conexiunea wireless, așa că wireless a fost lăsat dezactivat de data aceasta. USB funcționează în continuare. Deschide aplicația pentru a-l reactiva.</string>
-    <string name="boot_loop_paused_native_wifi_direct">Dispozitivul a repornit de trei ori la rând, la scurt timp după ce Open Headunit a pornit conexiunea wireless, așa că wireless a fost lăsat dezactivat de data aceasta. Pe unele unități auto, cipul Wi-Fi blochează tot sistemul când un telefon se conectează la o rețea Wi-Fi Direct. Încearcă să treci modul Android Auto pe hotspotul unității auto. USB funcționează în continuare.</string>
+    <string name="boot_loop_paused_native_wifi_direct">Ecranul scuterului a repornit de trei ori la rând, la scurt timp după ce OpenAuto a pornit conexiunea wireless, așa că wireless a fost lăsat dezactivat de data aceasta. Pe unele sisteme, cipul Wi-Fi blochează tot sistemul când un telefon se conectează la o rețea Wi-Fi Direct. Încearcă în schimb hotspotul telefonului.</string>
     <string name="vehicle_make_hint">O marcă auto reală afișează sigla mărcii pe butonul de ieșire din Android Auto, dar atunci Android Auto nu mai listează aplicațiile instalate din afara Play Store. Setați din nou „Google” pentru ca aceste aplicații să apară din nou în listă.</string>
-    <string name="external_bt_nativeaa">Native Wireless nu poate funcționa pe această unitate</string>
+    <string name="external_bt_nativeaa">Native Wireless nu poate funcționa pe acest scuter</string>
     <string name="external_bt_nativeaa_desc">Telefonul dvs. se asociază cu modulul Bluetooth propriu al acestei unități (%1$s), nu cu Bluetooth-ul pe care Android îl pune la dispoziția aplicațiilor, așa că negocierea wireless nu l-ar ajunge niciodată.\n\nAceastă aplicație poate accesa modulul doar printr-un serviciu ZJ/ZLink, care nu rulează pe această unitate. Folosiți în schimb USB sau un mod WiFi.</string>
     <string name="external_bt_module_nativeaa">Wireless nativ prin modulul ZJ/ZLink</string>
     <string name="external_bt_module_nativeaa_desc">Telefonul dvs. se asociază cu modulul Bluetooth propriu al acestei unități (%1$s), nu cu Bluetooth-ul pe care Android îl pune la dispoziția aplicațiilor, așa că negocierea va fi trimisă prin serviciul ZJ/ZLink al modulului.\n\nFuncție experimentală, iar acest serviciu este singura cale. Dacă telefonul nu pornește niciodată Android Auto, folosiți USB sau un mod WiFi.</string>
@@ -1400,7 +1400,7 @@
     <string name="connection_issue_banner_video_link_too_slow">Legătura WiFi era prea lentă pentru video, așa că aplicația cere telefonului cel mult 720p la 30 FPS. Atingeți pentru a seta chiar dvs. o rezoluție mai mică. O rețea de 5 GHz ajută de asemenea.</string>
     <string name="connection_issue_banner_five_ghz_channel_refused">Această unitate nu a vrut să folosească canalul de 5 GHz ales de dvs. și a ales unul pe care unele telefoane nu îl văd. Atingeți pentru a comuta WiFi Direct pe 2,4 GHz, care funcționează peste tot.</string>
     <string name="connection_issue_banner_headunit_server_deaf">Serverul unității centrale Android Auto de pe telefonul dvs. a încetat să răspundă. Pe telefon, opriți-l și porniți-l din nou din setările pentru dezvoltatori Android Auto.</string>
-    <string name="connection_issue_banner_aa_projection_role">Android Auto de pe acest dispozitiv nu are rolul de proiecție auto cerut de Android 13 și versiunile ulterioare, așa că se oprește când se conectează Modul autonom. Modul autonom funcționează doar unde Android Auto este o aplicație de sistem cu acest rol.</string>
+    <string name="connection_issue_banner_aa_projection_role">Android Auto de pe acest dispozitiv nu are rolul de proiecție cerut de Android 13 și versiunile ulterioare, așa că se oprește când se conectează Modul autonom. Modul autonom funcționează doar unde Android Auto este o aplicație de sistem cu acest rol.</string>
     <string name="connection_issue_banner_hands_free_held">Un alt dispozitiv folosește conexiunea hands-free a acestei unități, de care Android Auto are nevoie. Deconectați acel dispozitiv, iar această unitate va încerca din nou.</string>
     <string name="connection_issue_banner_dismiss">Închide</string>
     <string name="auto_connect_pill_cancel">Oprește conectarea</string>
@@ -1429,7 +1429,7 @@
     <string name="native_aa_setup_qr_no_credentials">Numele sau parola rețelei acestei unități nu sunt încă cunoscute. Pornește hotspotul sau introdu-le manual mai sus.</string>
     <string name="native_aa_setup_qr_no_bssid">Adresa Wi-Fi (BSSID) a acestei unități nu a putut fi citită. Android Auto refuză o rețea pe care nu o poate identifica exact.</string>
     <string name="native_aa_setup_qr_no_address">Adresa acestei unități în rețeaua respectivă nu este încă cunoscută.</string>
-    <string name="native_aa_setup_qr_no_bluetooth">Adresa Bluetooth a acestei unități nu a putut fi citită, iar telefonul are nevoie de ea pentru a recunoaște ulterior unitatea. Introdu-o la Conexiune wireless; telefonul asociat o afișează sub pictograma roată dințată de lângă acest dispozitiv.</string>
+    <string name="native_aa_setup_qr_no_bluetooth">Adresa Bluetooth a scuterului nu a putut fi citită, iar telefonul are nevoie de ea pentru a recunoaște ulterior scuterul. Introdu-o la Conexiune wireless; telefonul asociat o afișează sub pictograma roată dințată de lângă acest dispozitiv.</string>
     <string name="native_aa_setup_qr_dongle">Numele Bluetooth al acestei unități seamănă cu cel al unui adaptor wireless, pe care telefonul îl tratează ca pe alt tip de dispozitiv. Redenumește Bluetooth pe această unitate și încearcă din nou.</string>
     <string name="hide_phone_signal_label">Ascunde semnalul telefonului</string>
     <string name="hide_phone_signal_help">Cere Android Auto să nu afișeze intensitatea semnalului telefonului pe ecranul acestei unități. Unele versiuni mai noi de Android Auto ignoră această cerere. Se aplică la următoarea conexiune.</string>
@@ -1448,11 +1448,11 @@
     <string name="failed_aa_not_system">Eșec: Android Auto nu este instalat ca aplicație de sistem!</string>
     <string name="failed_aa_not_installed">Eșec: Android Auto nu este instalat!</string>
     <string name="raise_projection_during_call">Rămâi în Android Auto în timpul apelurilor</string>
-    <string name="raise_projection_during_call_description">Când un ecran de apel acoperă Android Auto, aduce Android Auto înapoi în față. Funcționează pe telefon în Mod autonom și pe unitățile care preiau singure apelurile. Pe unitățile FYT și pe unele altele, cere unității să nu afișeze propria bară de apel. Este posibil să nu funcționeze pe toate unitățile sau versiunile de firmware.</string>
+    <string name="raise_projection_during_call_description">Când un ecran de apel acoperă Android Auto, aduce Android Auto înapoi în față. Funcționează acolo unde scuterul preia singur apelurile și îi cere să nu afișeze propria bară de apel. Este posibil să nu funcționeze pe toate scuterele sau versiunile de software.</string>
     <string name="raise_projection_during_call_summary">Aduce Android Auto înapoi peste ecranul de apel. Este posibil să nu funcționeze pe toate unitățile.</string>
     <string name="keep_calls_on_phone">Păstrează apelurile pe telefon</string>
     <string name="keep_calls_on_phone_summary">Apelurile rămân pe telefon în timpul Android Auto. Sunetul vine din telefon.</string>
-    <string name="keep_calls_on_phone_description">Cât timp rulează Android Auto, apelurile rămân pe telefon. Pe unele unități, aplicația cere unității să oprească propriul hands-free pentru telefon. Pe altele, ține conexiunea hands-free a telefonului, deci aplicația de telefon Bluetooth a acestei unități nu o poate folosi. Apelurile sună și se desfășoară pe telefon, cu microfonul telefonului, iar ecranul de apel al unității nu apare. Sunetul apelului nu iese din difuzoarele mașinii. După ce se încheie Android Auto, este posibil ca unitatea să nu preia apeluri până când telefonul se conectează din nou la ea. Folosiți această opțiune doar dacă apelurile prin această unitate sună prost sau ecranul ei de apel acoperă Android Auto.</string>
+    <string name="keep_calls_on_phone_description">Cât timp rulează Android Auto, apelurile rămân pe telefon. OpenAuto ține conexiunea hands-free a telefonului, deci aplicația de telefon Bluetooth a scuterului nu o poate folosi. Apelurile sună și se desfășoară pe telefon, cu microfonul telefonului, iar ecranul de apel al scuterului nu apare. Sunetul apelului nu iese din difuzorul scuterului. După ce se încheie Android Auto, este posibil ca scuterul să nu preia apeluri până când telefonul se conectează din nou la el. Folosiți această opțiune doar dacă apelurile prin scuter sună prost sau ecranul lui de apel acoperă Android Auto.</string>
     <string name="show_over_lock_screen">Afișează peste ecranul de blocare</string>
     <string name="show_over_lock_screen_summary">Harta și indicațiile rămân vizibile când e blocat. Atingerile și butoanele nu fac nimic.</string>
     <string name="show_over_lock_screen_help">Afișează imaginea Android Auto peste ecranul de blocare, astfel încât harta și indicațiile pot fi citite fără deblocare. Cât timp această unitate este blocată, nimic nu ajunge la telefon: atingerile, butoanele, controlerul rotativ și butonul de voce sunt reținute, iar harta este adusă în prim-plan. Singura excepție este „Gesturi când este blocat”, care poate trimite tastele media pentru piesă și redare. Apăsați Înapoi pentru a debloca cu PIN-ul, modelul sau parola; după aceea totul funcționează ca de obicei. Muzica, apelurile și asistentul vocal de pe telefonul însuși nu sunt afectate.</string>
@@ -1468,14 +1468,14 @@
     <string name="relock_idle_help">O unitate deblocată rămâne deschisă cât timp ecranul este aprins, iar proiecția ține ecranul aprins. Cu un timp setat aici, unitatea se blochează singură după ce proiecția nu a fost atinsă și nicio tastă nu a fost apăsată atât timp. Ecranul se întunecă pentru o clipă, apoi afișează din nou vizualizarea blocată. Este necesară permisiunea de a stinge ecranul și contează doar cât timp proiecția este în prim-plan.</string>
     <string name="audio_stream_settings">Fluxuri audio</string>
     <string name="audio_stream_settings_description">Alege fluxul de sistem pe care se redă fiecare canal Android Auto.</string>
-    <string name="audio_stream_settings_info">Android Auto trimite sunetul pe trei canale: Media, Ghidare și Sunete de sistem. Fiecare ajunge la unitatea auto pe un flux de sistem, iar fluxul ales stabilește ce tastă de volum urmează și, pe multe unități, dacă amplificatorul se activează pentru el. Folosește butonul difuzorului pentru a auzi un ton de test pe flux înainte de salvare.</string>
+    <string name="audio_stream_settings_info">Android Auto trimite sunetul pe trei canale: Media, Ghidare și Sunete de sistem. Fiecare ajunge la scuter pe un flux de sistem, iar fluxul ales stabilește ce tastă de volum urmează și dacă difuzorul îl redă sau nu. Folosește butonul difuzorului pentru a auzi un ton de test pe flux înainte de salvare.</string>
     <string name="audio_routing">Rutare audio</string>
     <string name="audio_routing_summary">Cum este etichetat pentru sistem sunetul din Android Auto și CarPlay.</string>
     <string name="audio_routing_auto">Automat</string>
     <string name="audio_routing_streams">Fluxuri Android</string>
-    <string name="audio_routing_car">Utilizări audio ale mașinii (Android Automotive)</string>
-    <string name="audio_routing_help">Automat: utilizări audio ale mașinii pe o mașină cu Android Automotive, fluxuri Android pe orice altă unitate auto.\n\nFluxuri Android: fiecare canal se aude pe fluxul ales mai jos, ca înainte. Alegeți această opțiune dacă sunetul dispare cu utilizările audio ale mașinii.\n\nUtilizări audio ale mașinii: etichetează sunetul la fel ca aplicațiile integrate ale mașinii, astfel încât indicațiile folosesc volumul navigației și reduc muzica în loc să o întrerupă. Alegeți această opțiune dacă unitatea auto rutează sunetul așa, dar nu este detectată.</string>
-    <string name="audio_routing_car_hint">Utilizările audio ale mașinii sunt active, așa că opțiunile de flux de mai jos nu se aplică.</string>
+    <string name="audio_routing_car">Utilizări audio (Android Automotive)</string>
+    <string name="audio_routing_help">Automat: utilizări audio pe Android Automotive, fluxuri Android în rest, inclusiv pe scuter.\n\nFluxuri Android: fiecare canal se aude pe fluxul ales mai jos, ca înainte. Alegeți această opțiune dacă sunetul dispare cu utilizările audio.\n\nUtilizări audio: etichetează sunetul la fel ca aplicațiile integrate Android Automotive, astfel încât indicațiile folosesc volumul navigației și reduc muzica în loc să o întrerupă. Alegeți această opțiune dacă scuterul rutează sunetul așa, dar nu este detectat.</string>
+    <string name="audio_routing_car_hint">Utilizările audio sunt active, așa că opțiunile de flux de mai jos nu se aplică.</string>
     <string name="audio_channel_media">Media</string>
     <string name="audio_channel_media_description">Redarea aplicațiilor: muzică, podcasturi, radio și cărți audio. Singurul canal trimis în stereo (48 kHz).</string>
     <string name="audio_channel_media_summary">Redarea aplicațiilor: muzică, podcasturi, radio, cărți audio. Stereo, 48 kHz.</string>
@@ -1506,7 +1506,7 @@
     <string name="audio_stream_assistant">Asistent</string>
     <string name="audio_stream_unnamed_format">Flux %1$d</string>
     <string name="audio_stream_unavailable_format">Flux %1$d (nu există pe acest dispozitiv)</string>
-    <string name="audio_stream_vendor_info">Această unitate auto are fluxuri de ieșire pe care Android standard nu le are; apar mai jos cu numele date de propriul ei sistem. Adesea tocmai la ele este conectat efectiv amplificatorul mașinii, așa că încearcă-le cu butonul difuzorului dacă un canal rămâne mut.</string>
+    <string name="audio_stream_vendor_info">Scuterul are fluxuri de ieșire pe care Android standard nu le are; apar mai jos cu numele date de propriul lui sistem. Adesea tocmai la ele este conectat efectiv difuzorul, așa că încearcă-le cu butonul difuzorului dacă un canal rămâne mut.</string>
     <string name="onb_audio_title">Sunet</string>
     <string name="onb_audio_help">Hai să verificăm dacă Android Auto sună bine pe această unitate. Ridică volumul radioului înainte să începi.</string>
     <string name="onb_audio_output_title">Ieșire</string>
@@ -1530,12 +1530,12 @@
     <string name="native_driver_selection_timeout">Numărătoare inversă conectare automată</string>
     <string name="native_driver_selection_timeout_help">În modul Automat, când se deschide lista de telefoane, ea numără invers și apoi se conectează la cel mai probabil telefon. Aici stabilești numărătoarea inversă, de la 3 la 30 de secunde. Atinge un telefon înainte de final ca să-l alegi singur. Întreabă mereu nu are numărătoare inversă.</string>
     <string name="switch_driver">Schimbă telefonul</string>
-    <string name="driver_device_connected">În vehicul / Conectat</string>
+    <string name="driver_device_connected">Pe scuter / Conectat</string>
     <string name="driver_device_paired">Asociat</string>
     <string name="driver_device_preferred">Preferat</string>
     <string name="driver_device_last_used">Ultimul conectat</string>
     <string name="driver_selection_auto_in">Conectare automată la %2$s în %1$d s...</string>
-    <string name="driver_selection_dialog_title">Selectează telefonul șoferului</string>
+    <string name="driver_selection_dialog_title">Selectează telefonul scuteristului</string>
     <string name="driver_none">Niciunul</string>
     <string name="show_all_devices">Afișează toate dispozitivele Bluetooth</string>
     <string name="show_only_phones">Afișează doar telefoanele</string>
@@ -1587,14 +1587,14 @@
     <string name="five_ghz_channel">Canal 5 GHz</string>
     <string name="five_ghz_channel_auto">Automat</string>
     <string name="five_ghz_channel_option">Canal %1$d (%2$d MHz)</string>
-    <string name="five_ghz_channel_hint">Un canal este o cerere, nu o garanție. Multe unități creează rețeaua doar pe canalul ales de propriul driver Wi-Fi, iar aplicația îți poate spune asta abia după încercare. Dacă niciun canal de 5 GHz nu funcționează și telefonul tot nu vede rețeaua, banda de mai sus este setarea care va rezolva problema.</string>
+    <string name="five_ghz_channel_hint">Un canal este o cerere, nu o garanție. Scuterul poate crea rețeaua doar pe canalul ales de propriul driver Wi-Fi, iar aplicația îți poate spune asta abia după încercare. Dacă niciun canal de 5 GHz nu funcționează și telefonul tot nu vede rețeaua, banda de mai sus este setarea care va rezolva problema.</string>
     <string name="wifi_direct_stable_identity">Păstrează aceeași rețea Wi-Fi Direct</string>
     <string name="wifi_direct_stable_identity_description">Folosește același nume de rețea și aceeași parolă de fiecare dată, astfel încât telefonul să se reconecteze la o rețea pe care o cunoaște deja. Folosește rândul de mai jos pentru a le reînnoi.</string>
     <string name="wifi_direct_stable_identity_summary">Refolosește un singur nume de rețea și o singură parolă, ca telefonul să se reconecteze la rețea.</string>
     <string name="wifi_direct_new_identity">Identitate nouă de rețea Wi-Fi Direct</string>
-    <string name="wifi_direct_new_identity_help">Pe această versiune de Android, sistemul alege numele și parola Wi-Fi Direct. Această acțiune face sistemul să uite grupul salvat, deci alege un nume și o parolă noi. Telefonul configurează apoi din nou unitatea prin Bluetooth, ca pe o unitate nouă. Folosește-o când telefonul încearcă mereu o rețea la care nu se mai poate conecta.</string>
+    <string name="wifi_direct_new_identity_help">Pe această versiune de Android, sistemul alege numele și parola Wi-Fi Direct. Această acțiune face sistemul să uite grupul salvat, deci alege un nume și o parolă noi. Telefonul configurează apoi din nou scuterul prin Bluetooth, ca pe unul nou. Folosește-o când telefonul încearcă mereu o rețea la care nu se mai poate conecta.</string>
     <string name="wifi_direct_new_identity_none">Se va alege la următoarea conexiune</string>
-    <string name="wifi_direct_new_identity_confirm">Alege un nume și o parolă noi pentru grup, folosite începând cu următoarea conexiune. Telefonul va fi configurat pentru ele prin Bluetooth, ca și cum ar fi o unitate auto nouă. Fă asta dacă telefonul încearcă mereu o rețea la care nu se mai poate conecta.</string>
+    <string name="wifi_direct_new_identity_confirm">Alege un nume și o parolă noi pentru grup, folosite începând cu următoarea conexiune. Telefonul va fi configurat pentru ele prin Bluetooth, ca și cum ar fi un scuter nou. Fă asta dacă telefonul încearcă mereu o rețea la care nu se mai poate conecta.</string>
     <string name="wifi_direct_new_identity_done">De la următoarea conexiune se va folosi o identitate de rețea nouă.</string>
     <string name="wifi_direct_new_identity_applied">Se configurează acum o identitate de rețea nouă. La următoarea conexiune, telefonului i se va cere să se conecteze la ea.</string>
     <string name="wifi_direct_stable_identity_description_legacy">Pe această versiune de Android, sistemul alege numele, iar aplicația nu poate cere unul anume. Lasă opțiunea activată pentru ca telefonul să se reconecteze la o rețea pe care o cunoaște deja, oriunde sistemul păstrează una, și folosește rândul de mai jos pentru a o reînnoi.</string>
@@ -1712,7 +1712,7 @@
     <string name="wifi_direct_group_identity_help">Numele și parola Wi-Fi Direct pe care le primește telefonul ca să se conecteze la această unitate. Lasă aplicația să le aleagă sau scrie-le tu. „Alege altele noi” face aplicația să aleagă o pereche nouă. Dacă schimbi parola, aplicația schimbă și numele, deoarece un telefon nu se poate reconecta la o rețea cu același nume și o parolă nouă.</string>
     <string name="wifi_direct_group_identity_auto">Alese de aplicație. Atinge pentru a le seta pe ale tale.</string>
     <string name="wifi_direct_group_identity_pick_new">Alege altele noi</string>
-    <string name="wifi_direct_group_identity_message">Numele și parola pe care le primește telefonul pentru a se conecta la această unitate auto. Schimbarea parolei schimbă și numele, pentru că un telefon nu se poate reconecta la o rețea al cărei nume a rămas la fel, dar a cărei parolă s-a schimbat.</string>
+    <string name="wifi_direct_group_identity_message">Numele și parola pe care le primește telefonul pentru a se conecta la scuter. Schimbarea parolei schimbă și numele, pentru că un telefon nu se poate reconecta la o rețea al cărei nume a rămas la fel, dar a cărei parolă s-a schimbat.</string>
     <string name="wifi_direct_group_identity_name_hint">Numele rețelei</string>
     <string name="wifi_direct_group_identity_passphrase_hint">Parolă, între 8 și 63 de caractere</string>
     <string name="wifi_direct_group_identity_invalid_name">Acest nume nu poate fi folosit. Scrie un nume scurt precum MyCar, sau unul complet care începe cu DIRECT- urmat de două litere sau cifre, până la 32 de caractere.</string>
@@ -1892,14 +1892,14 @@
     <!-- Wi-Fi restart, Shizuku scan control and head unit Bluetooth -->
     <string name="hct_aa_wake_not_sent">Starea conexiunii s-a schimbat, așa că reconectarea telefonului nu a început. Încercați din nou după ce se termină activitatea curentă de conectare.</string>
     <string name="hct_aa_selection_pending">Conexiunea anterioară cu telefonul este încă în curs de procesare. Această selecție nu a înlocuit-o.</string>
-    <string name="hct_aa_wake_unconfirmed">Unitatea auto nu a finalizat conexiunea Android Auto. Selectați din nou telefonul pentru a reîncerca sau reconectați-l din setările Bluetooth. Open Headunit încă așteaptă Android Auto.</string>
-    <string name="hct_aa_no_paired_phone">Nu s-a găsit niciun telefon salvat în lista Bluetooth a unității auto. Asociați telefonul din aplicația Bluetooth a unității auto, apoi selectați-l aici.</string>
-    <string name="hct_aa_waiting_existing_bluetooth">Bluetooth este deja conectat. Se așteaptă ca unitatea auto să deschidă Android Auto; conexiunea existentă nu va fi repornită.</string>
+    <string name="hct_aa_wake_unconfirmed">Scuterul nu a finalizat conexiunea Android Auto. Selectați din nou telefonul pentru a reîncerca sau reconectați-l din setările Bluetooth. OpenAuto încă așteaptă Android Auto.</string>
+    <string name="hct_aa_no_paired_phone">Nu s-a găsit niciun telefon salvat în lista Bluetooth a scuterului. Asociați telefonul din setările Bluetooth ale scuterului, apoi selectați-l aici.</string>
+    <string name="hct_aa_waiting_existing_bluetooth">Bluetooth este deja conectat. Se așteaptă ca scuterul să deschidă Android Auto; conexiunea existentă nu va fi repornită.</string>
     <string name="hct_aa_bluetooth_busy">Bluetooth este ocupat. Android Auto nu va reporni un apel sau o conexiune activă.</string>
-    <string name="hct_aa_handoff_unavailable">Unitatea auto nu a furnizat o conexiune Android Auto. Open Headunit a oprit această încercare.</string>
-    <string name="bt_manufacturer_devices_title">Dispozitive asociate prin unitatea auto</string>
-    <string name="bt_manufacturer_devices_message">Unitatea auto a salvat aceste dispozitive în propria listă Bluetooth:\n\n%1$s\n\nAndroid nu le afișează ca asociate. Aici nu pot fi selectate pentru declanșatoarele Bluetooth Android sau pentru trezirea telefonului. Această listă salvată nu arată dacă dispozitivele sunt conectate sau dacă este disponibilă o conexiune Android Auto.</string>
-    <string name="bt_manufacturer_devices_android_unavailable">Unitatea auto a salvat aceste dispozitive în propria listă Bluetooth:\n\n%1$s\n\nLista Bluetooth Android nu este disponibilă momentan. Această listă salvată nu poate fi folosită singură pentru declanșatoarele Bluetooth Android sau pentru trezirea telefonului. Nu arată dacă dispozitivele sunt conectate sau dacă este disponibilă o conexiune Android Auto.</string>
+    <string name="hct_aa_handoff_unavailable">Scuterul nu a furnizat o conexiune Android Auto. OpenAuto a oprit această încercare.</string>
+    <string name="bt_manufacturer_devices_title">Dispozitive asociate prin scuter</string>
+    <string name="bt_manufacturer_devices_message">Scuterul a salvat aceste dispozitive în propria listă Bluetooth:\n\n%1$s\n\nAndroid nu le afișează ca asociate. Aici nu pot fi selectate pentru declanșatoarele Bluetooth Android sau pentru trezirea telefonului. Această listă salvată nu arată dacă dispozitivele sunt conectate sau dacă este disponibilă o conexiune Android Auto.</string>
+    <string name="bt_manufacturer_devices_android_unavailable">Scuterul a salvat aceste dispozitive în propria listă Bluetooth:\n\n%1$s\n\nLista Bluetooth Android nu este disponibilă momentan. Această listă salvată nu poate fi folosită singură pentru declanșatoarele Bluetooth Android sau pentru trezirea telefonului. Nu arată dacă dispozitivele sunt conectate sau dacă este disponibilă o conexiune Android Auto.</string>
     <string name="connection_issue_banner_wifi_direct_stuck">Wi-Fi Direct de pe această unitate este blocat și doar repornirea Wi-Fi îl deblochează. Atingeți pentru a reporni Wi-Fi.</string>
     <string name="wifi_restart_running">Se repornește Wi-Fi…</string>
     <string name="wifi_restart_failed">Wi-Fi nu a putut fi repornit. Opriți-l și porniți-l aici.</string>

@@ -11,7 +11,7 @@ class AutomationOutputPolicyTest {
     @Test
     fun `a file inside an allowed root may be written`() {
         assertTrue(AutomationOutputPolicy.mayWriteTo("/storage/emulated/0/Download/x.json", roots))
-        assertTrue(AutomationOutputPolicy.mayWriteTo("/storage/emulated/0/Download/OpenHeadunitLogs/a.txt", roots))
+        assertTrue(AutomationOutputPolicy.mayWriteTo("/storage/emulated/0/Download/OpenAutoLogs/a.txt", roots))
     }
 
     /**

@@ -6,7 +6,7 @@
         <item>Manual Time</item>
         <item>Light Sensor</item>
         <item>Screen Brightness</item>
-        <item>Car Headlight Signal (ILL+)</item>
+        <item>Headlight Signal (ILL+)</item>
         <item>Location (by area)</item>
         <item>Automatic (System)</item>
         <item>System theme signal</item>
@@ -21,7 +21,7 @@
         <item>Manual Time</item>
         <item>Light Sensor</item>
         <item>Screen Brightness</item>
-        <item>Car Headlight Signal (ILL+)</item>
+        <item>Headlight Signal (ILL+)</item>
     
         <item>Location (by area)</item>
         <item>System theme signal</item>

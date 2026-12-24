@@ -35,7 +35,7 @@ object AutomationOutputPolicy {
     )
 
     /** Directory names an automation command may write into, relative to external storage. */
-    private const val LOG_DIR = "OpenHeadunitLogs"
+    private const val LOG_DIR = "OpenAutoLogs"
 
     /**
      * Whether [path] is somewhere a command may write. The write runs with the app's own privileges,

@@ -111,7 +111,7 @@
     <string name="perm_notifications_title">การแจ้งเตือน</string>
     <string name="perm_notifications_help">แสดงการแจ้งเตือนต่อเนื่องขณะที่ Android Auto กำลังทำงาน</string>
     <string name="perm_overlay_title">แสดงทับบนแอปอื่นๆ</string>
-    <string name="perm_overlay_help">ให้แอปเปิดหน้าจอรถทับแอปอื่นๆ รวมถึงการเริ่มทำงานอัตโนมัติ</string>
+    <string name="perm_overlay_help">ให้แอปเปิด Android Auto บนหน้าจอของสกู๊ตเตอร์ทับแอปอื่นๆ</string>
     <string name="perm_write_settings_title">แก้ไขการตั้งค่าระบบ</string>
     <string name="perm_write_settings_help">ให้แอปเปิดฮอตสปอตโดยอัตโนมัติสำหรับการเชื่อมต่อไร้สาย</string>
     <string name="perm_storage_title">พื้นที่เก็บข้อมูล</string>
@@ -308,7 +308,7 @@
     <string name="night_overlay_speed_value">%1$d กม./ชม.</string>
     <string name="night_mode">โหมดมืด (Android Auto)</string>
     <string name="night_mode_carplay">โหมดมืด (CarPlay)</string>
-    <string name="night_mode_help">เลือกว่า Android Auto จะแสดงหน้าตามืดเมื่อใด แอปบอกโทรศัพท์ว่าเป็นกลางวันหรือกลางคืน แล้วโทรศัพท์จะเปลี่ยนหน้าจอของตัวเอง Auto จะทำตามเวลาพระอาทิตย์ขึ้นและตก Car Headlight Signal อ่านสัญญาณ ILL+ ในอุปกรณ์ที่รายงานค่านี้ โหมดอื่นทำงานเหมือนการตั้งค่าของแอปด้านบน</string>
+    <string name="night_mode_help">เลือกว่า Android Auto จะแสดงหน้าตามืดเมื่อใด แอปบอกโทรศัพท์ว่าเป็นกลางวันหรือกลางคืน แล้วโทรศัพท์จะเปลี่ยนหน้าจอของตัวเอง Auto จะทำตามเวลาพระอาทิตย์ขึ้นและตก Headlight Signal อ่านสัญญาณ ILL+ เมื่อสกู๊ตเตอร์รายงานค่านี้ โหมดอื่นทำงานเหมือนการตั้งค่าของแอปด้านบน</string>
     <string name="night_mode_threshold">เกณฑ์โหมดกลางคืน</string>
     <string name="enter_threshold_value">ป้อนค่าเกณฑ์</string>
     <string name="threshold_lux_desc">ค่า Lux (0–10000) ต่ำกว่านี้ = กลางคืน</string>
@@ -406,11 +406,11 @@
     <string name="reconnection_required_title">จำเป็นต้องเชื่อมต่อใหม่</string>
     <string name="reconnection_required_message">อุปกรณ์อยู่ในสถานะรอ กรุณาถอดและเสียบสาย USB ใหม่อีกครั้งเพื่อเริ่ม Android Auto</string>
 
-    <string name="bluetooth_address_s">ที่อยู่บลูทูธของเฮดยูนิต</string>
-    <string name="bluetooth_address_summary">ที่อยู่ที่โทรศัพท์ใช้จดจำเฮดยูนิตเครื่องนี้</string>
-    <string name="bluetooth_address_help">ที่อยู่บลูทูธของเฮดยูนิตเครื่องนี้เอง โทรศัพท์ใช้ที่อยู่นี้จดจำเครื่องในทุกโหมดการเชื่อมต่อ ดูได้ที่ การตั้งค่า, เกี่ยวกับ, สถานะ หรือบนโทรศัพท์ที่จับคู่ไว้ที่ไอคอนฟันเฟืองข้างอุปกรณ์นี้ เว้นว่างไว้เพื่อให้ตรวจหาอัตโนมัติ ตัวเลือก “คงเสียงสื่อของโทรศัพท์ไว้ผ่าน USB” ป้องกันไม่ให้ Android Auto ปิดเสียงสื่อบลูทูธของโทรศัพท์ระหว่างเชื่อมต่อ USB ซึ่งอาจทำให้สายโทรเข้ายังอยู่ที่โทรศัพท์</string>
+    <string name="bluetooth_address_s">ที่อยู่บลูทูธของสกู๊ตเตอร์</string>
+    <string name="bluetooth_address_summary">ที่อยู่ที่โทรศัพท์ใช้จดจำสกู๊ตเตอร์คันนี้</string>
+    <string name="bluetooth_address_help">ที่อยู่บลูทูธของสกู๊ตเตอร์เอง โทรศัพท์ใช้ที่อยู่นี้จดจำสกู๊ตเตอร์ในทุกโหมดการเชื่อมต่อ ดูได้ที่ การตั้งค่า, เกี่ยวกับ, สถานะ หรือบนโทรศัพท์ที่จับคู่ไว้ที่ไอคอนฟันเฟืองข้างอุปกรณ์นี้ เว้นว่างไว้เพื่อให้ตรวจหาอัตโนมัติ</string>
     <string name="enter_bluetooth_mac">ป้อนที่อยู่ MAC ของบลูทูธ</string>
-    <string name="bluetooth_address_message">ที่อยู่ของเฮดยูนิตเครื่องนี้ ซึ่งโทรศัพท์ใช้ระบุเครื่อง ดูได้ที่ การตั้งค่า &gt; เกี่ยวกับ &gt; สถานะ หรือในโทรศัพท์ที่จับคู่ไว้ ใต้ไอคอนรูปเฟืองข้างอุปกรณ์นี้ ปล่อยว่างไว้เพื่อให้ตรวจหาอัตโนมัติ</string>
+    <string name="bluetooth_address_message">ที่อยู่ของสกู๊ตเตอร์เอง ซึ่งโทรศัพท์ใช้ระบุสกู๊ตเตอร์ ดูได้ที่ การตั้งค่า &gt; เกี่ยวกับ &gt; สถานะ หรือในโทรศัพท์ที่จับคู่ไว้ ใต้ไอคอนรูปเฟืองข้างอุปกรณ์นี้ ปล่อยว่างไว้เพื่อให้ตรวจหาอัตโนมัติ</string>
     <string name="invalid_bluetooth_address">ที่อยู่บลูทูธไม่ถูกต้อง ป้อนเลขฐานสิบหก 6 คู่ เช่น 0C:32:3A:2D:5D:4A</string>
     <string name="reset">รีเซ็ต</string>
     <string name="reset_settings">รีเซ็ตเป็นค่าเริ่มต้น</string>
@@ -546,7 +546,7 @@
     <string name="log_source_applog_file">ลงในไฟล์โดยตรง</string>
     <string name="log_source_help">Logcat บันทึกบรรทัดของแอปรวมกับบรรทัดของระบบ ซึ่งช่วยได้มากที่สุดในรายงานข้อบกพร่อง ลงในไฟล์โดยตรงบันทึกเฉพาะบรรทัดของแอปเอง สำหรับอุปกรณ์ที่ Logcat ไม่บันทึกอะไรเลย แอปจะเปลี่ยนไปใช้ลงในไฟล์โดยตรงเองเมื่อ Logcat ไม่บันทึกอะไรเลย</string>
     <string name="log_location">ตำแหน่งจัดเก็บไฟล์ล็อก</string>
-    <string name="log_location_help">เลือกโฟลเดอร์สำหรับไฟล์บันทึก ค่าเริ่มต้นเก็บไว้ในพื้นที่เก็บข้อมูลของแอปเอง โฟลเดอร์ดาวน์โหลดจะวางไว้ในโฟลเดอร์ OpenHeadunitLogs ใต้ดาวน์โหลด ตั้งแต่ Android 10 จะเป็นโฟลเดอร์ดาวน์โหลดในพื้นที่เก็บข้อมูลของแอปเอง แอปอาจขอสิทธิ์พื้นที่เก็บข้อมูลก่อน แอปเก็บไฟล์บันทึกได้สูงสุด 10 ไฟล์</string>
+    <string name="log_location_help">เลือกโฟลเดอร์สำหรับไฟล์บันทึก ค่าเริ่มต้นเก็บไว้ในพื้นที่เก็บข้อมูลของแอปเอง โฟลเดอร์ดาวน์โหลดจะวางไว้ในโฟลเดอร์ OpenAutoLogs ใต้ดาวน์โหลด ตั้งแต่ Android 10 จะเป็นโฟลเดอร์ดาวน์โหลดในพื้นที่เก็บข้อมูลของแอปเอง แอปอาจขอสิทธิ์พื้นที่เก็บข้อมูลก่อน แอปเก็บไฟล์บันทึกได้สูงสุด 10 ไฟล์</string>
     <string name="log_location_default">ค่าเริ่มต้น (พื้นที่เก็บข้อมูลของแอป)</string>
     <string name="log_location_downloads">โฟลเดอร์ดาวน์โหลด</string>
     <string name="start_log_capture">เริ่มบันทึกล็อก</string>
@@ -823,7 +823,7 @@
     <string name="enable_audio_sink_description">เล่นเสียง Android Auto บนเครื่องนี้ ปิดเพื่อให้เสียงอยู่ที่โทรศัพท์ เช่น เมื่อโทรศัพท์ส่งเสียงไปยังลำโพงรถอยู่แล้ว เครื่องจะแสดงเฉพาะภาพ การโทรไม่เคยใช้เสียงนี้ แต่จะเล่นผ่านอุปกรณ์แฮนด์ฟรีบลูทูธที่เชื่อมต่อกับโทรศัพท์ (รถ อินเตอร์คอม หรือหูฟัง) หรือผ่านโทรศัพท์เอง</string>
     <string name="enable_audio_sink_summary">เล่นเสียง Android Auto บนเครื่องนี้ ปิด: โทรศัพท์เป็นผู้เล่น</string>
     <string name="static_audio_focus">โฟกัสเสียงแบบคงที่</string>
-    <string name="static_audio_focus_description">แจ้งโทรศัพท์ว่าโฟกัสเสียงถูกถือไว้ตลอด ช่วยป้องกันเสียงขาดหายบนเฮดยูนิตทั่วไปที่รายงานโฟกัสผิด และลดระดับเสียงเพลงด้วยซอฟต์แวร์ขณะมีเสียงนำทาง ปิดไว้หากเสียงไม่ขาดหาย</string>
+    <string name="static_audio_focus_description">แจ้งโทรศัพท์ว่าโฟกัสเสียงถูกถือไว้ตลอด ช่วยป้องกันเสียงขาดหายเมื่อสกู๊ตเตอร์รายงานโฟกัสผิด และลดระดับเสียงเพลงด้วยซอฟต์แวร์ขณะมีเสียงนำทาง ปิดไว้หากเสียงไม่ขาดหาย</string>
     <string name="static_audio_focus_summary">แจ้งโทรศัพท์ว่าโฟกัสเสียงถูกถือไว้ตลอด เพื่อป้องกันเสียงขาดหาย</string>
     <string name="media_key_routing">ส่งปุ่มสื่อไปยัง Android Auto</string>
     <string name="media_key_routing_carplay">ส่งปุ่มสื่อไปยัง CarPlay</string>
@@ -839,12 +839,12 @@
     <string name="speed_volume_off">ปิด</string>
     <string name="speed_volume_low">ต่ำ</string>
     <string name="speed_volume_high">สูง</string>
-    <string name="speed_volume_help">เพิ่มระดับเสียงทีละขั้นเมื่อรถเร็วขึ้น โดยใช้ GPS ของเครื่องนี้ และลดขั้นเหล่านั้นกลับเมื่อรถช้าลง\n\nปิด: ระดับเสียงคงอยู่ตามที่คุณตั้งไว้\n\nต่ำ: เพิ่มหนึ่งขั้นทุก 30 กม./ชม. สูงสุด 3 ขั้น\n\nสูง: เพิ่มหนึ่งขั้นทุก 20 กม./ชม. สูงสุด 5 ขั้น\n\nขั้นเสียงจะส่งไปยังโทรศัพท์เมื่อเปิด “ส่งปุ่มปรับเสียงไปยังโทรศัพท์” มิฉะนั้นจะใช้กับระดับเสียงสื่อของเครื่องนี้</string>
+    <string name="speed_volume_help">เพิ่มระดับเสียงทีละขั้นเมื่อสกู๊ตเตอร์เร็วขึ้น โดยใช้ GPS ของสกู๊ตเตอร์ และลดขั้นเหล่านั้นกลับเมื่อช้าลง\n\nปิด: ระดับเสียงคงอยู่ตามที่คุณตั้งไว้\n\nต่ำ: เพิ่มหนึ่งขั้นทุก 30 กม./ชม. สูงสุด 3 ขั้น\n\nสูง: เพิ่มหนึ่งขั้นทุก 20 กม./ชม. สูงสุด 5 ขั้น\n\nขั้นเสียงจะส่งไปยังโทรศัพท์เมื่อเปิด “ส่งปุ่มปรับเสียงไปยังโทรศัพท์” มิฉะนั้นจะใช้กับระดับเสียงสื่อของสกู๊ตเตอร์</string>
     <string name="playback_focus_mode">หยุดเสียงอื่นชั่วคราวขณะเล่น</string>
     <string name="playback_focus_mode_auto">อัตโนมัติ</string>
     <string name="playback_focus_mode_always">เสมอ</string>
     <string name="playback_focus_mode_never">ไม่เคย</string>
-    <string name="playback_focus_mode_help">อัตโนมัติ: หยุดเครื่องเล่นอื่นบนเฮดยูนิต (เช่น วิทยุ) ชั่วคราวขณะที่เสียงของ Android Auto เล่นอยู่ หากกลับกลายเป็นว่าไปหยุดการเล่นบนโทรศัพท์ ซึ่งเกิดขึ้นเมื่อเฮดยูนิตเป็นลำโพงบลูทูธของโทรศัพท์ ระบบจะเลิกทำและจำไว้ เลือกโหมดนี้อีกครั้งเพื่อให้ลองใหม่\n\nเสมอ: หยุดเสียงอื่นชั่วคราวเสมอขณะที่ Android Auto เล่น หากเพลงหยุดหลังผ่านไปหนึ่งหรือสองวินาทีทุกครั้งที่เปิดบลูทูธ ให้สลับกลับเป็นอัตโนมัติ\n\nไม่เคย: ไม่ยุ่งกับโฟกัสเสียงของระบบ เสียงอื่นบนเฮดยูนิตอาจเล่นทับ Android Auto ต่อไป</string>
+    <string name="playback_focus_mode_help">อัตโนมัติ: หยุดเครื่องเล่นอื่นบนสกู๊ตเตอร์ (เช่น เพลงของแดชบอร์ด) ชั่วคราวขณะที่เสียงของ Android Auto เล่นอยู่ หากกลับกลายเป็นว่าไปหยุดการเล่นบนโทรศัพท์ ซึ่งเกิดขึ้นเมื่อสกู๊ตเตอร์เป็นลำโพงบลูทูธของโทรศัพท์ ระบบจะเลิกทำและจำไว้ เลือกโหมดนี้อีกครั้งเพื่อให้ลองใหม่\n\nเสมอ: หยุดเสียงอื่นชั่วคราวเสมอขณะที่ Android Auto เล่น หากเพลงหยุดหลังผ่านไปหนึ่งหรือสองวินาทีทุกครั้งที่เปิดบลูทูธ ให้สลับกลับเป็นอัตโนมัติ\n\nไม่เคย: ไม่ยุ่งกับโฟกัสเสียงของระบบ เสียงอื่นบนสกู๊ตเตอร์อาจเล่นทับ Android Auto ต่อไป</string>
     <string name="playback_focus_mode_static_hint">เมื่อเปิดโฟกัสเสียงแบบคงที่ ตัวเลือกนี้จะมีผลตั้งแต่โทรศัพท์เชื่อมต่อและตลอดเซสชัน ไม่ใช่เฉพาะขณะที่มีเสียงเล่น</string>
     <string name="separate_audio_streams">แยกสตรีมเสียง</string>
     <string name="separate_audio_streams_description">กำหนดสตรีมเอาต์พุตของตนเองให้กับช่องสื่อ การนำทาง และเสียงระบบ แทนที่จะใช้สตรีมมัลติมีเดียร่วมกัน</string>
@@ -853,14 +853,14 @@
     <!-- Audio stream settings screen -->
     <string name="audio_stream_settings">สตรีมเสียง</string>
     <string name="audio_stream_settings_description">เลือกสตรีมระบบที่แต่ละช่องของ Android Auto ใช้เล่นเสียง</string>
-    <string name="audio_stream_settings_info">Android Auto ส่งเสียงผ่านสามช่อง ได้แก่ สื่อ, การนำทาง และเสียงระบบ แต่ละช่องจะส่งมายังเฮดยูนิตผ่านสตรีมระบบ และสตรีมที่เลือกจะกำหนดว่าปุ่มปรับเสียงปุ่มใดควบคุม รวมถึงเฮดยูนิตหลายรุ่นจะเปิดเสียงแอมป์ให้ช่องนั้นหรือไม่ ใช้ปุ่มลำโพงเพื่อฟังเสียงทดสอบบนสตรีมก่อนบันทึก</string>
+    <string name="audio_stream_settings_info">Android Auto ส่งเสียงผ่านสามช่อง ได้แก่ สื่อ, การนำทาง และเสียงระบบ แต่ละช่องจะส่งมายังสกู๊ตเตอร์ผ่านสตรีมระบบ และสตรีมที่เลือกจะกำหนดว่าปุ่มปรับเสียงปุ่มใดควบคุม รวมถึงลำโพงจะเล่นเสียงช่องนั้นหรือไม่ ใช้ปุ่มลำโพงเพื่อฟังเสียงทดสอบบนสตรีมก่อนบันทึก</string>
     <string name="audio_routing">การกำหนดเส้นทางเสียง</string>
     <string name="audio_routing_summary">วิธีที่ระบบระบุประเภทเสียงจาก Android Auto และ CarPlay</string>
     <string name="audio_routing_auto">อัตโนมัติ</string>
     <string name="audio_routing_streams">สตรีม Android</string>
-    <string name="audio_routing_car">การใช้งานเสียงของรถ (Android Automotive)</string>
-    <string name="audio_routing_help">อัตโนมัติ: ใช้การใช้งานเสียงของรถในรถ Android Automotive และใช้สตรีม Android ในเฮดยูนิตอื่นทั้งหมด\n\nสตรีม Android: แต่ละช่องจะเล่นบนสตรีมที่เลือกไว้ด้านล่างเหมือนเดิม เลือกตัวเลือกนี้หากเสียงหายไปเมื่อใช้การใช้งานเสียงของรถ\n\nการใช้งานเสียงของรถ: ระบุประเภทเสียงแบบเดียวกับแอปในตัวของรถ เสียงนำทางจึงใช้ระดับเสียงการนำทางและลดเสียงเพลงลงแทนการหยุดชั่วคราว เลือกตัวเลือกนี้หากเฮดยูนิตของคุณกำหนดเส้นทางเสียงแบบนี้แต่ตรวจไม่พบ</string>
-    <string name="audio_routing_car_hint">กำลังใช้การใช้งานเสียงของรถอยู่ ตัวเลือกสตรีมด้านล่างจึงไม่มีผล</string>
+    <string name="audio_routing_car">การใช้งานเสียง (Android Automotive)</string>
+    <string name="audio_routing_help">อัตโนมัติ: ใช้การใช้งานเสียงบน Android Automotive และใช้สตรีม Android ในกรณีอื่นทั้งหมด รวมถึงสกู๊ตเตอร์\n\nสตรีม Android: แต่ละช่องจะเล่นบนสตรีมที่เลือกไว้ด้านล่างเหมือนเดิม เลือกตัวเลือกนี้หากเสียงหายไปเมื่อใช้การใช้งานเสียง\n\nการใช้งานเสียง: ระบุประเภทเสียงแบบเดียวกับแอปในตัวของ Android Automotive เสียงนำทางจึงใช้ระดับเสียงการนำทางและลดเสียงเพลงลงแทนการหยุดชั่วคราว เลือกตัวเลือกนี้หากสกู๊ตเตอร์กำหนดเส้นทางเสียงแบบนี้แต่ตรวจไม่พบ</string>
+    <string name="audio_routing_car_hint">กำลังใช้การใช้งานเสียงอยู่ ตัวเลือกสตรีมด้านล่างจึงไม่มีผล</string>
     <string name="audio_channel_media">สื่อ</string>
     <string name="audio_channel_media_description">การเล่นของแอป: เพลง พอดแคสต์ วิทยุ และหนังสือเสียง เป็นช่องเดียวที่ส่งแบบสเตอริโอ (48 kHz)</string>
     <string name="audio_channel_media_summary">การเล่นของแอป: เพลง พอดแคสต์ วิทยุ หนังสือเสียง สเตอริโอ 48 kHz</string>
@@ -892,7 +892,7 @@
     <string name="audio_stream_vendor_format">%1$s (%2$d)</string>
     <string name="audio_stream_unnamed_format">สตรีม %1$d</string>
     <string name="audio_stream_unavailable_format">สตรีม %1$d (ไม่มีในอุปกรณ์นี้)</string>
-    <string name="audio_stream_vendor_info">เฮดยูนิตนี้มีสตรีมเอาต์พุตที่ Android ทั่วไปไม่มี ซึ่งแสดงไว้ด้านล่างตามชื่อที่ระบบของเฮดยูนิตตั้งไว้ สตรีมเหล่านี้มักเป็นสตรีมที่แอมป์ของรถต่ออยู่จริง หากช่องใดเงียบ ให้ลองทดสอบด้วยปุ่มลำโพง</string>
+    <string name="audio_stream_vendor_info">สกู๊ตเตอร์มีสตรีมเอาต์พุตที่ Android ทั่วไปไม่มี ซึ่งแสดงไว้ด้านล่างตามชื่อที่ระบบของสกู๊ตเตอร์ตั้งไว้ สตรีมเหล่านี้มักเป็นสตรีมที่ลำโพงต่ออยู่จริง หากช่องใดเงียบ ให้ลองทดสอบด้วยปุ่มลำโพง</string>
 
     <!-- Onboarding: audio step -->
     <string name="onb_audio_title">เสียง</string>
@@ -955,7 +955,7 @@
     <string name="support">รายงานปัญหา</string>
     <string name="support_description">ค้นหาหรือรายงานข้อบกพร่องบน GitHub</string>
     <string name="support_title">รายงานปัญหา</string>
-    <string name="support_help">หากคุณพบข้อบกพร่องหรือปัญหา โปรดค้นหาในรายการปัญหาของ GitHub ก่อน หากยังไม่มีใครรายงาน ให้เปิดปัญหาใหม่และอธิบายสิ่งที่เกิดขึ้น เฮดยูนิตของคุณ และขั้นตอนในการทำให้เกิดปัญหานั้นซ้ำ</string>
+    <string name="support_help">หากคุณพบข้อบกพร่องหรือปัญหา โปรดค้นหาในรายการปัญหาของ GitHub ก่อน หากยังไม่มีใครรายงาน ให้เปิดปัญหาใหม่และอธิบายสิ่งที่เกิดขึ้น สกู๊ตเตอร์ของคุณ และขั้นตอนในการทำให้เกิดปัญหานั้นซ้ำ</string>
     <string name="support_open_issues">เปิดหน้ารายการปัญหาของ GitHub</string>
     <string name="support_scan_qr">หรือสแกนรหัส QR นี้เพื่อเปิดรายการปัญหาบนอุปกรณ์อื่น</string>
     <string name="support_github_account_warning">หมายเหตุ: คุณต้องมีบัญชี GitHub ฟรีเพื่อสร้างปัญหา</string>
@@ -966,9 +966,9 @@
     <string name="support_rules_section_required">จำเป็น</string>
     <string name="support_rules_section_recommend">คำแนะนำ (ไม่บังคับ)</string>
     <string name="support_rules_device_title">ระบุอุปกรณ์ที่ใช้งานแอป</string>
-    <string name="support_rules_device_desc">เวอร์ชัน Android ของอุปกรณ์ที่ฉาย Android Auto (เฮดยูนิตหรือหน้าจอของคุณ) รวมถึงยี่ห้อและรุ่นหากคุณทราบ</string>
+    <string name="support_rules_device_desc">รุ่นและเวอร์ชันซอฟต์แวร์ของสกู๊ตเตอร์ของคุณ รวมถึงยี่ห้อ รุ่น และเวอร์ชัน Android ของโทรศัพท์</string>
     <string name="support_rules_connection_title">ระบุวิธีที่คุณเชื่อมต่อ</string>
-    <string name="support_rules_connection_desc">สาย USB, อะแดปเตอร์ไร้สาย USB, Wi-Fi Direct, Wi-Fi (เซิร์ฟเวอร์เฮดยูนิต) หรือ Self Mode หากเป็นแบบไร้สาย ให้ระบุรุ่นอะแดปเตอร์หรือดองเกิลด้วย</string>
+    <string name="support_rules_connection_desc">Wi-Fi Direct, ฮอตสปอตของโทรศัพท์ (เซิร์ฟเวอร์เฮดยูนิต) หรือเครือข่าย Wi-Fi ที่ใช้ร่วมกัน</string>
     <string name="support_rules_appversion_title">ระบุรุ่นของแอป</string>
     <string name="support_rules_appversion_desc">รุ่นของ Open Headunit ซึ่งแสดงในหน้าเกี่ยวกับ</string>
     <string name="support_rules_logs_title">แนบไฟล์บันทึกทันทีหลังจากเกิดปัญหา</string>
@@ -1131,7 +1131,7 @@
     <string name="notification_service_running">Open Headunit กำลังทำงาน</string>
     <string name="boot_loop_paused_title">หยุดการเริ่มต้นไร้สายชั่วคราว</string>
     <string name="boot_loop_paused_generic">อุปกรณ์นี้รีสตาร์ทสามครั้งติดต่อกันหลังจาก Open Headunit เริ่มการทำงานแบบไร้สาย ดังนั้นจึงปิดระบบไร้สายไว้ในครั้งนี้ USB ยังคงใช้งานได้ เปิดแอปเพื่อเปิดใช้งานอีกครั้ง</string>
-    <string name="boot_loop_paused_native_wifi_direct">อุปกรณ์นี้รีสตาร์ทสามครั้งติดต่อกันหลังจาก Open Headunit เริ่มระบบไร้สาย จึงปิดระบบไร้สายไว้ในครั้งนี้ บนเฮดยูนิตบางรุ่น ชิป Wi-Fi จะทำให้ทั้งระบบล่มเมื่อโทรศัพท์เข้าร่วมเครือข่าย Wi-Fi Direct ลองเปลี่ยนโหมด Android Auto เป็นฮอตสปอตของเฮดยูนิต USB ยังคงใช้งานได้</string>
+    <string name="boot_loop_paused_native_wifi_direct">หน้าจอของสกู๊ตเตอร์รีสตาร์ทสามครั้งติดต่อกันหลังจาก OpenAuto เริ่มระบบไร้สาย จึงปิดระบบไร้สายไว้ในครั้งนี้ ในบางระบบ ชิป Wi-Fi จะทำให้ทั้งระบบล่มเมื่อโทรศัพท์เข้าร่วมเครือข่าย Wi-Fi Direct ลองใช้ฮอตสปอตของโทรศัพท์แทน</string>
     <string name="notification_projection_active">Android Auto กำลังฉายภาพ</string>
     <string name="shortcut_connect_title">เชื่อมต่อ</string>
     <string name="shortcut_connect_desc">เชื่อมต่ออัตโนมัติกับโทรศัพท์เครื่องล่าสุด</string>
@@ -1219,14 +1219,14 @@
     <string name="five_ghz_channel">ช่องสัญญาณ 5 GHz</string>
     <string name="five_ghz_channel_auto">อัตโนมัติ</string>
     <string name="five_ghz_channel_option">ช่องสัญญาณ %1$d (%2$d MHz)</string>
-    <string name="five_ghz_channel_hint">ช่องสัญญาณเป็นเพียงคำขอ ไม่ได้รับประกันว่าจะใช้ได้ อุปกรณ์หลายรุ่นสร้างเครือข่ายได้เฉพาะช่องที่ไดรเวอร์ Wi-Fi ของตัวเองเลือก และแอปจะทราบก็ต่อเมื่อลองแล้วเท่านั้น หากไม่มีช่องสัญญาณ 5 GHz ที่ใช้ได้และโทรศัพท์ยังมองไม่เห็นเครือข่าย ให้เปลี่ยนแถบความถี่ด้านบน</string>
+    <string name="five_ghz_channel_hint">ช่องสัญญาณเป็นเพียงคำขอ ไม่ได้รับประกันว่าจะใช้ได้ สกู๊ตเตอร์อาจสร้างเครือข่ายได้เฉพาะช่องที่ไดรเวอร์ Wi-Fi ของตัวเองเลือก และแอปจะทราบก็ต่อเมื่อลองแล้วเท่านั้น หากไม่มีช่องสัญญาณ 5 GHz ที่ใช้ได้และโทรศัพท์ยังมองไม่เห็นเครือข่าย ให้เปลี่ยนแถบความถี่ด้านบน</string>
     <string name="wifi_direct_stable_identity">รักษาเครือข่าย Wi-Fi Direct เดิม</string>
     <string name="wifi_direct_stable_identity_description">ใช้ชื่อเครือข่ายและรหัสผ่านเดิมทุกครั้ง เพื่อให้โทรศัพท์เชื่อมต่อกับเครือข่ายที่รู้จักอยู่แล้ว หากต้องการสร้างใหม่ ให้ใช้แถวด้านล่าง</string>
     <string name="wifi_direct_stable_identity_summary">ใช้ชื่อเครือข่ายและรหัสผ่านชุดเดิมซ้ำ เพื่อให้โทรศัพท์เข้าร่วมอีกครั้ง</string>
     <string name="wifi_direct_new_identity">สร้างข้อมูลเครือข่าย Wi-Fi Direct ใหม่</string>
-    <string name="wifi_direct_new_identity_help">ใน Android เวอร์ชันนี้ ระบบเป็นผู้เลือกชื่อและรหัสผ่าน Wi-Fi Direct การดำเนินการนี้ทำให้ระบบลืมกลุ่มที่บันทึกไว้ จึงเลือกชื่อและรหัสผ่านใหม่ จากนั้นโทรศัพท์จะตั้งค่าอุปกรณ์นี้ใหม่ผ่านบลูทูธเหมือนเฮดยูนิตเครื่องใหม่ ใช้เมื่อโทรศัพท์พยายามเชื่อมต่อเครือข่ายที่เข้าร่วมไม่ได้อีกต่อไปซ้ำๆ</string>
+    <string name="wifi_direct_new_identity_help">ใน Android เวอร์ชันนี้ ระบบเป็นผู้เลือกชื่อและรหัสผ่าน Wi-Fi Direct การดำเนินการนี้ทำให้ระบบลืมกลุ่มที่บันทึกไว้ จึงเลือกชื่อและรหัสผ่านใหม่ จากนั้นโทรศัพท์จะตั้งค่าสกู๊ตเตอร์ใหม่ผ่านบลูทูธเหมือนเป็นคันใหม่ ใช้เมื่อโทรศัพท์พยายามเชื่อมต่อเครือข่ายที่เข้าร่วมไม่ได้อีกต่อไปซ้ำๆ</string>
     <string name="wifi_direct_new_identity_none">เลือกในการเชื่อมต่อครั้งถัดไป</string>
-    <string name="wifi_direct_new_identity_confirm">ระบบจะเลือกชื่อและรหัสผ่านใหม่สำหรับกลุ่ม และใช้ตั้งแต่การเชื่อมต่อครั้งถัดไป ระบบจะตั้งค่าโทรศัพท์ผ่าน Bluetooth เหมือนเป็นเฮดยูนิตเครื่องใหม่ ใช้ตัวเลือกนี้หากโทรศัพท์ยังพยายามเชื่อมต่อเครือข่ายที่เข้าร่วมไม่ได้อีกแล้ว</string>
+    <string name="wifi_direct_new_identity_confirm">ระบบจะเลือกชื่อและรหัสผ่านใหม่สำหรับกลุ่ม และใช้ตั้งแต่การเชื่อมต่อครั้งถัดไป ระบบจะตั้งค่าโทรศัพท์ผ่าน Bluetooth เหมือนเป็นสกู๊ตเตอร์คันใหม่ ใช้ตัวเลือกนี้หากโทรศัพท์ยังพยายามเชื่อมต่อเครือข่ายที่เข้าร่วมไม่ได้อีกแล้ว</string>
     <string name="wifi_direct_new_identity_done">จะใช้ข้อมูลเครือข่ายใหม่ตั้งแต่การเชื่อมต่อครั้งถัดไป</string>
     <string name="wifi_direct_new_identity_applied">กำลังตั้งค่าข้อมูลเครือข่ายใหม่ โทรศัพท์จะได้รับคำขอให้เข้าร่วมในการเชื่อมต่อครั้งถัดไป</string>
     <string name="wifi_direct_stable_identity_description_legacy">ใน Android เวอร์ชันนี้ ระบบเป็นผู้เลือกชื่อ และแอปร้องขอชื่อเองไม่ได้ ควรเปิดตัวเลือกนี้ไว้ เพื่อให้โทรศัพท์เข้าร่วมเครือข่ายที่รู้จักอยู่แล้วได้ในกรณีที่ระบบเก็บไว้ และใช้แถวด้านล่างเพื่อสร้างใหม่</string>
@@ -1244,7 +1244,7 @@
     <string name="wifi_direct_group_identity_help">ชื่อและรหัสผ่าน Wi-Fi Direct ที่โทรศัพท์ได้รับเพื่อเข้าร่วมอุปกรณ์นี้ ให้แอปเลือกให้หรือกรอกเอง “สร้างใหม่ให้อัตโนมัติ”จะให้แอปเลือกคู่ใหม่ หากคุณเปลี่ยนรหัสผ่าน แอปจะเปลี่ยนชื่อด้วย เพราะโทรศัพท์เข้าร่วมเครือข่ายที่ชื่อเดิมแต่รหัสผ่านใหม่อีกครั้งไม่ได้</string>
     <string name="wifi_direct_group_identity_auto">เลือกโดยแอป แตะเพื่อตั้งค่าด้วยตนเอง</string>
     <string name="wifi_direct_group_identity_pick_new">สร้างใหม่ให้อัตโนมัติ</string>
-    <string name="wifi_direct_group_identity_message">ชื่อและรหัสผ่านที่โทรศัพท์ใช้เข้าร่วมเฮดยูนิตนี้ การเปลี่ยนรหัสผ่านจะเปลี่ยนชื่อด้วย เพราะโทรศัพท์เข้าร่วมเครือข่ายที่ชื่อเดิมแต่รหัสผ่านเปลี่ยนไม่ได้</string>
+    <string name="wifi_direct_group_identity_message">ชื่อและรหัสผ่านที่โทรศัพท์ใช้เข้าร่วมสกู๊ตเตอร์ การเปลี่ยนรหัสผ่านจะเปลี่ยนชื่อด้วย เพราะโทรศัพท์เข้าร่วมเครือข่ายที่ชื่อเดิมแต่รหัสผ่านเปลี่ยนไม่ได้</string>
     <string name="wifi_direct_group_identity_name_hint">ชื่อเครือข่าย</string>
     <string name="wifi_direct_group_identity_passphrase_hint">รหัสผ่าน 8 ถึง 63 ตัวอักษร</string>
     <string name="wifi_direct_group_identity_invalid_name">ใช้ชื่อนี้ไม่ได้ ให้ป้อนชื่อสั้นๆ เช่น MyCar หรือชื่อเต็มที่ขึ้นต้นด้วย DIRECT- ตามด้วยตัวอักษรหรือตัวเลขสองตัว ยาวไม่เกิน 32 อักขระ</string>
@@ -1279,13 +1279,13 @@
 
     <string name="kill_on_disconnect">ปิดแอปเมื่อยกเลิกการเชื่อมต่อ</string>
     <string name="kill_on_disconnect_description">ปิดแอปโดยอัตโนมัติเมื่อ Android Auto ยกเลิกการเชื่อมต่อ</string>
-    <string name="kill_on_disconnect_help">ปิดแอปเมื่อ Android Auto ตัดการเชื่อมต่อ เพื่อให้เครื่องกลับไปที่หน้าจอของตัวเอง เปิดใช้เมื่อต้องการให้เครื่องแสดงตัวเรียกใช้งานของตัวเองหลังการเดินทางทุกครั้ง ไม่มีผลขณะที่แอปนี้เป็นตัวเรียกใช้งานของรถ หากเปิด “เปิดใหม่เมื่อเชื่อมต่ออีกครั้ง” “เริ่มเมื่อเปิดเครื่อง” หรือ “เริ่มเมื่อเปิดหน้าจอ” อยู่ แอปจะเตือนก่อน เพราะตัวเลือกเหล่านั้นต้องการให้แอปเปิดอยู่</string>
+    <string name="kill_on_disconnect_help">ปิดแอปเมื่อ Android Auto ตัดการเชื่อมต่อ เพื่อให้สกู๊ตเตอร์กลับไปที่แดชบอร์ด เปิดใช้เมื่อต้องการให้แดชบอร์ดกลับมาหลังการขับขี่ทุกครั้ง หากเปิด “เปิดใหม่เมื่อเชื่อมต่ออีกครั้ง” “เริ่มเมื่อเปิดเครื่อง” หรือ “เริ่มเมื่อเปิดหน้าจอ” อยู่ แอปจะเตือนก่อน เพราะตัวเลือกเหล่านั้นต้องการให้แอปเปิดอยู่</string>
     <string name="raise_projection_during_call">อยู่ใน Android Auto ระหว่างการโทร</string>
-    <string name="raise_projection_during_call_description">เมื่อหน้าจอสายโทรเข้าบังAndroid Auto ฟีเจอร์นี้จะนำAndroid Autoกลับมาไว้ด้านหน้า ใช้ได้กับโทรศัพท์ในโหมดตนเอง (Self Mode) และกับเฮดยูนิตที่รับสายเอง บนเฮดยูนิต FYT และเฮดยูนิตอื่นบางรุ่น จะขอให้เครื่องไม่แสดงแถบสายโทรเข้าของตัวเอง อาจใช้ไม่ได้กับทุกเครื่องหรือทุกเวอร์ชันเฟิร์มแวร์</string>
+    <string name="raise_projection_during_call_description">เมื่อหน้าจอสายโทรเข้าบัง Android Auto ฟีเจอร์นี้จะนำ Android Auto กลับมาไว้ด้านหน้า ใช้ได้เมื่อสกู๊ตเตอร์รับสายเอง และจะขอให้สกู๊ตเตอร์ไม่แสดงแถบสายโทรเข้าของตัวเอง อาจใช้ไม่ได้กับสกู๊ตเตอร์ทุกคันหรือทุกเวอร์ชันซอฟต์แวร์</string>
     <string name="raise_projection_during_call_summary">นำ Android Auto กลับมาไว้เหนือหน้าจอสาย อาจใช้ไม่ได้กับทุกเครื่อง</string>
     <string name="keep_calls_on_phone">เก็บสายไว้ที่โทรศัพท์</string>
     <string name="keep_calls_on_phone_summary">สายโทรเข้ายังอยู่ที่โทรศัพท์ระหว่างใช้ Android Auto เสียงออกจากโทรศัพท์</string>
-    <string name="keep_calls_on_phone_description">ขณะที่ Android Auto ทำงาน สายจะอยู่ที่โทรศัพท์ ในบางยูนิต แอปจะขอให้ยูนิตปิดแฮนด์ฟรีของตัวเองสำหรับโทรศัพท์ ในยูนิตอื่น แอปจะถือการเชื่อมต่อแฮนด์ฟรีของโทรศัพท์ไว้ แอปโทรศัพท์บลูทูธของยูนิตนี้จึงใช้การเชื่อมต่อนั้นไม่ได้ สายจะดังและคุยที่โทรศัพท์ด้วยไมโครโฟนของโทรศัพท์ และหน้าจอสายของยูนิตจะไม่แสดง เสียงสายไม่ออกจากลำโพงรถ หลังจาก Android Auto สิ้นสุด ยูนิตนี้อาจรับสายไม่ได้จนกว่าโทรศัพท์จะเชื่อมต่อกับยูนิตอีกครั้ง ใช้ตัวเลือกนี้เมื่อเสียงสายผ่านยูนิตนี้ไม่ดี หรือหน้าจอสายของยูนิตบัง Android Auto เท่านั้น</string>
+    <string name="keep_calls_on_phone_description">ขณะที่ Android Auto ทำงาน สายจะอยู่ที่โทรศัพท์ OpenAuto จะถือการเชื่อมต่อแฮนด์ฟรีของโทรศัพท์ไว้ แอปโทรศัพท์บลูทูธของสกู๊ตเตอร์จึงใช้การเชื่อมต่อนั้นไม่ได้ สายจะดังและคุยที่โทรศัพท์ด้วยไมโครโฟนของโทรศัพท์ และหน้าจอสายของสกู๊ตเตอร์จะไม่แสดง เสียงสายไม่ออกจากลำโพงของสกู๊ตเตอร์ หลังจาก Android Auto สิ้นสุด สกู๊ตเตอร์อาจรับสายไม่ได้จนกว่าโทรศัพท์จะเชื่อมต่อกับสกู๊ตเตอร์อีกครั้ง ใช้ตัวเลือกนี้เมื่อเสียงสายผ่านสกู๊ตเตอร์ไม่ดี หรือหน้าจอสายของสกู๊ตเตอร์บัง Android Auto เท่านั้น</string>
     <string name="show_over_lock_screen">แสดงบนหน้าจอล็อก</string>
     <string name="show_over_lock_screen_summary">แผนที่และเส้นทางยังแสดงอยู่ขณะล็อก การแตะและปุ่มจะไม่ทำงาน</string>
     <string name="show_over_lock_screen_help">แสดงภาพ Android Auto บนหน้าจอล็อก เพื่อให้อ่านแผนที่และเส้นทางได้โดยไม่ต้องปลดล็อก ขณะที่อุปกรณ์นี้ล็อกอยู่ จะไม่มีสิ่งใดถูกส่งไปยังโทรศัพท์ การแตะ ปุ่ม ตัวควบคุมแบบหมุน และปุ่มเสียงจะถูกระงับไว้ และแผนที่จะถูกนำขึ้นมาด้านหน้า ข้อยกเว้นเดียวคือ “ท่าทางสัมผัสขณะล็อก” ซึ่งส่งปุ่มสื่อสำหรับเปลี่ยนเพลงและการเล่นได้ กดย้อนกลับเพื่อปลดล็อกด้วย PIN รูปแบบ หรือรหัสผ่าน หลังจากนั้นทุกอย่างจะทำงานตามปกติ เพลง การโทร และผู้ช่วยเสียงบนตัวโทรศัพท์เองจะไม่ได้รับผลกระทบ</string>
@@ -1300,7 +1300,7 @@
     <string name="relock_idle_summary">ล็อกอุปกรณ์นี้หลังจากไม่ได้ใช้งานระยะหนึ่ง มุมมองขณะล็อกยังคงแสดงอยู่</string>
     <string name="relock_idle_help">อุปกรณ์ที่ปลดล็อกแล้วจะเปิดค้างอยู่ตราบเท่าที่หน้าจอยังเปิดอยู่ และหน้าจอฉายภาพจะทำให้หน้าจอเปิดค้างไว้ เมื่อตั้งเวลาไว้ที่นี่ อุปกรณ์จะล็อกตัวเองเมื่อไม่มีการแตะหน้าจอฉายภาพและไม่มีการกดปุ่มตามเวลาที่กำหนด หน้าจอจะมืดลงครู่หนึ่ง แล้วแสดงมุมมองขณะล็อกอีกครั้ง ฟีเจอร์นี้ต้องใช้สิทธิ์ปิดหน้าจอ และนับเวลาเฉพาะเมื่อหน้าจอฉายภาพอยู่ด้านหน้าเท่านั้น</string>
     <string name="kill_on_disconnect_warning_title">คำเตือน</string>
-    <string name="kill_on_disconnect_warning">การตั้งค่าการเชื่อมต่อใหม่ต่อไปนี้ขัดแย้งกับการปิดแอปเมื่อยกเลิกการเชื่อมต่อ:\n\n%1$s\n\nการตั้งค่าการเชื่อมต่อครั้งแรก (เชื่อมต่ออัตโนมัติ, เริ่มอัตโนมัติ) ยังใช้งานได้เมื่อเฮดยูนิตเปิดขึ้น แต่หลังจากยกเลิกการเชื่อมต่อครั้งแรก แอปจะปิดทันทีแทนที่จะพยายามเชื่อมต่อใหม่\n\nหมายเหตุ: เฮดยูนิตหลังการขายบางรุ่นไม่เคยปิดเครื่องจริง แต่เข้าสู่โหมดไฮเบอร์เนตแทน คล้ายโทรศัพท์ที่ล็อกหน้าจอแต่ไม่เคยดับเครื่อง เมื่อเปิดใช้ตัวเลือกนี้ แอปจะปิดหลังยกเลิกการเชื่อมต่อครั้งแรก และอาจไม่เปิดเองในรอบสตาร์ทเครื่องถัดไป\n\nต้องการปิดการตั้งค่าการเชื่อมต่อใหม่ที่ระบุไว้ข้างต้นหรือไม่?</string>
+    <string name="kill_on_disconnect_warning">การตั้งค่าการเชื่อมต่อใหม่ต่อไปนี้ขัดแย้งกับการปิดแอปเมื่อยกเลิกการเชื่อมต่อ:\n\n%1$s\n\nการตั้งค่าการเชื่อมต่อครั้งแรก (เชื่อมต่ออัตโนมัติ, เริ่มอัตโนมัติ) ยังใช้งานได้เมื่อสกู๊ตเตอร์เปิดขึ้น แต่หลังจากยกเลิกการเชื่อมต่อครั้งแรก แอปจะปิดทันทีแทนที่จะพยายามเชื่อมต่อใหม่\n\nหมายเหตุ: หน้าจอของสกู๊ตเตอร์อาจไม่เคยปิดสนิท แต่เข้าสู่โหมดพักแทน คล้ายโทรศัพท์ที่ล็อกหน้าจอแต่ไม่เคยดับเครื่อง เมื่อเปิดใช้ตัวเลือกนี้ แอปจะปิดหลังยกเลิกการเชื่อมต่อครั้งแรก และอาจไม่เปิดเองในครั้งถัดไปที่คุณเปิดสกู๊ตเตอร์\n\nต้องการปิดการตั้งค่าการเชื่อมต่อใหม่ที่ระบุไว้ข้างต้นหรือไม่?</string>
     <string name="kill_on_disconnect_disable_and_enable">ปิดตัวเลือกที่ขัดแย้งและเปิดใช้งาน</string>
     <string name="kill_on_disconnect_enable_anyway">เปิดใช้งานอยู่ดี</string>
     <string name="kill_on_disconnect_conflicts_disabled">การตั้งค่าที่ขัดแย้งกันถูกปิดใช้งานแล้ว</string>
@@ -1370,10 +1370,10 @@
     <string name="automation_connect_not_a_phone">อุปกรณ์ที่จับคู่ไว้นี้ไม่ใช่โทรศัพท์</string>
     <string name="automation_connect_not_paired">ที่อยู่บลูทูธนี้ยังไม่ได้จับคู่</string>
     <string name="automation_connect_live_session">มีโทรศัพท์เครื่องอื่นเชื่อมต่ออยู่แล้ว</string>
-    <string name="native_aa_poke_not_running">บลูทูธไร้สายไม่ได้ทำงานบนเฮดยูนิตนี้ ตรวจสอบการตั้งค่า</string>
+    <string name="native_aa_poke_not_running">บลูทูธไร้สายไม่ได้ทำงานบนสกู๊ตเตอร์ ตรวจสอบการตั้งค่า</string>
     <string name="not_supported_nativeaa">Native Wireless อาจไม่รองรับ</string>
-    <string name="not_supported_nativeaa_desc">อุปกรณ์ของคุณอาจไม่รองรับคุณสมบัติบลูทูธหรือ Wi-Fi ที่ Native Wireless ต้องใช้ คุณยังลองใช้ได้ แต่หากไม่สำเร็จ ให้ใช้โหมด \"Wireless Helper\" หรือ \"Auto (Headunit Server)\" แทน</string>
-    <string name="external_bt_nativeaa">Native Wireless ไม่สามารถทำงานบนเฮดยูนิตนี้ได้</string>
+    <string name="not_supported_nativeaa_desc">สกู๊ตเตอร์อาจไม่รองรับคุณสมบัติบลูทูธหรือ Wi-Fi ที่ Native Wireless ต้องใช้ คุณยังลองใช้ได้ แต่หากไม่สำเร็จ ให้ใช้โหมด \"Wireless Helper\" หรือ \"Auto (Headunit Server)\" แทน</string>
+    <string name="external_bt_nativeaa">Native Wireless ไม่สามารถทำงานบนสกู๊ตเตอร์คันนี้ได้</string>
     <string name="external_bt_nativeaa_desc">โทรศัพท์ของคุณจับคู่กับโมดูลบลูทูธของยูนิตนี้เอง (%1$s) ไม่ใช่กับบลูทูธที่ Android เปิดให้แอปใช้ จึงไม่มีทางส่งแฮนด์เชคไร้สายไปถึงโมดูลได้\n\nแอปนี้เข้าถึงโมดูลนั้นได้ผ่านบริการ ZJ/ZLink เท่านั้น แต่ยูนิตนี้ไม่ได้เปิดบริการนี้ไว้ ให้ใช้ USB หรือโหมด Wi-Fi แทน</string>
     <string name="external_bt_module_nativeaa">Native Wireless ผ่านโมดูล ZJ/ZLink</string>
     <string name="external_bt_module_nativeaa_desc">โทรศัพท์ของคุณจะจับคู่กับโมดูลบลูทูธของเครื่องนี้เอง (%1$s) ไม่ใช่บลูทูธที่ Android ให้กับแอป ดังนั้นแฮนด์เชกจะถูกส่งผ่านบริการ ZJ/ZLink ของโมดูล\n\nเป็นคุณสมบัติทดลอง และบริการนี้เป็นช่องทางเดียวในการเชื่อมต่อ หากโทรศัพท์ของคุณไม่เคยเริ่ม Android Auto ให้ใช้ USB หรือโหมด WiFi</string>
@@ -1520,7 +1520,7 @@
     <string name="connection_issue_banner_video_link_too_slow">ลิงก์ Wi-Fi ช้าเกินไปสำหรับวิดีโอ แอปจึงขอ 720p ที่ 30 FPS สูงสุดจากโทรศัพท์ แตะเพื่อตั้งความละเอียดที่ต่ำลงเอง เครือข่าย 5 GHz ก็ช่วยได้เช่นกัน</string>
     <string name="connection_issue_banner_five_ghz_channel_refused">ยูนิตนี้ไม่ใช้ช่องสัญญาณ 5 GHz ที่คุณเลือก และไปเลือกช่องที่โทรศัพท์บางรุ่นมองไม่เห็น แตะเพื่อเปลี่ยน Wi-Fi Direct เป็น 2.4 GHz ซึ่งใช้ได้กับทุกรุ่น</string>
     <string name="connection_issue_banner_headunit_server_deaf">เซิร์ฟเวอร์เฮดยูนิตของ Android Auto บนโทรศัพท์ของคุณหยุดตอบสนอง ให้หยุดแล้วเริ่มใหม่ในการตั้งค่านักพัฒนาซอฟต์แวร์ของ Android Auto บนโทรศัพท์</string>
-    <string name="connection_issue_banner_aa_projection_role">Android Auto บนอุปกรณ์นี้ไม่มีบทบาทการแสดงผลบนรถยนต์ที่ Android 13 ขึ้นไปต้องใช้ จึงหยุดทำงานเมื่อโหมดตนเองเชื่อมต่อ โหมดตนเองใช้ได้เฉพาะเมื่อ Android Auto เป็นแอประบบที่มีบทบาทนี้</string>
+    <string name="connection_issue_banner_aa_projection_role">Android Auto บนอุปกรณ์นี้ไม่มีบทบาทการแสดงผลที่ Android 13 ขึ้นไปต้องใช้ จึงหยุดทำงานเมื่อโหมดตนเองเชื่อมต่อ โหมดตนเองใช้ได้เฉพาะเมื่อ Android Auto เป็นแอประบบที่มีบทบาทนี้</string>
     <string name="connection_issue_banner_stale_endpoint">โทรศัพท์ของคุณกำลังใช้ที่อยู่เครือข่ายเก่าของยูนิตนี้ หากเชื่อมต่อไม่ได้ ให้ลบยูนิตนี้ออกใน Android Auto บนโทรศัพท์ แล้วเชื่อมต่อใหม่</string>
     <string name="connection_issue_banner_hands_free_held">มีอุปกรณ์อื่นใช้การเชื่อมต่อแฮนด์ฟรีของยูนิตนี้อยู่ ซึ่ง Android Auto ต้องใช้ ให้ยกเลิกการเชื่อมต่ออุปกรณ์นั้น แล้วยูนิตนี้จะลองอีกครั้ง</string>
     <string name="connection_issue_banner_hands_free_record_refused">บลูทูธของยูนิตนี้ปฏิเสธการตั้งค่าแฮนด์ฟรีที่ Android Auto ต้องใช้ ระบบไร้สายจึงอาจไม่เริ่มทำงาน หากใช้สายเคเบิลหรือโหมดไร้สายอื่นจะไม่ต้องใช้การตั้งค่านี้</string>
@@ -1580,7 +1580,7 @@
     <string name="native_aa_setup_qr_no_credentials">ยังไม่ทราบชื่อเครือข่ายหรือรหัสผ่านของยูนิตนี้ ให้เปิดฮอตสปอต หรือป้อนด้วยตนเองด้านบน</string>
     <string name="native_aa_setup_qr_no_bssid">ไม่สามารถอ่านที่อยู่ Wi-Fi (BSSID) ของยูนิตนี้ได้ Android Auto จะปฏิเสธเครือข่ายที่ระบุเจาะจงเป็นเครือข่ายเดียวไม่ได้</string>
     <string name="native_aa_setup_qr_no_address">ยังไม่ทราบที่อยู่ของยูนิตนี้บนเครือข่ายนั้น</string>
-    <string name="native_aa_setup_qr_no_bluetooth">ไม่สามารถอ่านที่อยู่บลูทูธของยูนิตนี้ได้ และโทรศัพท์ต้องใช้ที่อยู่นี้เพื่อจดจำเฮดยูนิตเครื่องนี้ในภายหลัง ให้ป้อนที่อยู่ในส่วนการเชื่อมต่อไร้สาย โทรศัพท์ที่จับคู่แล้วจะแสดงที่อยู่นี้ใต้ไอคอนรูปเฟืองข้างอุปกรณ์นี้</string>
+    <string name="native_aa_setup_qr_no_bluetooth">ไม่สามารถอ่านที่อยู่บลูทูธของสกู๊ตเตอร์ได้ และโทรศัพท์ต้องใช้ที่อยู่นี้เพื่อจดจำสกู๊ตเตอร์ในภายหลัง ให้ป้อนที่อยู่ในส่วนการเชื่อมต่อไร้สาย โทรศัพท์ที่จับคู่แล้วจะแสดงที่อยู่นี้ใต้ไอคอนรูปเฟืองข้างอุปกรณ์นี้</string>
     <string name="native_aa_setup_qr_dongle">ชื่อบลูทูธของยูนิตนี้ดูเหมือนดองเกิลไร้สาย ซึ่งโทรศัพท์จะถือเป็นอุปกรณ์คนละประเภท เปลี่ยนชื่อบลูทูธของยูนิตนี้ แล้วลองอีกครั้ง</string>
 
     <!-- QR Code Generator -->
@@ -1740,13 +1740,13 @@
     <string name="native_driver_selection_timeout">นับถอยหลังเชื่อมต่ออัตโนมัติ</string>
     <string name="native_driver_selection_timeout_help">ในโหมดอัตโนมัติ เมื่อรายการโทรศัพท์หลักเปิดขึ้น จะนับถอยหลังแล้วเชื่อมต่อกับโทรศัพท์ที่น่าจะใช่ที่สุด ตัวเลือกนี้กำหนดเวลานับถอยหลัง ตั้งแต่ 3 ถึง 30 วินาที แตะโทรศัพท์ก่อนหมดเวลาเพื่อเลือกเอง โหมดถามเสมอไม่มีการนับถอยหลัง</string>
     <string name="switch_driver">สลับโทรศัพท์</string>
-    <string name="driver_device_connected">อยู่ในรถ / เชื่อมต่อแล้ว</string>
+    <string name="driver_device_connected">อยู่บนสกู๊ตเตอร์ / เชื่อมต่อแล้ว</string>
     <string name="driver_device_paired">จับคู่แล้ว</string>
     <string name="driver_device_disconnected">ถูกตัดการเชื่อมต่อ จะปลุกให้ทำงาน</string>
     <string name="driver_device_preferred">ต้องการ</string>
     <string name="driver_device_last_used">เชื่อมต่อล่าสุด</string>
     <string name="driver_selection_auto_in">เชื่อมต่ออัตโนมัติกับ %2$s ในอีก %1$d วินาที...</string>
-    <string name="driver_selection_dialog_title">เลือกโทรศัพท์คนขับ</string>
+    <string name="driver_selection_dialog_title">เลือกโทรศัพท์ของผู้ขี่</string>
     <string name="connecting_driver">กำลังเริ่ม Android Auto ด้วย %s</string>
     <string name="connecting_driver_carplay">กำลังเริ่ม CarPlay ด้วย %s</string>
     <string name="connecting_driver_disconnected">%s ถูกตัดการเชื่อมต่อ กำลังปลุก...</string>
@@ -1943,14 +1943,14 @@
     <!-- Wi-Fi restart, Shizuku scan control and head unit Bluetooth -->
     <string name="hct_aa_wake_not_sent">สถานะการเชื่อมต่อเปลี่ยนไป จึงไม่ได้เริ่มเชื่อมต่อโทรศัพท์ใหม่ ลองอีกครั้งหลังการเชื่อมต่อปัจจุบันเสร็จสิ้น</string>
     <string name="hct_aa_selection_pending">การเชื่อมต่อโทรศัพท์ครั้งก่อนยังประมวลผลอยู่ การเลือกนี้ยังไม่ได้แทนที่การเชื่อมต่อนั้น</string>
-    <string name="hct_aa_wake_unconfirmed">เฮดยูนิตยังเชื่อมต่อ Android Auto ไม่เสร็จ เลือกโทรศัพท์อีกครั้งเพื่อลองใหม่ หรือเชื่อมต่อใหม่จากการตั้งค่า Bluetooth ของโทรศัพท์ Open Headunit ยังรอ Android Auto อยู่</string>
-    <string name="hct_aa_no_paired_phone">ไม่พบโทรศัพท์ที่บันทึกไว้ในรายการ Bluetooth ของเฮดยูนิต จับคู่โทรศัพท์ด้วยแอป Bluetooth ของเฮดยูนิต แล้วเลือกที่นี่</string>
-    <string name="hct_aa_waiting_existing_bluetooth">Bluetooth เชื่อมต่ออยู่แล้ว กำลังรอให้เฮดยูนิตเปิด Android Auto และจะไม่รีสตาร์ทการเชื่อมต่อที่มีอยู่</string>
+    <string name="hct_aa_wake_unconfirmed">สกู๊ตเตอร์ยังเชื่อมต่อ Android Auto ไม่เสร็จ เลือกโทรศัพท์อีกครั้งเพื่อลองใหม่ หรือเชื่อมต่อใหม่จากการตั้งค่า Bluetooth ของโทรศัพท์ OpenAuto ยังรอ Android Auto อยู่</string>
+    <string name="hct_aa_no_paired_phone">ไม่พบโทรศัพท์ที่บันทึกไว้ในรายการ Bluetooth ของสกู๊ตเตอร์ จับคู่โทรศัพท์ในการตั้งค่า Bluetooth ของสกู๊ตเตอร์ แล้วเลือกที่นี่</string>
+    <string name="hct_aa_waiting_existing_bluetooth">Bluetooth เชื่อมต่ออยู่แล้ว กำลังรอให้สกู๊ตเตอร์เปิด Android Auto และจะไม่รีสตาร์ทการเชื่อมต่อที่มีอยู่</string>
     <string name="hct_aa_bluetooth_busy">Bluetooth ไม่ว่าง Android Auto จะไม่รีสตาร์ทสายหรือการเชื่อมต่อที่กำลังใช้งาน</string>
-    <string name="hct_aa_handoff_unavailable">เฮดยูนิตไม่ได้ให้การเชื่อมต่อ Android Auto Open Headunit จึงหยุดการลองครั้งนี้</string>
-    <string name="bt_manufacturer_devices_title">อุปกรณ์ที่จับคู่ผ่านเฮดยูนิต</string>
-    <string name="bt_manufacturer_devices_message">เฮดยูนิตบันทึกอุปกรณ์เหล่านี้ไว้ในรายการ Bluetooth ของตัวเอง:\n\n%1$s\n\nAndroid ไม่แสดงอุปกรณ์เหล่านี้ว่าจับคู่แล้ว จึงเลือกที่นี่สำหรับทริกเกอร์ Bluetooth ของ Android หรือการปลุกโทรศัพท์ไม่ได้ รายการที่บันทึกนี้ไม่ได้บอกว่าอุปกรณ์เชื่อมต่ออยู่หรือไม่ หรือมีการเชื่อมต่อ Android Auto ให้ใช้หรือไม่</string>
-    <string name="bt_manufacturer_devices_android_unavailable">เฮดยูนิตบันทึกอุปกรณ์เหล่านี้ไว้ในรายการ Bluetooth ของตัวเอง:\n\n%1$s\n\nขณะนี้ใช้รายการ Bluetooth ของ Android ไม่ได้ รายการที่บันทึกนี้อย่างเดียวใช้กับทริกเกอร์ Bluetooth ของ Android หรือการปลุกโทรศัพท์ไม่ได้ และไม่ได้บอกว่าอุปกรณ์เชื่อมต่ออยู่หรือไม่ หรือมีการเชื่อมต่อ Android Auto ให้ใช้หรือไม่</string>
+    <string name="hct_aa_handoff_unavailable">สกู๊ตเตอร์ไม่ได้ให้การเชื่อมต่อ Android Auto OpenAuto จึงหยุดการลองครั้งนี้</string>
+    <string name="bt_manufacturer_devices_title">อุปกรณ์ที่จับคู่ผ่านสกู๊ตเตอร์</string>
+    <string name="bt_manufacturer_devices_message">สกู๊ตเตอร์บันทึกอุปกรณ์เหล่านี้ไว้ในรายการ Bluetooth ของตัวเอง:\n\n%1$s\n\nAndroid ไม่แสดงอุปกรณ์เหล่านี้ว่าจับคู่แล้ว จึงเลือกที่นี่สำหรับทริกเกอร์ Bluetooth ของ Android หรือการปลุกโทรศัพท์ไม่ได้ รายการที่บันทึกนี้ไม่ได้บอกว่าอุปกรณ์เชื่อมต่ออยู่หรือไม่ หรือมีการเชื่อมต่อ Android Auto ให้ใช้หรือไม่</string>
+    <string name="bt_manufacturer_devices_android_unavailable">สกู๊ตเตอร์บันทึกอุปกรณ์เหล่านี้ไว้ในรายการ Bluetooth ของตัวเอง:\n\n%1$s\n\nขณะนี้ใช้รายการ Bluetooth ของ Android ไม่ได้ รายการที่บันทึกนี้อย่างเดียวใช้กับทริกเกอร์ Bluetooth ของ Android หรือการปลุกโทรศัพท์ไม่ได้ และไม่ได้บอกว่าอุปกรณ์เชื่อมต่ออยู่หรือไม่ หรือมีการเชื่อมต่อ Android Auto ให้ใช้หรือไม่</string>
     <string name="connection_issue_banner_wifi_direct_stuck">Wi-Fi Direct ในยูนิตนี้ค้างอยู่ และต้องรีสตาร์ท Wi-Fi เท่านั้นจึงจะหลุดจากอาการค้าง แตะเพื่อรีสตาร์ท Wi-Fi</string>
     <string name="wifi_restart_running">กำลังรีสตาร์ท Wi-Fi…</string>
     <string name="wifi_restart_failed">รีสตาร์ท Wi-Fi ไม่ได้ ปิดแล้วเปิดใหม่ที่นี่</string>

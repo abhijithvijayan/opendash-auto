@@ -6,7 +6,7 @@
         <item>وقت يدوي</item>
         <item>مستشعر الضوء</item>
         <item>سطوع الشاشة</item>
-        <item>إشارة مصابيح السيارة (ILL+)</item>
+        <item>إشارة المصابيح الأمامية (ILL+)</item>
         <item>الموقع (حسب المنطقة)</item>
         <item>تلقائي (النظام)</item>
         <item>System theme signal</item>
@@ -20,7 +20,7 @@
         <item>وقت يدوي</item>
         <item>مستشعر الضوء</item>
         <item>سطوع الشاشة</item>
-        <item>إشارة مصابيح السيارة (ILL+)</item>
+        <item>إشارة المصابيح الأمامية (ILL+)</item>
         <item>الموقع (حسب المنطقة)</item>
         <item>System theme signal</item>
 </string-array>

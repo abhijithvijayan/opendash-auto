@@ -6,7 +6,7 @@
         <item>Theo giờ thủ công</item>
         <item>Cảm biến ánh sáng</item>
         <item>Độ sáng màn hình</item>
-        <item>Tín hiệu đèn xe (ILL+)</item>
+        <item>Tín hiệu đèn pha (ILL+)</item>
         <item>Vị trí (theo khu vực)</item>
         <item>Tự động (Theo hệ thống)</item>
         <item>System theme signal</item>
@@ -21,7 +21,7 @@
         <item>Theo giờ thủ công</item>
         <item>Cảm biến ánh sáng</item>
         <item>Độ sáng màn hình</item>
-        <item>Tín hiệu đèn xe (ILL+)</item>
+        <item>Tín hiệu đèn pha (ILL+)</item>
         <item>Vị trí (theo khu vực)</item>
         <item>System theme signal</item>
     </string-array>

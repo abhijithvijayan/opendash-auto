@@ -92,7 +92,7 @@
     <string name="night_overlay_speed_value">%1$d km/h</string>
     <string name="night_mode">Modalità scura (Android Auto)</string>
     <string name="night_mode_carplay">Modalità scura (CarPlay)</string>
-    <string name="night_mode_help">Sceglie quando Android Auto mostra l\'aspetto scuro. L\'app comunica al telefono giorno o notte e il telefono cambia le sue schermate. Auto segue alba e tramonto. Segnale fari auto legge il segnale ILL+ sulle unità che lo forniscono. Le altre modalità funzionano come nell\'impostazione dell\'app qui sopra.</string>
+    <string name="night_mode_help">Sceglie quando Android Auto mostra l\'aspetto scuro. L\'app comunica al telefono giorno o notte e il telefono cambia le sue schermate. Auto segue alba e tramonto. Segnale fari legge il segnale ILL+ dove lo scooter lo fornisce. Le altre modalità funzionano come nell\'impostazione dell\'app qui sopra.</string>
     <string name="night_mode_threshold">Soglia modalità notte</string>
     <string name="enter_threshold_value">Inserisci valore soglia</string>
     <string name="threshold_lux_desc">Valore Lux (0–10000). Al di sotto = Notte.</string>
@@ -162,11 +162,11 @@
     <string name="reconnection_required_title">Riconnessione richiesta</string>
     <string name="reconnection_required_message">Il dispositivo è in stato di attesa. Scollega e ricollega il cavo USB per avviare di nuovo Android Auto.</string>
 
-    <string name="bluetooth_address_s">Indirizzo Bluetooth dell\'unità</string>
-    <string name="bluetooth_address_summary">L\'indirizzo con cui il telefono riconosce questa unità.</string>
-    <string name="bluetooth_address_help">L\'indirizzo Bluetooth di questa unità. Il telefono lo usa per riconoscerla, in ogni modalità di connessione. Lo trovi in Impostazioni, Informazioni, Stato, oppure sul telefono associato sotto l\'ingranaggio accanto a questo dispositivo. Lascia vuoto per rilevarlo automaticamente. L\'opzione «Mantieni attivo l\'audio multimediale del telefono via USB» impedisce ad Android Auto di disattivare l\'audio multimediale Bluetooth del telefono in una sessione USB. Le chiamate possono restare sul telefono.</string>
+    <string name="bluetooth_address_s">Indirizzo Bluetooth dello scooter</string>
+    <string name="bluetooth_address_summary">L\'indirizzo con cui il telefono riconosce questo scooter.</string>
+    <string name="bluetooth_address_help">L\'indirizzo Bluetooth dello scooter. Il telefono lo usa per riconoscere lo scooter, in ogni modalità di connessione. Lo trovi in Impostazioni, Informazioni, Stato, oppure sul telefono associato sotto l\'ingranaggio accanto a questo dispositivo. Lascia vuoto per rilevarlo automaticamente.</string>
     <string name="enter_bluetooth_mac">Inserisci MAC Bluetooth</string>
-    <string name="bluetooth_address_message">L\'indirizzo di questa unità, quello con cui il telefono la riconosce. Lo trovi in Impostazioni, Informazioni, Stato, oppure sul telefono associato sotto l\'ingranaggio accanto a questo dispositivo. Lascia vuoto per rilevarlo automaticamente.</string>
+    <string name="bluetooth_address_message">L\'indirizzo dello scooter, quello con cui il telefono lo riconosce. Lo trovi in Impostazioni, Informazioni, Stato, oppure sul telefono associato sotto l\'ingranaggio accanto a questo dispositivo. Lascia vuoto per rilevarlo automaticamente.</string>
     <string name="invalid_bluetooth_address">Questo non è un indirizzo Bluetooth. Inserisci sei coppie di cifre esadecimali, come 0C:32:3A:2D:5D:4A.</string>
     <string name="reset">Ripristina</string>
     <string name="gps_for_navigation">Usa il GPS di questa unità in Android Auto</string>
@@ -297,7 +297,7 @@
     <string name="log_source_applog_file">Direttamente su file</string>
     <string name="log_source_help">Logcat registra le righe dell\'app insieme a quelle del sistema. È utile soprattutto per una segnalazione di bug. Direttamente su file registra solo le righe dell\'app, per i dispositivi in cui Logcat non registra nulla. L\'app passa da sola a Direttamente su file quando Logcat non registra nulla.</string>
     <string name="log_location">Posizione dei log</string>
-    <string name="log_location_help">Sceglie la cartella dei file di log. Predefinita li tiene nell\'archivio dell\'app. Cartella Download li mette in una cartella OpenHeadunitLogs dentro Download. Da Android 10 è la cartella Download nell\'archivio dell\'app. L\'app può chiedere prima il permesso di archiviazione. L\'app tiene al massimo 10 file di log.</string>
+    <string name="log_location_help">Sceglie la cartella dei file di log. Predefinita li tiene nell\'archivio dell\'app. Cartella Download li mette in una cartella OpenAutoLogs dentro Download. Da Android 10 è la cartella Download nell\'archivio dell\'app. L\'app può chiedere prima il permesso di archiviazione. L\'app tiene al massimo 10 file di log.</string>
     <string name="log_location_default">Predefinita (memoria dell\'app)</string>
     <string name="log_location_downloads">Cartella Download</string>
     <string name="start_log_capture">Avvia acquisizione log</string>
@@ -694,9 +694,9 @@
 
     <string name="kill_on_disconnect">Chiudi l\'app alla disconnessione</string>
     <string name="kill_on_disconnect_description">Chiude automaticamente l\'app quando Android Auto si disconnette.</string>
-    <string name="kill_on_disconnect_help">Chiude l\'app quando Android Auto si disconnette, così il dispositivo torna alle sue schermate. Attivalo se il dispositivo deve mostrare il proprio launcher dopo ogni viaggio. Non fa nulla finché questa app è il launcher dell\'auto. Se Riapri alla riconnessione, Avvia all\'accensione o Avvia all\'accensione dello schermo è attivo, l\'app ti avvisa prima, perché queste opzioni richiedono l\'app aperta.</string>
+    <string name="kill_on_disconnect_help">Chiude l\'app quando Android Auto si disconnette, così lo scooter torna al cruscotto. Attivalo se il cruscotto deve tornare dopo ogni corsa. Se Riapri alla riconnessione, Avvia all\'accensione o Avvia all\'accensione dello schermo è attivo, l\'app ti avvisa prima, perché queste opzioni richiedono l\'app aperta.</string>
     <string name="kill_on_disconnect_warning_title">Attenzione</string>
-    <string name="kill_on_disconnect_warning">Le seguenti impostazioni di riconnessione sono in conflitto con la chiusura dell\'app alla disconnessione:\n\n%1$s\n\nLe impostazioni di connessione iniziale (connessione automatica, avvio automatico) funzioneranno comunque all\'accensione dell\'unità. Tuttavia, dopo la prima disconnessione l\'app si chiuderà subito invece di tentare la riconnessione.\n\nNota: alcune unità aftermarket non si spengono mai del tutto, ma vanno in ibernazione, come un telefono che blocca lo schermo senza spegnersi. Con questa opzione attiva, l\'app si chiuderà dopo la prima disconnessione e potrebbe non riaprirsi automaticamente al successivo ciclo di accensione.\n\nVuoi disattivare le impostazioni di riconnessione elencate sopra?</string>
+    <string name="kill_on_disconnect_warning">Le seguenti impostazioni di riconnessione sono in conflitto con la chiusura dell\'app alla disconnessione:\n\n%1$s\n\nLe impostazioni di connessione iniziale (connessione automatica, avvio automatico) funzioneranno comunque all\'accensione dello scooter. Tuttavia, dopo la prima disconnessione l\'app si chiuderà subito invece di tentare la riconnessione.\n\nNota: lo schermo dello scooter potrebbe non spegnersi mai del tutto, ma andare in sospensione, come un telefono che blocca lo schermo senza spegnersi. Con questa opzione attiva, l\'app si chiuderà dopo la prima disconnessione e potrebbe non riaprirsi automaticamente la prossima volta che accendi lo scooter.\n\nVuoi disattivare le impostazioni di riconnessione elencate sopra?</string>
     <string name="kill_on_disconnect_disable_and_enable">Disattiva e attiva</string>
     <string name="kill_on_disconnect_enable_anyway">Attiva comunque</string>
     <string name="kill_on_disconnect_conflicts_disabled">Le impostazioni in conflitto sono state disattivate</string>
@@ -763,9 +763,9 @@
     <string name="automation_connect_not_a_phone">Il dispositivo accoppiato non è un telefono.</string>
     <string name="automation_connect_not_paired">Questo indirizzo Bluetooth non è accoppiato.</string>
     <string name="automation_connect_live_session">Un altro telefono è già connesso.</string>
-    <string name="native_aa_poke_not_running">Il Bluetooth wireless non è attivo su questa unità. Controlla le impostazioni.</string>
+    <string name="native_aa_poke_not_running">Il Bluetooth wireless non è attivo sullo scooter. Controlla le impostazioni.</string>
     <string name="not_supported_nativeaa">Native Wireless potrebbe non essere supportato</string>
-    <string name="not_supported_nativeaa_desc">Il tuo dispositivo potrebbe non supportare le funzioni Bluetooth o Wi-Fi necessarie per Native Wireless. Puoi provare comunque, ma se fallisce, utilizza la modalità \"Wireless Helper\" o \"Auto (Headunit Server)\".</string>
+    <string name="not_supported_nativeaa_desc">Lo scooter potrebbe non supportare le funzioni Bluetooth o Wi-Fi necessarie per Native Wireless. Puoi provare comunque, ma se fallisce, utilizza la modalità \"Wireless Helper\" o \"Auto (Headunit Server)\".</string>
 
     <string name="wait_for_wifi">Attendi WiFi prima di WiFi Direct</string>
     <string name="wait_for_wifi_description">All\'avvio, attendi la connessione WiFi prima di avviare il WiFi Direct. Abilita se la tua head unit ha bisogno di qualche secondo per connettersi al WiFi dopo l\'accensione.</string>
@@ -874,7 +874,7 @@
     <!-- New strings merged from 2.3.1 -->
     <string name="bt_devices_selected">dispositivi selezionati</string>
     <string name="static_audio_focus">Focus audio statico</string>
-    <string name="static_audio_focus_description">Dice al telefono che il focus audio è sempre mantenuto. Evita i salti dell\'audio sulle unità generiche che segnalano male il focus. Abbassa anche il volume della musica via software durante le indicazioni vocali di navigazione. Lascialo disattivato a meno che l\'audio non salti.</string>
+    <string name="static_audio_focus_description">Dice al telefono che il focus audio è sempre mantenuto. Evita i salti dell\'audio quando lo scooter segnala male il focus. Abbassa anche il volume della musica via software durante le indicazioni vocali di navigazione. Lascialo disattivato a meno che l\'audio non salti.</string>
     <string name="static_audio_focus_summary">Dice al telefono che il focus audio è sempre mantenuto, per evitare perdite di audio.</string>
     <string name="bluetooth_adapter_label">Adattatore Bluetooth</string>
     <string name="bluetooth_adapter_description">Seleziona l\'adattatore/controller Bluetooth da utilizzare per l\'handshake. Utile per i sistemi con doppio Bluetooth.</string>
@@ -1176,7 +1176,7 @@
     <string name="support">Segnala un problema</string>
     <string name="support_description">Cerca o segnala bug su GitHub.</string>
     <string name="support_title">Segnala un problema</string>
-    <string name="support_help">Se riscontri un bug o un problema, cerca prima nella lista delle segnalazioni su GitHub. Se nessuno lo ha ancora riportato, apri una nuova segnalazione e descrivi cosa succede, la tua autoradio e i passaggi per riprodurlo.</string>
+    <string name="support_help">Se riscontri un bug o un problema, cerca prima nella lista delle segnalazioni su GitHub. Se nessuno lo ha ancora riportato, apri una nuova segnalazione e descrivi cosa succede, il tuo scooter e i passaggi per riprodurlo.</string>
     <string name="support_open_issues">Apri la pagina delle segnalazioni su GitHub</string>
     <string name="support_scan_qr">Oppure scansiona questo codice QR per aprire la lista delle segnalazioni su un altro dispositivo.</string>
     <string name="support_github_account_warning">Nota: è necessario un account GitHub gratuito per creare una segnalazione.</string>
@@ -1187,9 +1187,9 @@
     <string name="support_rules_button">Regole per le segnalazioni</string>
     <string name="support_rules_english_desc">Scrivi sempre la segnalazione in inglese. È la lingua che il maintainer e la maggior parte di chi aiuta qui ha in comune, e un thread in molte lingue diventa rapidamente una piccola torre di Babele in cui nessuno riesce ad aiutare nessuno. Nessuno ti giudica per il tuo livello di inglese o per come scrivi, quindi non preoccuparti degli errori. Se può aiutare, un traduttore come Google Translate o DeepL, oppure un\'AI come ChatGPT o Claude, può scrivere e sistemare il tuo messaggio in inglese al posto tuo.</string>
     <string name="support_rules_device_title">Indica su cosa gira l\'app</string>
-    <string name="support_rules_device_desc">La versione Android del dispositivo che proietta Android Auto (la tua autoradio o schermo), e la marca e il modello se li conosci.</string>
+    <string name="support_rules_device_desc">Il modello e la versione software del tuo scooter, e la marca, il modello e la versione Android del telefono.</string>
     <string name="support_rules_connection_title">Indica come ti connetti</string>
-    <string name="support_rules_connection_desc">Cavo USB, adattatore wireless USB, WiFi Direct, WiFi (headunit server) o Self Mode. Se è wireless, aggiungi il modello dell\'adattatore o dongle.</string>
+    <string name="support_rules_connection_desc">Wi-Fi Direct, l\'hotspot del telefono (headunit server) o una rete Wi-Fi condivisa.</string>
     <string name="support_rules_appversion_title">Includi la versione dell\'app</string>
     <string name="support_rules_appversion_desc">La versione di Open Headunit, mostrata nella schermata Informazioni e supporto.</string>
     <string name="support_rules_logs_title">Allega i log, subito dopo che accade</string>
@@ -1233,7 +1233,7 @@
     <string name="perm_notifications_title">Notifiche</string>
     <string name="perm_notifications_help">Mostra la notifica fissa mentre Android Auto è in esecuzione.</string>
     <string name="perm_overlay_title">Mostra sopra altre app</string>
-    <string name="perm_overlay_help">Permette all\'app di aprire lo schermo dell\'auto sopra le altre app, anche con l\'avvio automatico.</string>
+    <string name="perm_overlay_help">Permette all\'app di aprire Android Auto sullo schermo dello scooter sopra le altre app.</string>
     <string name="perm_write_settings_title">Modifica impostazioni di sistema</string>
     <string name="perm_write_settings_help">Permette all\'app di attivare automaticamente l\'hotspot per le connessioni wireless.</string>
     <string name="perm_storage_title">Spazio di archiviazione</string>
@@ -1285,18 +1285,18 @@
     <string name="speed_volume_off">Disattivato</string>
     <string name="speed_volume_low">Basso</string>
     <string name="speed_volume_high">Alto</string>
-    <string name="speed_volume_help">Alza il volume di un passo alla volta mentre l\'auto accelera, usando il GPS di questa unità, e toglie quei passi quando rallenta.\n\nDisattivato: Il volume resta dove l\'hai impostato.\n\nBasso: Un passo ogni 30 km/h, fino a 3 passi.\n\nAlto: Un passo ogni 20 km/h, fino a 5 passi.\n\nI passi vanno al telefono quando Invia i tasti del volume al telefono è attivo, altrimenti al volume multimediale di questa unità.</string>
+    <string name="speed_volume_help">Alza il volume di un passo alla volta mentre lo scooter accelera, usando il GPS dello scooter, e toglie quei passi quando rallenta.\n\nDisattivato: Il volume resta dove l\'hai impostato.\n\nBasso: Un passo ogni 30 km/h, fino a 3 passi.\n\nAlto: Un passo ogni 20 km/h, fino a 5 passi.\n\nI passi vanno al telefono quando Invia i tasti del volume al telefono è attivo, altrimenti al volume multimediale dello scooter.</string>
     <string name="playback_focus_mode">Metti in pausa gli altri audio durante la riproduzione</string>
     <string name="playback_focus_mode_auto">Automatico</string>
     <string name="playback_focus_mode_always">Sempre</string>
     <string name="playback_focus_mode_never">Mai</string>
-    <string name="playback_focus_mode_help">Automatico: Mette in pausa un altro player dell\'autoradio (ad esempio la radio) mentre si sente l\'audio di Android Auto. Se si scopre che ferma invece la riproduzione del telefono, cosa che accade quando l\'autoradio è l\'altoparlante Bluetooth del telefono, smette di farlo e lo ricorda. Scegli di nuovo questa modalità per farle riprovare una volta.\n\nSempre: Mette sempre in pausa gli altri audio mentre si sente Android Auto. Se la musica si ferma dopo un secondo o due quando il Bluetooth è attivo, torna ad Automatico.\n\nMai: Non tocca mai il focus audio del sistema. Gli altri audio dell\'autoradio possono continuare a suonare sopra Android Auto.</string>
+    <string name="playback_focus_mode_help">Automatico: Mette in pausa un altro player dello scooter (ad esempio la musica del cruscotto) mentre si sente l\'audio di Android Auto. Se si scopre che ferma invece la riproduzione del telefono, cosa che accade quando lo scooter è l\'altoparlante Bluetooth del telefono, smette di farlo e lo ricorda. Scegli di nuovo questa modalità per farle riprovare una volta.\n\nSempre: Mette sempre in pausa gli altri audio mentre si sente Android Auto. Se la musica si ferma dopo un secondo o due quando il Bluetooth è attivo, torna ad Automatico.\n\nMai: Non tocca mai il focus audio del sistema. Gli altri audio dello scooter possono continuare a suonare sopra Android Auto.</string>
     <string name="playback_focus_mode_static_hint">Con il focus audio statico attivo, questa impostazione vale dal momento in cui il telefono si connette e per tutta la sessione, non solo mentre l\'audio è in riproduzione.</string>
     <string name="boot_loop_paused_title">Avvio wireless in pausa</string>
     <string name="boot_loop_paused_generic">Questo dispositivo si è riavviato tre volte di fila poco dopo l\'avvio del wireless da parte di Open Headunit, quindi stavolta il wireless è rimasto disattivato. L\'USB funziona comunque. Apri l\'app per riattivarlo.</string>
-    <string name="boot_loop_paused_native_wifi_direct">Questo dispositivo si è riavviato tre volte di fila poco dopo l\'avvio del wireless da parte di Open Headunit, quindi stavolta il wireless è rimasto disattivato. Su alcune unità il chip Wi-Fi blocca l\'intero sistema quando un telefono si collega a una rete Wi-Fi Direct. Prova a passare la modalità Android Auto all\'hotspot dell\'unità. L\'USB funziona comunque.</string>
+    <string name="boot_loop_paused_native_wifi_direct">Lo schermo dello scooter si è riavviato tre volte di fila poco dopo l\'avvio del wireless da parte di Open Headunit, quindi stavolta il wireless è rimasto disattivato. Su alcuni sistemi il chip Wi-Fi blocca l\'intero sistema quando un telefono si collega a una rete Wi-Fi Direct. Prova invece l\'hotspot del telefono.</string>
     <string name="vehicle_make_hint">Se scegli una vera marca di auto, il suo logo appare sul pulsante di uscita di Android Auto, ma Android Auto smette di elencare le app installate fuori dal Play Store. Reimposta \"Google\" per vederle di nuovo.</string>
-    <string name="external_bt_nativeaa">Native Wireless non può funzionare su questa unità</string>
+    <string name="external_bt_nativeaa">Native Wireless non può funzionare su questo scooter</string>
     <string name="external_bt_nativeaa_desc">Il telefono si accoppia con il modulo Bluetooth proprio di questa unità (%1$s), non con quello che Android espone alle app, quindi l\'handshake wireless non lo raggiungerebbe mai.\n\nQuesta app può raggiungere quel modulo solo tramite un servizio ZJ/ZLink, che questa unità non esegue. Usa invece USB o una modalità WiFi.</string>
     <string name="external_bt_module_nativeaa">Wireless nativo tramite il modulo ZJ/ZLink</string>
     <string name="external_bt_module_nativeaa_desc">Il telefono si accoppia con il modulo Bluetooth proprio di questa unità (%1$s), non con quello che Android espone alle app, quindi l\'handshake verrà inviato tramite il servizio ZJ/ZLink del modulo.\n\nSperimentale, e quel servizio è l\'unica via d\'ingresso. Se il telefono non avvia mai Android Auto, usa USB o una modalità WiFi.</string>
@@ -1406,7 +1406,7 @@
     <string name="connection_issue_banner_video_link_too_slow">Il collegamento WiFi era troppo lento per il video, quindi l\'app chiede al telefono al massimo 720p a 30 FPS. Tocca per impostare tu stesso una risoluzione più bassa. Anche una rete a 5 GHz aiuta.</string>
     <string name="connection_issue_banner_five_ghz_channel_refused">Questa unità non ha voluto usare il canale a 5 GHz scelto da te e ne ha scelto uno che alcuni telefoni non vedono. Tocca per passare il WiFi Direct a 2,4 GHz, che funziona ovunque.</string>
     <string name="connection_issue_banner_headunit_server_deaf">Il server head unit di Android Auto sul telefono ha smesso di rispondere. Sul telefono, fermalo e riavvialo nelle impostazioni sviluppatore di Android Auto.</string>
-    <string name="connection_issue_banner_aa_projection_role">Android Auto su questo dispositivo non ha il ruolo di proiezione auto richiesto da Android 13 e versioni successive, quindi si arresta quando si connette la modalità autonoma. La modalità autonoma funziona solo se Android Auto è un\'app di sistema con questo ruolo.</string>
+    <string name="connection_issue_banner_aa_projection_role">Android Auto su questo dispositivo non ha il ruolo di proiezione richiesto da Android 13 e versioni successive, quindi si arresta quando si connette la modalità autonoma. La modalità autonoma funziona solo se Android Auto è un\'app di sistema con questo ruolo.</string>
     <string name="connection_issue_banner_hands_free_held">Un altro dispositivo sta usando la connessione vivavoce di questa unità, di cui Android Auto ha bisogno. Disconnetti quel dispositivo e questa unità riproverà.</string>
     <string name="connection_issue_banner_dismiss">Ignora</string>
     <string name="auto_connect_pill_cancel">Interrompi la connessione</string>
@@ -1435,7 +1435,7 @@
     <string name="native_aa_setup_qr_no_credentials">Nome o password della rete non sono ancora noti. Attiva l\'hotspot oppure inseriscili a mano qui sopra.</string>
     <string name="native_aa_setup_qr_no_bssid">Non è stato possibile leggere l\'indirizzo Wi-Fi (BSSID) di questa unità. Android Auto rifiuta le reti che non può associare a un indirizzo preciso.</string>
     <string name="native_aa_setup_qr_no_address">L\'indirizzo di questa unità su quella rete non è ancora noto.</string>
-    <string name="native_aa_setup_qr_no_bluetooth">Non è stato possibile leggere l\'indirizzo Bluetooth di questa unità, e il telefono ne ha bisogno per riconoscerla in seguito. Inseriscilo in Connessione wireless; il telefono associato lo mostra sotto l\'ingranaggio accanto a questo dispositivo.</string>
+    <string name="native_aa_setup_qr_no_bluetooth">Non è stato possibile leggere l\'indirizzo Bluetooth dello scooter, e il telefono ne ha bisogno per riconoscere lo scooter in seguito. Inseriscilo in Connessione wireless; il telefono associato lo mostra sotto l\'ingranaggio accanto a questo dispositivo.</string>
     <string name="native_aa_setup_qr_dongle">Il nome Bluetooth di questa unità sembra quello di un adattatore wireless, che il telefono tratta come un dispositivo diverso. Rinomina il Bluetooth di questa unità e riprova.</string>
     <string name="hide_phone_signal_label">Nascondi segnale del telefono</string>
     <string name="hide_phone_signal_help">Chiede ad Android Auto di non mostrare l\'intensità del segnale del telefono sullo schermo di questa unità. Alcune versioni recenti di Android Auto ignorano la richiesta. Vale dalla connessione successiva.</string>
@@ -1454,11 +1454,11 @@
     <string name="failed_aa_not_system">Operazione non riuscita: Android Auto non è installato come app di sistema!</string>
     <string name="failed_aa_not_installed">Operazione non riuscita: Android Auto non è installato!</string>
     <string name="raise_projection_during_call">Resta in Android Auto durante le chiamate</string>
-    <string name="raise_projection_during_call_description">Quando una schermata di chiamata copre Android Auto, riporta Android Auto in primo piano. Funziona sul telefono in Modalità autonoma e sulle unità che gestiscono da sole le chiamate. Sulle unità FYT e su alcune altre chiede all\'unità di non mostrare la propria barra delle chiamate. Può non funzionare su tutte le unità o versioni del firmware.</string>
+    <string name="raise_projection_during_call_description">Quando una schermata di chiamata copre Android Auto, riporta Android Auto in primo piano. Funziona dove lo scooter gestisce da solo le chiamate, e gli chiede di non mostrare la propria barra delle chiamate. Può non funzionare su tutti gli scooter o versioni del software.</string>
     <string name="raise_projection_during_call_summary">Riporta Android Auto sopra la schermata di chiamata. Può non funzionare su tutte le unità.</string>
     <string name="keep_calls_on_phone">Mantieni le chiamate sul telefono</string>
     <string name="keep_calls_on_phone_summary">Le chiamate restano sul telefono con Android Auto. L\'audio esce dal telefono.</string>
-    <string name="keep_calls_on_phone_description">Mentre Android Auto è in uso, le chiamate restano sul telefono. Su alcune unità l\'app chiede all\'unità di disattivare il proprio vivavoce per il telefono. Su altre mantiene la connessione vivavoce del telefono, quindi l\'app telefono Bluetooth di questa unità non può usarla. Le chiamate squillano e passano sul telefono, con il suo microfono, e la schermata chiamata dell\'unità non appare. L\'audio della chiamata non esce dagli altoparlanti dell\'auto. Dopo la fine di Android Auto, questa unità potrebbe non ricevere chiamate finché il telefono non si ricollega. Usa questa opzione solo se le chiamate tramite questa unità suonano male o la sua schermata chiamata copre Android Auto.</string>
+    <string name="keep_calls_on_phone_description">Mentre Android Auto è in uso, le chiamate restano sul telefono. Open Headunit mantiene la connessione vivavoce del telefono, quindi l\'app telefono Bluetooth dello scooter non può usarla. Le chiamate squillano e passano sul telefono, con il suo microfono, e la schermata chiamata dello scooter non appare. L\'audio della chiamata non esce dall\'altoparlante dello scooter. Dopo la fine di Android Auto, lo scooter potrebbe non ricevere chiamate finché il telefono non si ricollega. Usa questa opzione solo se le chiamate tramite lo scooter suonano male o la sua schermata chiamata copre Android Auto.</string>
     <string name="show_over_lock_screen">Mostra sopra la schermata di blocco</string>
     <string name="show_over_lock_screen_summary">Mappa e indicazioni restano visibili con il blocco. Tocchi e tasti non hanno effetto.</string>
     <string name="show_over_lock_screen_help">Mostra l\'immagine di Android Auto sopra la schermata di blocco, così mappa e indicazioni si leggono senza sbloccare. Finché questa unità è bloccata, nulla arriva al telefono: tocchi, tasti, il controller rotativo e il tasto vocale vengono trattenuti e la mappa viene portata in primo piano. L\'unica eccezione è «Gesti con blocco attivo», che può inviare i tasti multimediali per brano e riproduzione. Premi Indietro per sbloccare con PIN, sequenza o password; dopo tutto funziona come al solito. Musica, chiamate e assistente vocale sul telefono stesso non sono interessati.</string>
@@ -1474,14 +1474,14 @@
     <string name="relock_idle_help">Un\'unità sbloccata resta aperta finché lo schermo è acceso, e la proiezione tiene acceso lo schermo. Con un tempo impostato qui, l\'unità si blocca da sola quando la proiezione non viene toccata e nessun tasto viene premuto per quel tempo. Lo schermo si spegne per un attimo, poi mostra di nuovo la vista bloccata. Serve l\'autorizzazione a spegnere lo schermo e conta solo mentre la proiezione è in primo piano.</string>
     <string name="audio_stream_settings">Flussi audio</string>
     <string name="audio_stream_settings_description">Scegli il flusso di sistema su cui riprodurre ogni canale di Android Auto.</string>
-    <string name="audio_stream_settings_info">Android Auto invia l\'audio su tre canali: Multimediale, Guida e Suoni di sistema. Ognuno raggiunge l\'autoradio su un flusso di sistema, e il flusso scelto determina il tasto del volume che segue e, su molte autoradio, se l\'amplificatore si attiva per esso. Usa il pulsante dell\'altoparlante per ascoltare un tono di prova sul flusso prima di salvare.</string>
+    <string name="audio_stream_settings_info">Android Auto invia l\'audio su tre canali: Multimediale, Guida e Suoni di sistema. Ognuno raggiunge lo scooter su un flusso di sistema, e il flusso scelto determina il tasto del volume che segue e se l\'altoparlante lo riproduce. Usa il pulsante dell\'altoparlante per ascoltare un tono di prova sul flusso prima di salvare.</string>
     <string name="audio_routing">Instradamento audio</string>
     <string name="audio_routing_summary">Come l\'audio di Android Auto e CarPlay viene etichettato per il sistema.</string>
     <string name="audio_routing_auto">Automatico</string>
     <string name="audio_routing_streams">Flussi Android</string>
-    <string name="audio_routing_car">Usi audio dell\'auto (Android Automotive)</string>
-    <string name="audio_routing_help">Automatico: usi audio dell\'auto su un\'auto Android Automotive, flussi Android su qualsiasi altra unità.\n\nFlussi Android: ogni canale suona sul flusso scelto qui sotto, come prima. Scegli questa opzione se l\'audio sparisce con gli usi audio dell\'auto.\n\nUsi audio dell\'auto: etichetta l\'audio come fanno le app integrate dell\'auto, così le indicazioni usano il volume di navigazione e abbassano la musica invece di metterla in pausa. Scegli questa opzione se la tua unità instrada l\'audio in questo modo ma non viene rilevata.</string>
-    <string name="audio_routing_car_hint">Gli usi audio dell\'auto sono attivi, quindi le scelte dei flussi qui sotto non si applicano.</string>
+    <string name="audio_routing_car">Usi audio (Android Automotive)</string>
+    <string name="audio_routing_help">Automatico: usi audio su Android Automotive, flussi Android ovunque altrove, scooter compreso.\n\nFlussi Android: ogni canale suona sul flusso scelto qui sotto, come prima. Scegli questa opzione se l\'audio sparisce con gli usi audio.\n\nUsi audio: etichetta l\'audio come fanno le app integrate di Android Automotive, così le indicazioni usano il volume di navigazione e abbassano la musica invece di metterla in pausa. Scegli questa opzione se lo scooter instrada l\'audio in questo modo ma non viene rilevato.</string>
+    <string name="audio_routing_car_hint">Gli usi audio sono attivi, quindi le scelte dei flussi qui sotto non si applicano.</string>
     <string name="audio_channel_media">Multimediale</string>
     <string name="audio_channel_media_description">Riproduzione delle app: musica, podcast, radio e audiolibri. L\'unico canale inviato in stereo (48 kHz).</string>
     <string name="audio_channel_media_summary">Riproduzione delle app: musica, podcast, radio, audiolibri. Stereo, 48 kHz.</string>
@@ -1512,7 +1512,7 @@
     <string name="audio_stream_assistant">Assistente</string>
     <string name="audio_stream_unnamed_format">Flusso %1$d</string>
     <string name="audio_stream_unavailable_format">Flusso %1$d (non presente su questo dispositivo)</string>
-    <string name="audio_stream_vendor_info">Questa autoradio ha flussi di uscita che Android standard non prevede; sono elencati qui sotto con i nomi che assegna loro il suo stesso sistema. Spesso sono quelli a cui è realmente collegato l\'amplificatore dell\'auto, quindi provali con il pulsante dell\'altoparlante se un canale resta muto.</string>
+    <string name="audio_stream_vendor_info">Lo scooter ha flussi di uscita che Android standard non prevede; sono elencati qui sotto con i nomi che assegna loro il suo stesso sistema. Spesso sono quelli a cui è realmente collegato il suo altoparlante, quindi provali con il pulsante dell\'altoparlante se un canale resta muto.</string>
     <string name="onb_audio_title">Audio</string>
     <string name="onb_audio_help">Controlliamo che Android Auto suoni bene su questa unità. Prima di iniziare, alza il volume della radio.</string>
     <string name="onb_audio_output_title">Uscita</string>
@@ -1536,12 +1536,12 @@
     <string name="native_driver_selection_timeout">Conto alla rovescia per la connessione automatica</string>
     <string name="native_driver_selection_timeout_help">In Auto, quando si apre l\'elenco dei telefoni, parte un conto alla rovescia e poi l\'app si connette al telefono più probabile. Qui imposti il conto alla rovescia, da 3 a 30 secondi. Tocca un telefono prima della fine per sceglierlo tu. Chiedi sempre non ha il conto alla rovescia.</string>
     <string name="switch_driver">Cambia telefono</string>
-    <string name="driver_device_connected">Nel veicolo / Connesso</string>
+    <string name="driver_device_connected">Sullo scooter / Connesso</string>
     <string name="driver_device_paired">Associato</string>
     <string name="driver_device_preferred">Preferito</string>
     <string name="driver_device_last_used">Ultima connessione</string>
     <string name="driver_selection_auto_in">Connessione automatica a %2$s in %1$ds...</string>
-    <string name="driver_selection_dialog_title">Seleziona il telefono del conducente</string>
+    <string name="driver_selection_dialog_title">Seleziona il telefono del pilota</string>
     <string name="driver_none">Nessuno</string>
     <string name="show_all_devices">Mostra tutti i dispositivi Bluetooth</string>
     <string name="show_only_phones">Mostra solo telefoni</string>
@@ -1593,14 +1593,14 @@
     <string name="five_ghz_channel">Canale a 5 GHz</string>
     <string name="five_ghz_channel_auto">Automatico</string>
     <string name="five_ghz_channel_option">Canale %1$d (%2$d MHz)</string>
-    <string name="five_ghz_channel_hint">Un canale è una richiesta, non una garanzia. Molte unità creano la rete solo sul canale scelto dal proprio driver Wi-Fi, e l\'app può dirtelo solo dopo aver provato. Se nessun canale a 5 GHz funziona e il telefono non vede ancora la rete, prova a cambiare la banda qui sopra.</string>
+    <string name="five_ghz_channel_hint">Un canale è una richiesta, non una garanzia. Lo scooter potrebbe creare la rete solo sul canale scelto dal proprio driver Wi-Fi, e l\'app può dirtelo solo dopo aver provato. Se nessun canale a 5 GHz funziona e il telefono non vede ancora la rete, prova a cambiare la banda qui sopra.</string>
     <string name="wifi_direct_stable_identity">Mantieni la stessa rete Wi-Fi Direct</string>
     <string name="wifi_direct_stable_identity_description">Usa lo stesso nome e la stessa password di rete ogni volta, in modo che il telefono si riconnetta a una rete che già conosce. Usa la riga qui sotto per rinnovarli.</string>
     <string name="wifi_direct_stable_identity_summary">Riusa un solo nome di rete e una sola password, così il telefono si riconnette alla rete.</string>
     <string name="wifi_direct_new_identity">Nuova identità di rete Wi-Fi Direct</string>
-    <string name="wifi_direct_new_identity_help">Su questa versione di Android, è il sistema a scegliere nome e password Wi-Fi Direct. Questo comando fa dimenticare al sistema il gruppo salvato, così sceglie un nuovo nome e una nuova password. Il telefono configura poi di nuovo questa unità via Bluetooth, come una nuova autoradio. Usalo quando il telefono continua a provare una rete a cui non riesce più a collegarsi.</string>
+    <string name="wifi_direct_new_identity_help">Su questa versione di Android, è il sistema a scegliere nome e password Wi-Fi Direct. Questo comando fa dimenticare al sistema il gruppo salvato, così sceglie un nuovo nome e una nuova password. Il telefono configura poi di nuovo lo scooter via Bluetooth, come se fosse nuovo. Usalo quando il telefono continua a provare una rete a cui non riesce più a collegarsi.</string>
     <string name="wifi_direct_new_identity_none">Scelta alla prossima connessione</string>
-    <string name="wifi_direct_new_identity_confirm">Sceglie un nuovo nome e una nuova password per il gruppo, usati dalla prossima connessione. Il telefono verrà configurato via Bluetooth come se fosse una nuova unità. Fallo se il telefono continua a provare con una rete a cui non riesce più a collegarsi.</string>
+    <string name="wifi_direct_new_identity_confirm">Sceglie un nuovo nome e una nuova password per il gruppo, usati dalla prossima connessione. Il telefono verrà configurato via Bluetooth come se fosse un nuovo scooter. Fallo se il telefono continua a provare con una rete a cui non riesce più a collegarsi.</string>
     <string name="wifi_direct_new_identity_done">Una nuova identità di rete verrà utilizzata dalla prossima connessione.</string>
     <string name="wifi_direct_new_identity_applied">È in corso la configurazione di una nuova identità di rete. Alla prossima connessione verrà chiesto al telefono di collegarsi.</string>
     <string name="wifi_direct_stable_identity_description_legacy">In questa versione di Android il nome lo sceglie il sistema, e l\'app non può richiederne uno specifico. Lascia attiva questa opzione perché il telefono si riconnetta a una rete che già conosce ovunque il sistema ne mantenga una, e usa la riga qui sotto per rinnovarla.</string>
@@ -1718,7 +1718,7 @@
     <string name="wifi_direct_group_identity_help">Il nome e la password Wi-Fi Direct che il telefono riceve per collegarsi a questa unità. Lasciali scegliere all\'app o scrivi i tuoi. «Generane di nuovi» fa scegliere all\'app una nuova coppia. Se cambi la password, l\'app cambia anche il nome, perché un telefono non può ricollegarsi a una rete con lo stesso nome e una nuova password.</string>
     <string name="wifi_direct_group_identity_auto">Scelti dall\'app. Tocca per impostarne di tuoi.</string>
     <string name="wifi_direct_group_identity_pick_new">Generane di nuovi</string>
-    <string name="wifi_direct_group_identity_message">Il nome e la password che il telefono riceve per collegarsi a questa unità. Cambiare la password cambia anche il nome, perché un telefono non può ricollegarsi a una rete con lo stesso nome ma con una password diversa.</string>
+    <string name="wifi_direct_group_identity_message">Il nome e la password che il telefono riceve per collegarsi allo scooter. Cambiare la password cambia anche il nome, perché un telefono non può ricollegarsi a una rete con lo stesso nome ma con una password diversa.</string>
     <string name="wifi_direct_group_identity_name_hint">Nome della rete</string>
     <string name="wifi_direct_group_identity_passphrase_hint">Password, da 8 a 63 caratteri</string>
     <string name="wifi_direct_group_identity_invalid_name">Quel nome non può essere usato. Digita un nome breve come MyCar, oppure uno completo che inizi con DIRECT- seguito da due lettere o cifre, fino a 32 caratteri.</string>
@@ -1898,16 +1898,16 @@
     <string name="auto_restart_wifi_root_granted">Root concesso. Il Wi-Fi si riavvia da solo se Wi-Fi Direct si blocca.</string>
     <string name="auto_restart_wifi_title">Riavvia il Wi-Fi se Wi-Fi Direct si blocca</string>
     <string name="auto_restart_wifi_unavailable">Su questa unità non ci sono root né ADB locale, quindi il banner offrirà un riavvio del Wi-Fi con un tocco.</string>
-    <string name="bt_manufacturer_devices_android_unavailable">L\'unità ha salvato questi dispositivi nel proprio elenco Bluetooth:\n\n%1$s\n\nL\'elenco Bluetooth di Android al momento non è disponibile. Questo elenco salvato da solo non può essere usato per i trigger Bluetooth di Android né per riattivare il telefono. Non indica se i dispositivi sono collegati né se è disponibile una connessione Android Auto.</string>
-    <string name="bt_manufacturer_devices_message">L\'unità ha salvato questi dispositivi nel proprio elenco Bluetooth:\n\n%1$s\n\nAndroid non li elenca come associati. Qui non si possono selezionare per i trigger Bluetooth di Android né per riattivare il telefono. Questo elenco salvato non indica se sono collegati né se è disponibile una connessione Android Auto.</string>
-    <string name="bt_manufacturer_devices_title">Dispositivi associati tramite l\'unità</string>
+    <string name="bt_manufacturer_devices_android_unavailable">Lo scooter ha salvato questi dispositivi nel proprio elenco Bluetooth:\n\n%1$s\n\nL\'elenco Bluetooth di Android al momento non è disponibile. Questo elenco salvato da solo non può essere usato per i trigger Bluetooth di Android né per riattivare il telefono. Non indica se i dispositivi sono collegati né se è disponibile una connessione Android Auto.</string>
+    <string name="bt_manufacturer_devices_message">Lo scooter ha salvato questi dispositivi nel proprio elenco Bluetooth:\n\n%1$s\n\nAndroid non li elenca come associati. Qui non si possono selezionare per i trigger Bluetooth di Android né per riattivare il telefono. Questo elenco salvato non indica se sono collegati né se è disponibile una connessione Android Auto.</string>
+    <string name="bt_manufacturer_devices_title">Dispositivi associati tramite lo scooter</string>
     <string name="connection_issue_banner_wifi_direct_stuck">Wi-Fi Direct su questa unità è bloccato e solo un riavvio del Wi-Fi lo sblocca. Tocca per riavviare il Wi-Fi.</string>
     <string name="hct_aa_bluetooth_busy">Il Bluetooth è occupato. Android Auto non riavvierà una chiamata o una connessione in corso.</string>
-    <string name="hct_aa_handoff_unavailable">L\'unità non ha fornito una connessione Android Auto. Open Headunit ha interrotto questo tentativo.</string>
-    <string name="hct_aa_no_paired_phone">Nessun telefono salvato nell\'elenco Bluetooth dell\'unità. Associa il telefono con l\'app Bluetooth dell\'unità, poi selezionalo qui.</string>
+    <string name="hct_aa_handoff_unavailable">Lo scooter non ha fornito una connessione Android Auto. Open Headunit ha interrotto questo tentativo.</string>
+    <string name="hct_aa_no_paired_phone">Nessun telefono salvato nell\'elenco Bluetooth dello scooter. Associa il telefono nelle impostazioni Bluetooth dello scooter, poi selezionalo qui.</string>
     <string name="hct_aa_selection_pending">La connessione precedente del telefono è ancora in corso. Questa selezione non l\'ha sostituita.</string>
-    <string name="hct_aa_waiting_existing_bluetooth">Il Bluetooth è già collegato. In attesa che l\'unità apra Android Auto; la connessione esistente non verrà riavviata.</string>
-    <string name="hct_aa_wake_unconfirmed">L\'unità non ha completato la connessione Android Auto. Seleziona di nuovo il telefono per riprovare, oppure ricollegalo dalle sue impostazioni Bluetooth. Open Headunit resta in ascolto di Android Auto.</string>
+    <string name="hct_aa_waiting_existing_bluetooth">Il Bluetooth è già collegato. In attesa che lo scooter apra Android Auto; la connessione esistente non verrà riavviata.</string>
+    <string name="hct_aa_wake_unconfirmed">Lo scooter non ha completato la connessione Android Auto. Seleziona di nuovo il telefono per riprovare, oppure ricollegalo dalle sue impostazioni Bluetooth. Open Headunit resta in ascolto di Android Auto.</string>
     <string name="wifi_restart_failed">Impossibile riavviare il Wi-Fi. Disattivalo e riattivalo da qui.</string>
     <string name="wifi_restart_running">Riavvio del Wi-Fi…</string>
     <string name="hct_aa_wake_not_sent">Lo stato della connessione è cambiato, quindi la riconnessione del telefono non è stata avviata. Riprova quando l\'attività di connessione in corso è terminata.</string>

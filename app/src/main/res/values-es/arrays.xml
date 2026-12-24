@@ -6,7 +6,7 @@
         <item>Hora manual</item>
         <item>Sensor de luz</item>
         <item>Brillo de pantalla</item>
-        <item>Señal de faros del coche (ILL+)</item>
+        <item>Señal de faros (ILL+)</item>
         <item>Ubicación (por área)</item>
         <item>Automático (Sistema)</item>
         <item>System theme signal</item>
@@ -20,7 +20,7 @@
         <item>Hora manual</item>
         <item>Sensor de luz</item>
         <item>Brillo de pantalla</item>
-        <item>Señal de faros del coche (ILL+)</item>
+        <item>Señal de faros (ILL+)</item>
         <item>Ubicación (por área)</item>
         <item>System theme signal</item>
 </string-array>

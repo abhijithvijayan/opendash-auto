@@ -111,7 +111,7 @@
     <string name="perm_notifications_title">सूचनाएं</string>
     <string name="perm_notifications_help">Android Auto चलने के दौरान लगातार दिखने वाली सूचना दिखाता है।</string>
     <string name="perm_overlay_title">दूसरे ऐप्लिकेशन के ऊपर दिखाएं</string>
-    <string name="perm_overlay_help">ऐप को दूसरे ऐप्लिकेशन के ऊपर कार स्क्रीन खोलने देता है, ऑटो-स्टार्ट के समय भी।</string>
+    <string name="perm_overlay_help">ऐप को दूसरे ऐप्लिकेशन के ऊपर स्कूटर की स्क्रीन पर Android Auto खोलने देता है।</string>
     <string name="perm_write_settings_title">सिस्टम सेटिंग्स बदलें</string>
     <string name="perm_write_settings_help">ऐप को वायरलेस कनेक्शन के लिए हॉटस्पॉट स्वचालित रूप से चालू करने देता है।</string>
     <string name="perm_storage_title">स्टोरेज</string>
@@ -308,7 +308,7 @@
     <string name="night_overlay_speed_value">%1$d किमी/घं</string>
     <string name="night_mode">डार्क मोड (Android Auto)</string>
     <string name="night_mode_carplay">डार्क मोड (CarPlay)</string>
-    <string name="night_mode_help">तय करता है कि Android Auto अपना गहरा रूप कब दिखाए। ऐप फ़ोन को दिन या रात बताता है, और फ़ोन अपनी स्क्रीन बदलता है। «Auto» सूर्योदय और सूर्यास्त के अनुसार चलता है। «Car Headlight Signal» उन यूनिट पर ILL+ सिग्नल पढ़ता है जो इसे बताती हैं। बाकी मोड ऊपर की ऐप सेटिंग की तरह काम करते हैं।</string>
+    <string name="night_mode_help">तय करता है कि Android Auto अपना गहरा रूप कब दिखाए। ऐप फ़ोन को दिन या रात बताता है, और फ़ोन अपनी स्क्रीन बदलता है। «Auto» सूर्योदय और सूर्यास्त के अनुसार चलता है। «Headlight Signal» ILL+ सिग्नल पढ़ता है, जहाँ स्कूटर इसे बताता है। बाकी मोड ऊपर की ऐप सेटिंग की तरह काम करते हैं।</string>
     <string name="night_mode_threshold">नाइट मोड थ्रेशोल्ड</string>
     <string name="enter_threshold_value">थ्रेशोल्ड मान दर्ज करें</string>
     <string name="threshold_lux_desc">लक्स मान (0–10000)। इससे कम = रात।</string>
@@ -406,11 +406,11 @@
     <string name="reconnection_required_title">फिर से कनेक्ट करना ज़रूरी है</string>
     <string name="reconnection_required_message">डिवाइस इंतज़ार की स्थिति में है। Android Auto दोबारा शुरू करने के लिए USB केबल निकालें और फिर से लगाएँ।</string>
 
-    <string name="bluetooth_address_s">यूनिट का ब्लूटूथ पता</string>
-    <string name="bluetooth_address_summary">वह पता, जिससे फ़ोन इस यूनिट को पहचानता है।</string>
-    <string name="bluetooth_address_help">इस यूनिट का अपना ब्लूटूथ पता। फ़ोन इससे हर कनेक्शन मोड में इस यूनिट को पहचानता है। इसे सेटिंग्स, अबाउट, स्टेटस में देखें, या जुड़े हुए फ़ोन पर इस डिवाइस के पास गियर आइकन के नीचे। अपने आप पता लगाने के लिए इसे खाली छोड़ें। «USB पर फ़ोन का मीडिया ऑडियो चालू रखें» विकल्प Android Auto को USB सत्र में फ़ोन का ब्लूटूथ मीडिया ऑडियो बंद करने से रोकता है। तब फ़ोन कॉल फ़ोन पर ही रह सकती हैं।</string>
+    <string name="bluetooth_address_s">स्कूटर का ब्लूटूथ पता</string>
+    <string name="bluetooth_address_summary">वह पता, जिससे फ़ोन इस स्कूटर को पहचानता है।</string>
+    <string name="bluetooth_address_help">स्कूटर का अपना ब्लूटूथ पता। फ़ोन इससे हर कनेक्शन मोड में स्कूटर को पहचानता है। इसे सेटिंग्स, अबाउट, स्टेटस में देखें, या जुड़े हुए फ़ोन पर इस डिवाइस के पास गियर आइकन के नीचे। अपने आप पता लगाने के लिए इसे खाली छोड़ें।</string>
     <string name="enter_bluetooth_mac">ब्लूटूथ MAC पता डालें</string>
-    <string name="bluetooth_address_message">यह इस हेड यूनिट का अपना पता है, जिससे फ़ोन इसे पहचानता है। इसे सेटिंग्स &gt; अबाउट &gt; स्टेटस में देखें, या जुड़े हुए फ़ोन में इस डिवाइस के पास दिए गियर आइकन के अंदर देखें। अपने आप पता लगाने के लिए खाली छोड़ें।</string>
+    <string name="bluetooth_address_message">यह स्कूटर का अपना पता है, जिससे फ़ोन इसे पहचानता है। इसे सेटिंग्स &gt; अबाउट &gt; स्टेटस में देखें, या जुड़े हुए फ़ोन में इस डिवाइस के पास दिए गियर आइकन के अंदर देखें। अपने आप पता लगाने के लिए खाली छोड़ें।</string>
     <string name="invalid_bluetooth_address">यह ब्लूटूथ पता नहीं है। हेक्स अंकों के छह जोड़े डालें, जैसे 0C:32:3A:2D:5D:4A।</string>
     <string name="reset">रीसेट</string>
     <string name="reset_settings">डिफ़ॉल्ट पर रीसेट करें</string>
@@ -546,7 +546,7 @@
     <string name="log_source_applog_file">सीधे फ़ाइल में</string>
     <string name="log_source_help">Logcat ऐप की लाइनों को सिस्टम की लाइनों के साथ रिकॉर्ड करता है। बग रिपोर्ट में यह सबसे ज़्यादा काम आता है। सीधे फ़ाइल में सिर्फ़ ऐप की अपनी लाइनें रिकॉर्ड करता है, उन डिवाइस के लिए जहाँ Logcat कुछ रिकॉर्ड नहीं करता। जब Logcat कुछ रिकॉर्ड नहीं करता, तो ऐप अपने आप सीधे फ़ाइल में पर बदल जाता है।</string>
     <string name="log_location">लॉग सेव करने की जगह</string>
-    <string name="log_location_help">लॉग फ़ाइलों का फ़ोल्डर चुनता है। «डिफ़ॉल्ट» उन्हें ऐप की अपनी स्टोरेज में रखता है। «डाउनलोड फ़ोल्डर» उन्हें डाउनलोड में OpenHeadunitLogs फ़ोल्डर में रखता है। Android 10 से यह ऐप की अपनी स्टोरेज का डाउनलोड फ़ोल्डर होता है। ऐप पहले स्टोरेज की अनुमति माँग सकता है। ऐप ज़्यादा से ज़्यादा 10 लॉग फ़ाइलें रखता है।</string>
+    <string name="log_location_help">लॉग फ़ाइलों का फ़ोल्डर चुनता है। «डिफ़ॉल्ट» उन्हें ऐप की अपनी स्टोरेज में रखता है। «डाउनलोड फ़ोल्डर» उन्हें डाउनलोड में OpenAutoLogs फ़ोल्डर में रखता है। Android 10 से यह ऐप की अपनी स्टोरेज का डाउनलोड फ़ोल्डर होता है। ऐप पहले स्टोरेज की अनुमति माँग सकता है। ऐप ज़्यादा से ज़्यादा 10 लॉग फ़ाइलें रखता है।</string>
     <string name="log_location_default">डिफ़ॉल्ट (ऐप स्टोरेज)</string>
     <string name="log_location_downloads">डाउनलोड फ़ोल्डर</string>
     <string name="start_log_capture">लॉग रिकॉर्ड करना शुरू करें</string>
@@ -821,7 +821,7 @@
     <string name="enable_audio_sink_description">Android Auto की आवाज़ इस यूनिट पर चलाता है। आवाज़ फ़ोन पर रखने के लिए इसे बंद करें, जैसे तब जब फ़ोन पहले से कार के स्पीकर चला रहा हो। तब यूनिट सिर्फ़ तस्वीर दिखाती है। कॉल कभी इस ऑडियो का इस्तेमाल नहीं करतीं: वे फ़ोन से जुड़े ब्लूटूथ हैंड्स-फ़्री डिवाइस (कार, इंटरकॉम या हेडसेट) पर या खुद फ़ोन पर चलती हैं।</string>
     <string name="enable_audio_sink_summary">Android Auto की आवाज़ इस यूनिट पर चलाता है। बंद होने पर: फ़ोन चलाता है।</string>
     <string name="static_audio_focus">स्थिर ऑडियो फ़ोकस</string>
-    <string name="static_audio_focus_description">फ़ोन को बताता है कि ऑडियो फ़ोकस हमेशा बना रहता है। इससे उन सामान्य यूनिट पर आवाज़ कटना रुकता है जो फ़ोकस गलत बताती हैं। यह नेविगेशन की बोलकर दी गई सूचनाओं के दौरान सॉफ़्टवेयर से म्यूज़िक की आवाज़ भी घटाता है। आवाज़ न कटे, तो इसे बंद रखें।</string>
+    <string name="static_audio_focus_description">फ़ोन को बताता है कि ऑडियो फ़ोकस हमेशा बना रहता है। जहाँ स्कूटर फ़ोकस गलत बताता है, वहाँ इससे आवाज़ कटना रुकता है। यह नेविगेशन की बोलकर दी गई सूचनाओं के दौरान सॉफ़्टवेयर से म्यूज़िक की आवाज़ भी घटाता है। आवाज़ न कटे, तो इसे बंद रखें।</string>
     <string name="static_audio_focus_summary">फ़ोन को बताता है कि ऑडियो फ़ोकस हमेशा बना रहता है, ताकि आवाज़ न कटे।</string>
     <string name="media_key_routing">मीडिया बटन Android Auto को भेजें</string>
     <string name="media_key_routing_carplay">मीडिया बटन CarPlay को भेजें</string>
@@ -837,12 +837,12 @@
     <string name="speed_volume_off">बंद</string>
     <string name="speed_volume_low">कम</string>
     <string name="speed_volume_high">ज़्यादा</string>
-    <string name="speed_volume_help">कार की गति बढ़ने पर, इस हेडयूनिट के GPS की मदद से, वॉल्यूम एक-एक स्टेप बढ़ाता है और गति कम होने पर वे स्टेप वापस घटा देता है।\n\nबंद: वॉल्यूम वहीं रहता है जहाँ आपने सेट किया है।\n\nकम: हर 30 km/h पर एक स्टेप, अधिकतम 3 स्टेप।\n\nज़्यादा: हर 20 km/h पर एक स्टेप, अधिकतम 5 स्टेप।\n\n“वॉल्यूम बटन फ़ोन को भेजें” चालू होने पर स्टेप फ़ोन को जाते हैं, अन्यथा इस हेडयूनिट के मीडिया वॉल्यूम पर लागू होते हैं।</string>
+    <string name="speed_volume_help">स्कूटर की गति बढ़ने पर, स्कूटर के GPS की मदद से, वॉल्यूम एक-एक स्टेप बढ़ाता है और गति कम होने पर वे स्टेप वापस घटा देता है।\n\nबंद: वॉल्यूम वहीं रहता है जहाँ आपने सेट किया है।\n\nकम: हर 30 km/h पर एक स्टेप, अधिकतम 3 स्टेप।\n\nज़्यादा: हर 20 km/h पर एक स्टेप, अधिकतम 5 स्टेप।\n\n“वॉल्यूम बटन फ़ोन को भेजें” चालू होने पर स्टेप फ़ोन को जाते हैं, अन्यथा स्कूटर के मीडिया वॉल्यूम पर लागू होते हैं।</string>
     <string name="playback_focus_mode">प्लेबैक के दौरान अन्य ऑडियो रोकें</string>
     <string name="playback_focus_mode_auto">स्वचालित</string>
     <string name="playback_focus_mode_always">हमेशा</string>
     <string name="playback_focus_mode_never">कभी नहीं</string>
-    <string name="playback_focus_mode_help">स्वचालित: Android Auto का ऑडियो चलने के दौरान हेडयूनिट पर किसी दूसरे प्लेयर (जैसे रेडियो) को रोकता है। अगर इससे आपके फ़ोन का अपना प्लेबैक रुक जाए, जो हेडयूनिट के फ़ोन का ब्लूटूथ स्पीकर होने पर होता है, तो यह ऐसा करना बंद कर देता है और याद रखता है। दोबारा आज़माने के लिए यह मोड फिर से चुनें।\n\nहमेशा: Android Auto चलने के दौरान हमेशा दूसरा ऑडियो रोकता है। अगर ब्लूटूथ चालू होने पर आपका संगीत एक-दो सेकंड बाद रुक जाए, तो स्वचालित पर वापस जाएँ।\n\nकभी नहीं: सिस्टम ऑडियो फ़ोकस में कोई बदलाव नहीं करता। हेडयूनिट पर दूसरा ऑडियो Android Auto के ऊपर चलता रह सकता है।</string>
+    <string name="playback_focus_mode_help">स्वचालित: Android Auto का ऑडियो चलने के दौरान स्कूटर पर किसी दूसरे प्लेयर (जैसे डैशबोर्ड का संगीत) को रोकता है। अगर इससे आपके फ़ोन का अपना प्लेबैक रुक जाए, जो स्कूटर के फ़ोन का ब्लूटूथ स्पीकर होने पर होता है, तो यह ऐसा करना बंद कर देता है और याद रखता है। दोबारा आज़माने के लिए यह मोड फिर से चुनें।\n\nहमेशा: Android Auto चलने के दौरान हमेशा दूसरा ऑडियो रोकता है। अगर ब्लूटूथ चालू होने पर आपका संगीत एक-दो सेकंड बाद रुक जाए, तो स्वचालित पर वापस जाएँ।\n\nकभी नहीं: सिस्टम ऑडियो फ़ोकस में कोई बदलाव नहीं करता। स्कूटर पर दूसरा ऑडियो Android Auto के ऊपर चलता रह सकता है।</string>
     <string name="playback_focus_mode_static_hint">स्थिर ऑडियो फ़ोकस चालू होने पर यह फ़ोन कनेक्ट होते ही लागू हो जाता है और पूरे सत्र में रहता है, सिर्फ़ ऑडियो चलने के दौरान नहीं।</string>
     <string name="separate_audio_streams">अलग ऑडियो स्ट्रीम</string>
     <string name="separate_audio_streams_description">मीडिया, मार्गदर्शन और सिस्टम साउंड चैनलों को एक साझा मल्टीमीडिया स्ट्रीम की जगह अपनी-अपनी आउटपुट स्ट्रीम दें (कुछ डिवाइसों पर ठीक से काम न करे)।</string>
@@ -851,14 +851,14 @@
     <!-- Audio stream settings screen -->
     <string name="audio_stream_settings">ऑडियो स्ट्रीम</string>
     <string name="audio_stream_settings_description">चुनें कि हर Android Auto चैनल किस सिस्टम स्ट्रीम पर चले।</string>
-    <string name="audio_stream_settings_info">Android Auto तीन चैनलों पर ऑडियो भेजता है: मीडिया, मार्गदर्शन और सिस्टम साउंड। हर चैनल हेड यूनिट को एक सिस्टम स्ट्रीम पर मिलता है। आप जो स्ट्रीम चुनते हैं, उससे तय होता है कि कौन सी वॉल्यूम कुंजी उसे नियंत्रित करेगी और कई हेड यूनिट पर यह भी कि उसके लिए एम्प्लिफ़ायर म्यूट खुलेगा या नहीं। सेव करने से पहले स्पीकर बटन से स्ट्रीम पर टेस्ट टोन सुनें।</string>
+    <string name="audio_stream_settings_info">Android Auto तीन चैनलों पर ऑडियो भेजता है: मीडिया, मार्गदर्शन और सिस्टम साउंड। हर चैनल स्कूटर को एक सिस्टम स्ट्रीम पर मिलता है। आप जो स्ट्रीम चुनते हैं, उससे तय होता है कि कौन सी वॉल्यूम कुंजी उसे नियंत्रित करेगी और स्पीकर उसे चलाएगा या नहीं। सेव करने से पहले स्पीकर बटन से स्ट्रीम पर टेस्ट टोन सुनें।</string>
     <string name="audio_routing">ऑडियो रूटिंग</string>
     <string name="audio_routing_summary">सिस्टम के लिए Android Auto और CarPlay ऑडियो को कैसे लेबल किया जाता है।</string>
     <string name="audio_routing_auto">स्वचालित</string>
     <string name="audio_routing_streams">Android स्ट्रीम</string>
-    <string name="audio_routing_car">कार ऑडियो उपयोग (Android Automotive)</string>
-    <string name="audio_routing_help">स्वचालित: Android Automotive कार में कार ऑडियो उपयोग, किसी भी अन्य हेड यूनिट पर Android स्ट्रीम।\n\nAndroid स्ट्रीम: हर चैनल पहले की तरह नीचे चुनी गई स्ट्रीम पर चलता है। अगर कार ऑडियो उपयोग के साथ आवाज़ गायब हो जाए तो इसे चुनें।\n\nकार ऑडियो उपयोग: आवाज़ को कार के बिल्ट-इन ऐप की तरह लेबल करता है, ताकि निर्देश नेविगेशन वॉल्यूम का उपयोग करें और संगीत को रोकने के बजाय धीमा करें। अगर आपकी हेड यूनिट ऑडियो को इसी तरह रूट करती है लेकिन पहचानी नहीं जाती, तो इसे चुनें।</string>
-    <string name="audio_routing_car_hint">कार ऑडियो उपयोग चालू है, इसलिए नीचे दिए गए स्ट्रीम विकल्प लागू नहीं होते।</string>
+    <string name="audio_routing_car">ऑडियो उपयोग (Android Automotive)</string>
+    <string name="audio_routing_help">स्वचालित: Android Automotive पर ऑडियो उपयोग, स्कूटर समेत बाकी हर जगह Android स्ट्रीम।\n\nAndroid स्ट्रीम: हर चैनल पहले की तरह नीचे चुनी गई स्ट्रीम पर चलता है। अगर ऑडियो उपयोग के साथ आवाज़ गायब हो जाए तो इसे चुनें।\n\nऑडियो उपयोग: आवाज़ को Android Automotive के बिल्ट-इन ऐप की तरह लेबल करता है, ताकि निर्देश नेविगेशन वॉल्यूम का उपयोग करें और संगीत को रोकने के बजाय धीमा करें। अगर स्कूटर ऑडियो को इसी तरह रूट करता है लेकिन पहचाना नहीं जाता, तो इसे चुनें।</string>
+    <string name="audio_routing_car_hint">ऑडियो उपयोग चालू है, इसलिए नीचे दिए गए स्ट्रीम विकल्प लागू नहीं होते।</string>
     <string name="audio_channel_media">मीडिया</string>
     <string name="audio_channel_media_description">ऐप प्लेबैक: संगीत, पॉडकास्ट, रेडियो और ऑडियोबुक। स्टीरियो (48 kHz) में भेजा जाने वाला एकमात्र चैनल।</string>
     <string name="audio_channel_media_summary">ऐप्लिकेशन प्लेबैक: संगीत, पॉडकास्ट, रेडियो, ऑडियोबुक। स्टीरियो, 48 kHz।</string>
@@ -890,7 +890,7 @@
     <string name="audio_stream_vendor_format">%1$s (%2$d)</string>
     <string name="audio_stream_unnamed_format">स्ट्रीम %1$d</string>
     <string name="audio_stream_unavailable_format">स्ट्रीम %1$d (इस डिवाइस पर नहीं है)</string>
-    <string name="audio_stream_vendor_info">इस हेड यूनिट में ऐसी आउटपुट स्ट्रीम हैं जो स्टॉक Android में नहीं होतीं। उन्हें नीचे उसी नाम से दिखाया गया है जो हेड यूनिट का अपना सिस्टम देता है। कार का एम्प्लिफ़ायर अक्सर इन्हीं से जुड़ा होता है, इसलिए कोई चैनल बिल्कुल शांत रहे तो स्पीकर बटन से इन्हें आज़माएँ।</string>
+    <string name="audio_stream_vendor_info">स्कूटर में ऐसी आउटपुट स्ट्रीम हैं जो स्टॉक Android में नहीं होतीं। उन्हें नीचे उसी नाम से दिखाया गया है जो उसका अपना सिस्टम देता है। उसका स्पीकर अक्सर इन्हीं से जुड़ा होता है, इसलिए कोई चैनल बिल्कुल शांत रहे तो स्पीकर बटन से इन्हें आज़माएँ।</string>
 
     <!-- Onboarding: audio step -->
     <string name="onb_audio_title">ऑडियो</string>
@@ -953,7 +953,7 @@
     <string name="support">समस्या की रिपोर्ट करें</string>
     <string name="support_description">GitHub पर बग खोजें या रिपोर्ट करें।</string>
     <string name="support_title">समस्या की रिपोर्ट करें</string>
-    <string name="support_help">अगर आपको कोई बग या समस्या मिले, तो पहले GitHub इश्यू सूची में उसे खोजें। किसी ने अभी तक रिपोर्ट न की हो, तो नया इश्यू खोलें और बताएँ कि क्या होता है, आपकी हेड यूनिट कौन सी है, और समस्या दोहराने के चरण क्या हैं।</string>
+    <string name="support_help">अगर आपको कोई बग या समस्या मिले, तो पहले GitHub इश्यू सूची में उसे खोजें। किसी ने अभी तक रिपोर्ट न की हो, तो नया इश्यू खोलें और बताएँ कि क्या होता है, आपका स्कूटर कौन सा है, और समस्या दोहराने के चरण क्या हैं।</string>
     <string name="support_open_issues">GitHub इश्यू पृष्ठ खोलें</string>
     <string name="support_scan_qr">या किसी अन्य डिवाइस पर समस्याओं की सूची खोलने के लिए इस QR कोड को स्कैन करें।</string>
     <string name="support_github_account_warning">नोट: समस्या दर्ज करने के लिए आपको एक निःशुल्क GitHub खाते की आवश्यकता है।</string>
@@ -964,9 +964,9 @@
     <string name="support_rules_section_required">आवश्यक</string>
     <string name="support_rules_section_recommend">अनुशंसाएँ (वैकल्पिक)</string>
     <string name="support_rules_device_title">बताएं कि ऐप किस पर चल रहा है</string>
-    <string name="support_rules_device_desc">Android Auto को प्रोजेक्ट करने वाले डिवाइस का Android संस्करण (आपकी हेड यूनिट या स्क्रीन), और यदि आप जानते हैं तो उसका ब्रांड और मॉडल।</string>
+    <string name="support_rules_device_desc">आपके स्कूटर का मॉडल और सॉफ़्टवेयर वर्शन, और फ़ोन का ब्रांड, मॉडल और Android वर्शन।</string>
     <string name="support_rules_connection_title">बताएं कि आप कैसे कनेक्ट करते हैं</string>
-    <string name="support_rules_connection_desc">USB केबल, USB वायरलेस अडैप्टर, Wi-Fi Direct, Wi-Fi (हेडयूनिट सर्वर) या सेल्फ़ मोड। वायरलेस हो, तो अडैप्टर या डोंगल का मॉडल भी लिखें।</string>
+    <string name="support_rules_connection_desc">Wi-Fi Direct, आपके फ़ोन का हॉटस्पॉट (हेडयूनिट सर्वर) या कोई साझा Wi-Fi नेटवर्क।</string>
     <string name="support_rules_appversion_title">ऐप का वर्शन लिखें</string>
     <string name="support_rules_appversion_desc">Open Headunit का वर्शन, जो परिचय स्क्रीन पर दिखता है।</string>
     <string name="support_rules_logs_title">समस्या होते ही लॉग जोड़ें</string>
@@ -1129,7 +1129,7 @@
     <string name="notification_service_running">Open Headunit चल रहा है</string>
     <string name="boot_loop_paused_title">वायरलेस स्टार्टअप रुका</string>
     <string name="boot_loop_paused_generic">Open Headunit के वायरलेस शुरू करने के कुछ ही देर बाद यह डिवाइस लगातार तीन बार रीस्टार्ट हुआ, इसलिए इस बार वायरलेस बंद रखा गया। USB अब भी काम करता है। इसे फिर से चालू करने के लिए ऐप खोलें।</string>
-    <string name="boot_loop_paused_native_wifi_direct">Open Headunit के वायरलेस शुरू करने के कुछ ही देर बाद यह डिवाइस लगातार तीन बार रीस्टार्ट हुआ, इसलिए इस बार वायरलेस बंद रखा गया। कुछ हेड यूनिट में, फ़ोन के वाई-फ़ाई डायरेक्ट नेटवर्क से जुड़ने पर वाई-फ़ाई चिपसेट पूरे सिस्टम को बंद कर देता है। Android Auto मोड को हेड यूनिट हॉटस्पॉट पर स्विच करके देखें। USB अब भी काम करता है।</string>
+    <string name="boot_loop_paused_native_wifi_direct">Open Headunit के वायरलेस शुरू करने के कुछ ही देर बाद स्कूटर की स्क्रीन लगातार तीन बार रीस्टार्ट हुई, इसलिए इस बार वायरलेस बंद रखा गया। कुछ सिस्टम में, फ़ोन के वाई-फ़ाई डायरेक्ट नेटवर्क से जुड़ने पर वाई-फ़ाई चिपसेट पूरे सिस्टम को बंद कर देता है। इसकी जगह अपने फ़ोन का हॉटस्पॉट आज़माएँ।</string>
     <string name="notification_projection_active">Android Auto प्रोजेक्शन चालू है</string>
     <string name="shortcut_connect_title">कनेक्ट करें</string>
     <string name="shortcut_connect_desc">अंतिम फ़ोन से स्वतः कनेक्ट करें</string>
@@ -1217,14 +1217,14 @@
     <string name="five_ghz_channel">5 GHz चैनल</string>
     <string name="five_ghz_channel_auto">स्वचालित</string>
     <string name="five_ghz_channel_option">चैनल %1$d (%2$d MHz)</string>
-    <string name="five_ghz_channel_hint">चैनल चुनना सिर्फ़ एक अनुरोध है, गारंटी नहीं। कई यूनिट सिर्फ़ उसी चैनल पर नेटवर्क बनाती हैं जो उनका अपना वाई-फ़ाई ड्राइवर चुनता है, और ऐप यह कोशिश करने के बाद ही बता पाता है। अगर कोई भी 5 GHz चैनल काम नहीं करता और फ़ोन को नेटवर्क अब भी नहीं दिखता, तो ऊपर दिया गया बैंड बदलें।</string>
+    <string name="five_ghz_channel_hint">चैनल चुनना सिर्फ़ एक अनुरोध है, गारंटी नहीं। हो सकता है स्कूटर सिर्फ़ उसी चैनल पर नेटवर्क बनाए जो उसका अपना वाई-फ़ाई ड्राइवर चुनता है, और ऐप यह कोशिश करने के बाद ही बता पाता है। अगर कोई भी 5 GHz चैनल काम नहीं करता और फ़ोन को नेटवर्क अब भी नहीं दिखता, तो ऊपर दिया गया बैंड बदलें।</string>
     <string name="wifi_direct_stable_identity">वही वाई-फ़ाई डायरेक्ट नेटवर्क बनाए रखें</string>
     <string name="wifi_direct_stable_identity_description">हर बार वही नेटवर्क नाम और पासवर्ड इस्तेमाल करता है, ताकि आपका फ़ोन जाने-पहचाने नेटवर्क से फिर से जुड़ जाए। इन्हें बदलने के लिए नीचे दी गई पंक्ति इस्तेमाल करें।</string>
     <string name="wifi_direct_stable_identity_summary">एक ही नेटवर्क नाम और पासवर्ड फिर से इस्तेमाल करता है, ताकि फ़ोन उससे दोबारा जुड़ सके।</string>
     <string name="wifi_direct_new_identity">वाई-फ़ाई डायरेक्ट नेटवर्क की नई पहचान</string>
-    <string name="wifi_direct_new_identity_help">इस Android वर्शन पर Wi-Fi Direct का नाम और पासवर्ड सिस्टम चुनता है। यह सिस्टम से उसका सहेजा ग्रुप भुलवाता है, ताकि वह नया नाम और पासवर्ड चुने। फ़ोन तब ब्लूटूथ से इस यूनिट को नई हेड यूनिट की तरह फिर से सेट करता है। इसका इस्तेमाल तब करें जब फ़ोन ऐसे नेटवर्क को बार-बार आज़माए जिससे वह अब जुड़ नहीं सकता।</string>
+    <string name="wifi_direct_new_identity_help">इस Android वर्शन पर Wi-Fi Direct का नाम और पासवर्ड सिस्टम चुनता है। यह सिस्टम से उसका सहेजा ग्रुप भुलवाता है, ताकि वह नया नाम और पासवर्ड चुने। फ़ोन तब ब्लूटूथ से स्कूटर को एक नए स्कूटर की तरह फिर से सेट करता है। इसका इस्तेमाल तब करें जब फ़ोन ऐसे नेटवर्क को बार-बार आज़माए जिससे वह अब जुड़ नहीं सकता।</string>
     <string name="wifi_direct_new_identity_none">अगले कनेक्शन पर चुना जाएगा</string>
-    <string name="wifi_direct_new_identity_confirm">ग्रुप के लिए नया नाम और पासवर्ड चुनता है, जो अगले कनेक्शन से इस्तेमाल होगा। आपका फ़ोन ब्लूटूथ के ज़रिए इसके लिए ऐसे सेट होगा जैसे यह कोई नई हेड यूनिट हो। अगर फ़ोन ऐसे नेटवर्क से जुड़ने की कोशिश करता रहता है जिससे अब नहीं जुड़ सकता, तो ऐसा करें।</string>
+    <string name="wifi_direct_new_identity_confirm">ग्रुप के लिए नया नाम और पासवर्ड चुनता है, जो अगले कनेक्शन से इस्तेमाल होगा। आपका फ़ोन ब्लूटूथ के ज़रिए इसके लिए ऐसे सेट होगा जैसे यह कोई नया स्कूटर हो। अगर फ़ोन ऐसे नेटवर्क से जुड़ने की कोशिश करता रहता है जिससे अब नहीं जुड़ सकता, तो ऐसा करें।</string>
     <string name="wifi_direct_new_identity_done">अगले कनेक्शन से एक नई नेटवर्क पहचान का उपयोग किया जाएगा।</string>
     <string name="wifi_direct_new_identity_applied">नेटवर्क की नई पहचान अभी सेट की जा रही है। अगले कनेक्शन पर आपके फ़ोन से इससे जुड़ने के लिए कहा जाएगा।</string>
     <string name="wifi_direct_stable_identity_description_legacy">इस Android वर्शन पर सिस्टम नाम चुनता है और ऐप कोई नाम नहीं मांग सकता। इसे चालू रखें, ताकि सिस्टम जहां भी नेटवर्क सेव रखता है, वहां आपका फ़ोन जाने-पहचाने नेटवर्क से फिर से जुड़ जाए। इसे बदलने के लिए नीचे दी गई पंक्ति इस्तेमाल करें।</string>
@@ -1242,7 +1242,7 @@
     <string name="wifi_direct_group_identity_help">Wi-Fi Direct का नाम और पासवर्ड, जो फ़ोन को इस यूनिट से जुड़ने के लिए मिलते हैं। इन्हें ऐप को चुनने दें, या अपने खुद के भरें। «मेरे लिए नए चुनें» ऐप से नया जोड़ा चुनवाता है। अगर आप पासवर्ड बदलते हैं, तो ऐप नाम भी बदलता है, क्योंकि फ़ोन उसी नाम और नए पासवर्ड वाले नेटवर्क से दोबारा नहीं जुड़ सकता।</string>
     <string name="wifi_direct_group_identity_auto">ऐप ने चुना है। अपना नाम और पासवर्ड सेट करने के लिए टैप करें।</string>
     <string name="wifi_direct_group_identity_pick_new">मेरे लिए नए चुनें</string>
-    <string name="wifi_direct_group_identity_message">इस हेड यूनिट से जुड़ने के लिए आपके फ़ोन को दिया गया नाम और पासवर्ड। पासवर्ड बदलने पर नाम भी बदल जाता है, क्योंकि जिस नेटवर्क का नाम वही रहे और पासवर्ड बदल जाए, उससे फ़ोन फिर से नहीं जुड़ सकता।</string>
+    <string name="wifi_direct_group_identity_message">स्कूटर से जुड़ने के लिए आपके फ़ोन को दिया गया नाम और पासवर्ड। पासवर्ड बदलने पर नाम भी बदल जाता है, क्योंकि जिस नेटवर्क का नाम वही रहे और पासवर्ड बदल जाए, उससे फ़ोन फिर से नहीं जुड़ सकता।</string>
     <string name="wifi_direct_group_identity_name_hint">नेटवर्क नाम</string>
     <string name="wifi_direct_group_identity_passphrase_hint">पासवर्ड, 8 से 63 वर्ण</string>
     <string name="wifi_direct_group_identity_invalid_name">यह नाम इस्तेमाल नहीं किया जा सकता। MyCar जैसा छोटा नाम लिखें, या DIRECT- से शुरू होने वाला पूरा नाम लिखें, जिसमें दो अक्षर या अंक हों और कुल 32 वर्ण से ज़्यादा न हों।</string>
@@ -1277,13 +1277,13 @@
 
     <string name="kill_on_disconnect">डिसकनेक्ट होने पर ऐप बंद करें</string>
     <string name="kill_on_disconnect_description">Android Auto डिसकनेक्ट होने पर ऐप अपने-आप बंद करें।</string>
-    <string name="kill_on_disconnect_help">Android Auto डिसकनेक्ट होने पर ऐप बंद कर देता है, ताकि यूनिट अपनी स्क्रीन पर लौट आए। इसे तब चालू करें जब हर यात्रा के बाद यूनिट को अपना लॉन्चर दिखाना हो। जब यह ऐप कार लॉन्चर हो, तब इसका कोई असर नहीं होता। अगर फिर से कनेक्ट होने पर दोबारा खोलें, बूट पर शुरू करें या स्क्रीन ऑन होने पर शुरू करें चालू हो, तो ऐप पहले चेतावनी देता है, क्योंकि इन्हें ऐप खुला चाहिए।</string>
+    <string name="kill_on_disconnect_help">Android Auto डिसकनेक्ट होने पर ऐप बंद कर देता है, ताकि स्कूटर डैशबोर्ड पर लौट आए। इसे तब चालू करें जब हर राइड के बाद डैशबोर्ड वापस आना चाहिए। अगर फिर से कनेक्ट होने पर दोबारा खोलें, बूट पर शुरू करें या स्क्रीन ऑन होने पर शुरू करें चालू हो, तो ऐप पहले चेतावनी देता है, क्योंकि इन्हें ऐप खुला चाहिए।</string>
     <string name="raise_projection_during_call">कॉल के दौरान Android Auto में रहें</string>
-    <string name="raise_projection_during_call_description">जब कॉल स्क्रीन Android Auto को ढक लेती है, तो यह Android Auto को वापस सामने ले आता है। यह फ़ोन पर सेल्फ़ मोड में और उन हेड यूनिट पर काम करता है जो कॉल खुद संभालती हैं। FYT और कुछ अन्य हेड यूनिट पर यह यूनिट से अपना कॉल बार न दिखाने को कहता है। हो सकता है यह हर यूनिट या फ़र्मवेयर वर्शन पर काम न करे।</string>
+    <string name="raise_projection_during_call_description">जब कॉल स्क्रीन Android Auto को ढक लेती है, तो यह Android Auto को वापस सामने ले आता है। यह वहाँ काम करता है जहाँ स्कूटर कॉल खुद संभालता है, और उससे अपना कॉल बार न दिखाने को कहता है। हो सकता है यह हर स्कूटर या सॉफ़्टवेयर वर्शन पर काम न करे।</string>
     <string name="raise_projection_during_call_summary">Android Auto को कॉल स्क्रीन के ऊपर वापस लाता है। हो सकता है हर यूनिट पर काम न करे।</string>
     <string name="keep_calls_on_phone">कॉल फ़ोन पर ही रखें</string>
     <string name="keep_calls_on_phone_summary">Android Auto के दौरान कॉल फ़ोन पर रहती हैं। आवाज़ फ़ोन से आती है।</string>
-    <string name="keep_calls_on_phone_description">Android Auto चलने के दौरान कॉल फ़ोन पर ही रहती हैं। कुछ यूनिट पर ऐप यूनिट से फ़ोन के लिए अपना हैंड्स-फ़्री बंद करने को कहता है। बाकी पर वह फ़ोन का हैंड्स-फ़्री कनेक्शन थामे रखता है, इसलिए इस यूनिट का अपना ब्लूटूथ फ़ोन ऐप उसे इस्तेमाल नहीं कर सकता। कॉल फ़ोन पर बजती हैं और फ़ोन के माइक्रोफ़ोन से होती हैं, और यूनिट की कॉल स्क्रीन नहीं दिखती। कॉल की आवाज़ कार के स्पीकर से नहीं आती। Android Auto खत्म होने के बाद हो सकता है कि यह यूनिट कॉल न ले पाए, जब तक फ़ोन उससे दोबारा कनेक्ट न हो। इसे तभी चालू करें जब इस यूनिट से कॉल की आवाज़ खराब हो या उसकी कॉल स्क्रीन Android Auto को ढक ले।</string>
+    <string name="keep_calls_on_phone_description">Android Auto चलने के दौरान कॉल फ़ोन पर ही रहती हैं। Open Headunit फ़ोन का हैंड्स-फ़्री कनेक्शन थामे रखता है, इसलिए स्कूटर का अपना ब्लूटूथ फ़ोन ऐप उसे इस्तेमाल नहीं कर सकता। कॉल फ़ोन पर बजती हैं और फ़ोन के माइक्रोफ़ोन से होती हैं, और स्कूटर की कॉल स्क्रीन नहीं दिखती। कॉल की आवाज़ स्कूटर के स्पीकर से नहीं आती। Android Auto खत्म होने के बाद हो सकता है कि स्कूटर कॉल न ले पाए, जब तक फ़ोन उससे दोबारा कनेक्ट न हो। इसे तभी चालू करें जब स्कूटर से कॉल की आवाज़ खराब हो या उसकी कॉल स्क्रीन Android Auto को ढक ले।</string>
     <string name="show_over_lock_screen">लॉक स्क्रीन के ऊपर दिखाएँ</string>
     <string name="show_over_lock_screen_summary">लॉक रहने पर भी मैप और दिशा-निर्देश दिखते रहते हैं। टच और बटन काम नहीं करते।</string>
     <string name="show_over_lock_screen_help">Android Auto की तस्वीर को लॉक स्क्रीन के ऊपर दिखाता है, ताकि अनलॉक किए बिना मैप और दिशा-निर्देश पढ़े जा सकें। जब तक यह यूनिट लॉक है, फ़ोन तक कुछ नहीं पहुँचता: टच, बटन, रोटरी कंट्रोलर और वॉइस बटन रोक दिए जाते हैं, और मैप सामने लाया जाता है। एकमात्र अपवाद “लॉक रहने पर जेस्चर” है, जो ट्रैक और प्लेबैक के लिए मीडिया कुंजियाँ भेज सकता है। अपने PIN, पैटर्न या पासवर्ड से अनलॉक करने के लिए Back दबाएँ; उसके बाद सब कुछ सामान्य रूप से काम करता है। फ़ोन पर संगीत, कॉल और वॉइस असिस्टेंट पर कोई असर नहीं पड़ता।</string>
@@ -1298,7 +1298,7 @@
     <string name="relock_idle_summary">कुछ समय तक उपयोग न होने पर यूनिट लॉक करता है। लॉक व्यू स्क्रीन पर रहता है।</string>
     <string name="relock_idle_help">अनलॉक की गई यूनिट तब तक खुली रहती है जब तक उसकी स्क्रीन चालू है, और प्रोजेक्शन स्क्रीन को चालू रखता है। यहाँ समय सेट करने पर, उतने समय तक प्रोजेक्शन को न छूने और कोई कुंजी न दबाने पर यूनिट अपने आप लॉक हो जाती है। स्क्रीन एक पल के लिए अंधेरी होती है, फिर लॉक व्यू दोबारा दिखाती है। इसके लिए स्क्रीन बंद करने की अनुमति चाहिए, और समय तभी गिना जाता है जब प्रोजेक्शन सामने हो।</string>
     <string name="kill_on_disconnect_warning_title">चेतावनी</string>
-    <string name="kill_on_disconnect_warning">नीचे दी गई फिर से कनेक्ट होने की सेटिंग, डिसकनेक्ट होने पर ऐप बंद करने की सेटिंग से टकराएंगी:\n\n%1$s\n\nहेड यूनिट चालू होने पर शुरुआती कनेक्शन की आपकी सेटिंग (अपने-आप कनेक्ट होना, अपने-आप शुरू होना) अब भी काम करेंगी। लेकिन पहली बार डिसकनेक्ट होने के बाद ऐप फिर से कनेक्ट होने की कोशिश करने के बजाय तुरंत बंद हो जाएगा।\n\nध्यान दें: कुछ आफ़्टरमार्केट हेड यूनिट पूरी तरह बंद नहीं होतीं, बल्कि हाइबरनेट हो जाती हैं, जैसे फ़ोन की स्क्रीन लॉक हो जाती है पर फ़ोन बंद नहीं होता। यह विकल्प चालू होने पर ऐप पहली बार डिसकनेक्ट होने के बाद बंद हो जाएगा और अगली बार इग्निशन चालू करने पर अपने-आप दोबारा नहीं खुल सकता।\n\nक्या आप ऊपर दी गई फिर से कनेक्ट होने की सेटिंग बंद करना चाहते हैं?</string>
+    <string name="kill_on_disconnect_warning">नीचे दी गई फिर से कनेक्ट होने की सेटिंग, डिसकनेक्ट होने पर ऐप बंद करने की सेटिंग से टकराएंगी:\n\n%1$s\n\nस्कूटर चालू होने पर शुरुआती कनेक्शन की आपकी सेटिंग (अपने-आप कनेक्ट होना, अपने-आप शुरू होना) अब भी काम करेंगी। लेकिन पहली बार डिसकनेक्ट होने के बाद ऐप फिर से कनेक्ट होने की कोशिश करने के बजाय तुरंत बंद हो जाएगा।\n\nध्यान दें: हो सकता है स्कूटर की स्क्रीन कभी पूरी तरह बंद न हो, बल्कि स्लीप में चली जाए, जैसे फ़ोन की स्क्रीन लॉक हो जाती है पर फ़ोन बंद नहीं होता। यह विकल्प चालू होने पर ऐप पहली बार डिसकनेक्ट होने के बाद बंद हो जाएगा और अगली बार स्कूटर चालू करने पर अपने-आप दोबारा नहीं खुल सकता।\n\nक्या आप ऊपर दी गई फिर से कनेक्ट होने की सेटिंग बंद करना चाहते हैं?</string>
     <string name="kill_on_disconnect_disable_and_enable">बंद करें और चालू करें</string>
     <string name="kill_on_disconnect_enable_anyway">फिर भी चालू करें</string>
     <string name="kill_on_disconnect_conflicts_disabled">टकराने वाली सेटिंग बंद कर दी गई हैं</string>
@@ -1368,10 +1368,10 @@
     <string name="automation_connect_not_a_phone">पेयर किया गया यह डिवाइस फ़ोन नहीं है.</string>
     <string name="automation_connect_not_paired">यह ब्लूटूथ पता पेयर नहीं किया गया है.</string>
     <string name="automation_connect_live_session">दूसरा फ़ोन पहले से कनेक्ट है.</string>
-    <string name="native_aa_poke_not_running">इस हेड यूनिट पर वायरलेस ब्लूटूथ चालू नहीं है। सेटिंग जाँचें।</string>
+    <string name="native_aa_poke_not_running">स्कूटर पर वायरलेस ब्लूटूथ चालू नहीं है। सेटिंग जाँचें।</string>
     <string name="not_supported_nativeaa">नेटिव वायरलेस शायद सपोर्ट नहीं होता</string>
-    <string name="not_supported_nativeaa_desc">हो सकता है आपका डिवाइस नेटिव वायरलेस के लिए ज़रूरी ब्लूटूथ या वाई-फ़ाई सुविधाएँ सपोर्ट न करे। आप फिर भी आज़मा सकते हैं, लेकिन न चले तो \"वायरलेस हेल्पर\" या \"ऑटो (हेडयूनिट सर्वर)\" मोड इस्तेमाल करें।</string>
-    <string name="external_bt_nativeaa">इस हेड यूनिट पर नेटिव वायरलेस काम नहीं कर सकता</string>
+    <string name="not_supported_nativeaa_desc">हो सकता है स्कूटर नेटिव वायरलेस के लिए ज़रूरी ब्लूटूथ या वाई-फ़ाई सुविधाएँ सपोर्ट न करे। आप फिर भी आज़मा सकते हैं, लेकिन न चले तो \"वायरलेस हेल्पर\" या \"ऑटो (हेडयूनिट सर्वर)\" मोड इस्तेमाल करें।</string>
+    <string name="external_bt_nativeaa">इस स्कूटर पर नेटिव वायरलेस काम नहीं कर सकता</string>
     <string name="external_bt_nativeaa_desc">आपका फ़ोन इस यूनिट के अपने ब्लूटूथ मॉड्यूल (%1$s) से पेयर होता है, उस ब्लूटूथ से नहीं जो Android ऐप को देता है। इसलिए वायरलेस हैंडशेक कभी उस तक नहीं पहुँचेगा।\n\nयह ऐप उस मॉड्यूल तक सिर्फ़ ZJ/ZLink सेवा से पहुँच सकता है, जो इस यूनिट पर नहीं चल रही। इसके बजाय USB या कोई वाई-फ़ाई मोड इस्तेमाल करें।</string>
     <string name="external_bt_module_nativeaa">ZJ/ZLink मॉड्यूल से नेटिव वायरलेस</string>
     <string name="external_bt_module_nativeaa_desc">आपका फ़ोन इस यूनिट के अपने ब्लूटूथ मॉड्यूल (%1$s) से पेयर होता है, उस ब्लूटूथ से नहीं जो Android ऐप को देता है। इसलिए हैंडशेक मॉड्यूल की ZJ/ZLink सेवा से भेजा जाएगा।\n\nयह प्रयोगात्मक है और यही सेवा एकमात्र रास्ता है। अगर आपके फ़ोन पर Android Auto शुरू ही न हो, तो USB या कोई वाई-फ़ाई मोड इस्तेमाल करें।</string>
@@ -1518,7 +1518,7 @@
     <string name="connection_issue_banner_video_link_too_slow">वीडियो के लिए वाई-फ़ाई लिंक बहुत धीमा था, इसलिए ऐप फ़ोन से ज़्यादा से ज़्यादा 30 FPS पर 720p माँगता है। कम रिज़ॉल्यूशन खुद चुनने के लिए टैप करें। 5 GHz नेटवर्क भी मदद करता है।</string>
     <string name="connection_issue_banner_five_ghz_channel_refused">यह यूनिट आपके चुने 5 GHz चैनल पर नहीं चली और उसने ऐसा चैनल चुना जो कुछ फ़ोन नहीं देख पाते। वाई-फ़ाई डायरेक्ट को 2.4 GHz पर करने के लिए टैप करें, जो हर जगह चलता है।</string>
     <string name="connection_issue_banner_headunit_server_deaf">आपके फ़ोन पर Android Auto का हेड यूनिट सर्वर जवाब देना बंद कर चुका है। फ़ोन पर Android Auto की डेवलपर सेटिंग में उसे रोकें और फिर शुरू करें।</string>
-    <string name="connection_issue_banner_aa_projection_role">इस डिवाइस पर Android Auto के पास कार प्रोजेक्शन की भूमिका नहीं है, जो Android 13 और उसके बाद के वर्शन के लिए ज़रूरी है। इसलिए सेल्फ़ मोड के कनेक्ट होते ही वह बंद हो जाता है। सेल्फ़ मोड सिर्फ़ वहीं काम करता है जहाँ Android Auto इस भूमिका वाला सिस्टम ऐप है।</string>
+    <string name="connection_issue_banner_aa_projection_role">इस डिवाइस पर Android Auto के पास प्रोजेक्शन की भूमिका नहीं है, जो Android 13 और उसके बाद के वर्शन के लिए ज़रूरी है। इसलिए सेल्फ़ मोड के कनेक्ट होते ही वह बंद हो जाता है। सेल्फ़ मोड सिर्फ़ वहीं काम करता है जहाँ Android Auto इस भूमिका वाला सिस्टम ऐप है।</string>
     <string name="connection_issue_banner_stale_endpoint">आपका फ़ोन इस यूनिट का पुराना नेटवर्क पता आज़मा रहा है। अगर कनेक्ट न हो, तो फ़ोन पर Android Auto में इस यूनिट को भूल जाएं और फिर से कनेक्ट करें।</string>
     <string name="connection_issue_banner_hands_free_held">कोई दूसरा डिवाइस इस यूनिट का हैंड्स-फ़्री कनेक्शन इस्तेमाल कर रहा है, जो Android Auto के लिए ज़रूरी है। उस डिवाइस को डिसकनेक्ट करें, यूनिट फिर कोशिश करेगी।</string>
     <string name="connection_issue_banner_hands_free_record_refused">इस यूनिट के ब्लूटूथ ने वह हैंड्स-फ़्री सेटअप नहीं माना जो Android Auto को चाहिए, इसलिए वायरलेस शुरू नहीं हो सकता। केबल या दूसरे वायरलेस मोड में इसकी ज़रूरत नहीं पड़ती।</string>
@@ -1578,7 +1578,7 @@
     <string name="native_aa_setup_qr_no_credentials">इस यूनिट का नेटवर्क नाम या पासवर्ड अभी पता नहीं है। हॉटस्पॉट चालू करें या ऊपर इन्हें खुद दर्ज करें।</string>
     <string name="native_aa_setup_qr_no_bssid">इस यूनिट का वाई-फ़ाई पता (BSSID) पढ़ा नहीं जा सका। Android Auto ऐसे नेटवर्क को स्वीकार नहीं करता जिसे किसी एक नेटवर्क से जोड़ा न जा सके।</string>
     <string name="native_aa_setup_qr_no_address">उस नेटवर्क पर इस यूनिट का अपना पता अभी पता नहीं है।</string>
-    <string name="native_aa_setup_qr_no_bluetooth">इस यूनिट का ब्लूटूथ पता पढ़ा नहीं जा सका, जबकि फ़ोन को बाद में इस हेड यूनिट को पहचानने के लिए इसकी ज़रूरत होती है। इसे वायरलेस कनेक्शन में दर्ज करें। जोड़ा गया फ़ोन इसे इस डिवाइस के बगल में गियर आइकन के नीचे दिखाता है।</string>
+    <string name="native_aa_setup_qr_no_bluetooth">स्कूटर का ब्लूटूथ पता पढ़ा नहीं जा सका, जबकि फ़ोन को बाद में स्कूटर को पहचानने के लिए इसकी ज़रूरत होती है। इसे वायरलेस कनेक्शन में दर्ज करें। जोड़ा गया फ़ोन इसे इस डिवाइस के बगल में गियर आइकन के नीचे दिखाता है।</string>
     <string name="native_aa_setup_qr_dongle">इस यूनिट का ब्लूटूथ नाम वायरलेस डोंगल जैसा दिखता है, जिसे फ़ोन दूसरी तरह का डिवाइस मानता है। इस यूनिट पर ब्लूटूथ का नाम बदलें और फिर से कोशिश करें।</string>
 
     <!-- QR Code Generator -->
@@ -1739,13 +1739,13 @@
     <string name="native_driver_selection_timeout">ऑटो-कनेक्ट उलटी गिनती</string>
     <string name="native_driver_selection_timeout_help">ऑटो में, जब ड्राइवर सूची खुलती है, वह उलटी गिनती करती है और फिर सबसे संभावित फ़ोन से जुड़ जाती है। यह उलटी गिनती तय करता है, 3 से 30 सेकंड तक। खुद चुनने के लिए अंत से पहले किसी फ़ोन पर टैप करें। हमेशा पूछें में उलटी गिनती नहीं होती।</string>
     <string name="switch_driver">फ़ोन बदलें</string>
-    <string name="driver_device_connected">वाहन में / कनेक्ट किया गया</string>
+    <string name="driver_device_connected">स्कूटर पर / कनेक्ट किया गया</string>
     <string name="driver_device_paired">जोड़ा गया</string>
     <string name="driver_device_disconnected">कनेक्ट नहीं है, चालू किया जाएगा</string>
     <string name="driver_device_preferred">पसंदीदा</string>
     <string name="driver_device_last_used">आख़िरी बार कनेक्ट किया गया</string>
     <string name="driver_selection_auto_in">%1$d सेकंड में %2$s से अपने-आप कनेक्ट हो रहा है...</string>
-    <string name="driver_selection_dialog_title">ड्राइवर फ़ोन चुनें</string>
+    <string name="driver_selection_dialog_title">राइडर का फ़ोन चुनें</string>
     <string name="connecting_driver">%s के साथ Android Auto शुरू हो रहा है</string>
     <string name="connecting_driver_carplay">%s के साथ CarPlay शुरू हो रहा है</string>
     <string name="connecting_driver_disconnected">%s कनेक्ट नहीं है, उसे चालू किया जा रहा है...</string>
@@ -1940,16 +1940,16 @@
     <string name="auto_restart_wifi_root_granted">रूट एक्सेस मिल गया। वाई-फ़ाई डायरेक्ट अटकने पर वाई-फ़ाई अपने आप रीस्टार्ट हो जाएगा।</string>
     <string name="auto_restart_wifi_title">वाई-फ़ाई डायरेक्ट अटकने पर वाई-फ़ाई रीस्टार्ट करें</string>
     <string name="auto_restart_wifi_unavailable">इस यूनिट पर रूट या लोकल ADB नहीं है, इसलिए बैनर एक टैप में वाई-फ़ाई रीस्टार्ट करने का विकल्प देगा।</string>
-    <string name="bt_manufacturer_devices_android_unavailable">हेड यूनिट ने ये डिवाइस अपनी ब्लूटूथ सूची में सेव किए हैं:\n\n%1$s\n\nAndroid की ब्लूटूथ सूची अभी उपलब्ध नहीं है। सिर्फ़ यह सेव की गई सूची Android ब्लूटूथ ट्रिगर या फ़ोन को जगाने के लिए इस्तेमाल नहीं हो सकती। इससे यह पता नहीं चलता कि ये डिवाइस जुड़े हैं या Android Auto कनेक्शन उपलब्ध है।</string>
-    <string name="bt_manufacturer_devices_message">हेड यूनिट ने ये डिवाइस अपनी ब्लूटूथ सूची में सेव किए हैं:\n\n%1$s\n\nAndroid इन्हें पेयर किए हुए डिवाइस के रूप में नहीं दिखाता। यहाँ इन्हें Android ब्लूटूथ ट्रिगर या फ़ोन को जगाने के लिए नहीं चुना जा सकता। इस सेव की गई सूची से यह पता नहीं चलता कि ये डिवाइस जुड़े हैं या Android Auto कनेक्शन उपलब्ध है।</string>
-    <string name="bt_manufacturer_devices_title">हेड यूनिट से पेयर किए गए डिवाइस</string>
+    <string name="bt_manufacturer_devices_android_unavailable">स्कूटर ने ये डिवाइस अपनी ब्लूटूथ सूची में सेव किए हैं:\n\n%1$s\n\nAndroid की ब्लूटूथ सूची अभी उपलब्ध नहीं है। सिर्फ़ यह सेव की गई सूची Android ब्लूटूथ ट्रिगर या फ़ोन को जगाने के लिए इस्तेमाल नहीं हो सकती। इससे यह पता नहीं चलता कि ये डिवाइस जुड़े हैं या Android Auto कनेक्शन उपलब्ध है।</string>
+    <string name="bt_manufacturer_devices_message">स्कूटर ने ये डिवाइस अपनी ब्लूटूथ सूची में सेव किए हैं:\n\n%1$s\n\nAndroid इन्हें पेयर किए हुए डिवाइस के रूप में नहीं दिखाता। यहाँ इन्हें Android ब्लूटूथ ट्रिगर या फ़ोन को जगाने के लिए नहीं चुना जा सकता। इस सेव की गई सूची से यह पता नहीं चलता कि ये डिवाइस जुड़े हैं या Android Auto कनेक्शन उपलब्ध है।</string>
+    <string name="bt_manufacturer_devices_title">स्कूटर से पेयर किए गए डिवाइस</string>
     <string name="connection_issue_banner_wifi_direct_stuck">इस यूनिट पर वाई-फ़ाई डायरेक्ट अटका हुआ है और सिर्फ़ वाई-फ़ाई रीस्टार्ट करने से ही छूटेगा। वाई-फ़ाई रीस्टार्ट करने के लिए टैप करें।</string>
     <string name="hct_aa_bluetooth_busy">ब्लूटूथ व्यस्त है। Android Auto चालू कॉल या कनेक्शन को रीस्टार्ट नहीं करेगा।</string>
-    <string name="hct_aa_handoff_unavailable">हेड यूनिट ने Android Auto कनेक्शन नहीं दिया। Open Headunit ने यह कोशिश रोक दी है।</string>
-    <string name="hct_aa_no_paired_phone">हेड यूनिट की ब्लूटूथ सूची में कोई सेव किया हुआ फ़ोन नहीं मिला। हेड यूनिट के ब्लूटूथ ऐप से अपना फ़ोन पेयर करें, फिर उसे यहाँ चुनें।</string>
+    <string name="hct_aa_handoff_unavailable">स्कूटर ने Android Auto कनेक्शन नहीं दिया। Open Headunit ने यह कोशिश रोक दी है।</string>
+    <string name="hct_aa_no_paired_phone">स्कूटर की ब्लूटूथ सूची में कोई सेव किया हुआ फ़ोन नहीं मिला। स्कूटर की ब्लूटूथ सेटिंग में अपना फ़ोन पेयर करें, फिर उसे यहाँ चुनें।</string>
     <string name="hct_aa_selection_pending">फ़ोन का पिछला कनेक्शन अभी प्रोसेस हो रहा है। इस चयन ने उसकी जगह नहीं ली है।</string>
-    <string name="hct_aa_waiting_existing_bluetooth">ब्लूटूथ पहले से जुड़ा है। हेड यूनिट के Android Auto खोलने का इंतज़ार है। मौजूदा कनेक्शन रीस्टार्ट नहीं होगा।</string>
-    <string name="hct_aa_wake_unconfirmed">हेड यूनिट ने Android Auto कनेक्शन पूरा नहीं किया। दोबारा कोशिश करने के लिए फ़ोन फिर से चुनें, या उसकी ब्लूटूथ सेटिंग से दोबारा कनेक्ट करें। Open Headunit अब भी Android Auto का इंतज़ार कर रहा है।</string>
+    <string name="hct_aa_waiting_existing_bluetooth">ब्लूटूथ पहले से जुड़ा है। स्कूटर के Android Auto खोलने का इंतज़ार है। मौजूदा कनेक्शन रीस्टार्ट नहीं होगा।</string>
+    <string name="hct_aa_wake_unconfirmed">स्कूटर ने Android Auto कनेक्शन पूरा नहीं किया। दोबारा कोशिश करने के लिए फ़ोन फिर से चुनें, या उसकी ब्लूटूथ सेटिंग से दोबारा कनेक्ट करें। Open Headunit अब भी Android Auto का इंतज़ार कर रहा है।</string>
     <string name="wifi_restart_failed">वाई-फ़ाई रीस्टार्ट नहीं हो सका। इसे यहाँ बंद करके फिर चालू करें।</string>
     <string name="wifi_restart_running">वाई-फ़ाई रीस्टार्ट हो रहा है…</string>
     <string name="hct_aa_wake_not_sent">कनेक्शन की स्थिति बदल गई, इसलिए फ़ोन का दोबारा कनेक्शन शुरू नहीं हुआ। मौजूदा कनेक्शन गतिविधि पूरी होने के बाद फिर कोशिश करें।</string>
