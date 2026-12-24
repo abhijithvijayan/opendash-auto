@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    OpenDash Auto: after half a minute with nothing connected, one likely cause and one button
+    (NotConnectedHint). HomeFragment fills and paints it; gone otherwise.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scooter_hint"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/home_card_padding_h"
+    android:paddingRight="@dimen/home_card_padding_h"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/scooter_hint_title"
+            style="@style/HomeCardText"
+            android:maxLines="1"
+            android:text="@string/scooter_hint_title"
+            android:textSize="@dimen/home_card_subtitle"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/scooter_hint_text"
+            style="@style/HomeCardText"
+            android:layout_marginTop="2dp"
+            android:maxLines="2"
+            android:textSize="@dimen/home_card_subtitle" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/scooter_hint_button"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/home_secondary_cta_height"
+        android:layout_marginLeft="16dp"
+        android:paddingLeft="28dp"
+        android:paddingRight="28dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:clickable="true"
+        android:focusable="true"
+        android:textSize="@dimen/home_secondary_cta_text"
+        android:textStyle="bold" />
+
+</LinearLayout>

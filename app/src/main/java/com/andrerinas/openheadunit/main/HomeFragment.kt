@@ -236,6 +236,7 @@ class HomeFragment : Fragment() {
         sidebarAppsButton = container.findViewById(R.id.sidebar_apps_button)
         primaryAction = container.findViewById(R.id.home_primary_action)
         primaryCancel = container.findViewById(R.id.home_primary_cancel)
+        container.findViewById<View>(R.id.scooter_hint_button)?.setOnClickListener { onScooterHintClicked() }
         favoriteSlots = HomeUiHelper.favoriteSlotIds.mapNotNull { container.findViewById(it) }
         pageCount = 1
         widgetRowOverflows = false
@@ -570,6 +571,7 @@ class HomeFragment : Fragment() {
         HomeUiHelper.applyHotspotWait(ctx, root, waiting)
         renderWifiStatus()
         renderHomeInfo()
+        renderScooterHint(ctx, root, decision, palette)
         reportBringUpOwner()
         // Cancel, the progress bar and the step come and go with the status, so the lines that fit
         // change with it, not only with the layout.
@@ -639,6 +641,97 @@ class HomeFragment : Fragment() {
         if (decision?.tiles?.get(connection) != HomePrimaryPolicy.TileState.CONNECTING) return false
         showFirstPage(animate = true)
         return true
+    }
+
+    // OpenDash Auto: when the wait without a connection began, and the render due when it is up.
+    private var hintIdleSinceMs: Long? = null
+    private var hintJob: Job? = null
+    private var hintCause: `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause? = null
+
+    /**
+     * After half a minute with nothing on its way, one likely cause and one button under the card
+     * (NotConnectedHint). Gone while a connection comes up or runs.
+     */
+    private fun renderScooterHint(ctx: Context, root: View, decision: HomePrimaryPolicy.Decision, palette: HomeUiHelper.Palette) {
+        val idle = decision.status == HomePrimaryPolicy.Status.READY ||
+            decision.status == HomePrimaryPolicy.Status.WAITING ||
+            decision.status == HomePrimaryPolicy.Status.SEARCHING
+        if (!idle) {
+            hintIdleSinceMs = null
+            hintJob?.cancel()
+            hintCause = null
+            HomeUiHelper.applyScooterHint(ctx, root, palette, null, null)
+            return
+        }
+        val now = SystemClock.elapsedRealtime()
+        val since = hintIdleSinceMs ?: now.also { hintIdleSinceMs = it }
+        val left = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.remainingMs(since, now)
+        if (left > 0) {
+            HomeUiHelper.applyScooterHint(ctx, root, palette, null, null)
+            if (hintJob?.isActive != true) {
+                hintJob = viewLifecycleOwner.lifecycleScope.launch {
+                    delay(left)
+                    renderHome()
+                }
+            }
+            return
+        }
+        val cause = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.cause(pairedPhoneCount(ctx), onPhoneHotspot(ctx))
+        if (cause != hintCause) AppLog.i("HomeFragment: not connected after a while, suggesting ${cause.name.lowercase()}")
+        hintCause = cause
+        val (text, button) = when (cause) {
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_PHONE -> R.string.scooter_hint_pair to R.string.scooter_hint_pair_button
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.START_SERVER -> R.string.scooter_hint_server to R.string.scooter_hint_server_button
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.WAKE_PHONE -> R.string.scooter_hint_wake to R.string.scooter_hint_wake_button
+        }
+        HomeUiHelper.applyScooterHint(ctx, root, palette, getString(text), getString(button))
+    }
+
+    private fun onScooterHintClicked() {
+        when (hintCause ?: return) {
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_PHONE -> try {
+                startActivity(Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS))
+            } catch (e: Exception) {
+                AppLog.w("HomeFragment: Bluetooth settings unavailable: ${e.message}")
+            }
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.START_SERVER ->
+                MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+                    .setTitle(R.string.scooter_hint_server_title)
+                    .setMessage(R.string.scooter_hint_server_steps)
+                    .setPositiveButton(R.string.close, null)
+                    .show()
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.WAKE_PHONE -> {
+                hintIdleSinceMs = null
+                onWifiClicked()
+                renderHome()
+            }
+        }
+    }
+
+    /** Null when the paired devices cannot be read, so a phone that is there is not called missing. */
+    private fun pairedPhoneCount(ctx: Context): Int? {
+        if (!BluetoothHelper.canReadPairedDevices(ctx)) return null
+        return BluetoothHelper.pairedDevicesOrEmpty(ctx).count {
+            BluetoothHelper.classifyDevice(it, com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.DriverCandidatePolicy.Pin.NONE).verdict !=
+                com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.DriverCandidatePolicy.Verdict.NOT_A_PHONE
+        }
+    }
+
+    /** The scooter joined to a network whose gateway could be a phone running the head unit server. */
+    private fun onPhoneHotspot(ctx: Context): Boolean = try {
+        val wifi = ctx.applicationContext.getSystemService(Context.WIFI_SERVICE) as? android.net.wifi.WifiManager
+        @Suppress("DEPRECATION")
+        val raw = wifi?.dhcpInfo?.gateway
+        val gateway = raw?.let {
+            com.andrerinas.openheadunit.connection.wifi.DhcpGatewayFormat.toDottedQuad(
+                it, swapBytes = java.nio.ByteOrder.nativeOrder() == java.nio.ByteOrder.BIG_ENDIAN
+            )
+        }
+        `in`.abhijithvijayan.opendash.auto.PhoneServerProbe.target(
+            com.andrerinas.openheadunit.utils.NetworkAddresses.stationIpv4(ctx), gateway
+        ) != null
+    } catch (e: Exception) {
+        false
     }
 
     private fun onPrimaryCancelClicked() {
@@ -2620,6 +2713,8 @@ class HomeFragment : Fragment() {
 
     override fun onPause() {
         super.onPause()
+        hintJob?.cancel()
+        hintIdleSinceMs = null
         driverCountdownTimer?.cancel()
         driverCountdownTimer = null
         stopHomeInfo()

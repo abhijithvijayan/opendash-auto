@@ -110,7 +110,7 @@
                 app:srcCompat="@drawable/ic_power_white" />
             <com.andrerinas.openheadunit.view.WordFitTextView
                 style="@style/HomeTileLabel.Wrap"
-                android:text="@string/exit" />
+                android:text="@string/home_back_to_dashboard" />
         </LinearLayout>
 
         <LinearLayout
@@ -150,6 +150,8 @@
                 android:showDividers="middle">
 
                 <include layout="@layout/view_home_primary_card" />
+
+                <include layout="@layout/view_scooter_hint" />
 
                 <include layout="@layout/view_home_favorites" />
 

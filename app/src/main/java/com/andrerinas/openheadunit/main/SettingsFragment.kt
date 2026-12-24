@@ -145,58 +145,7 @@ class SettingsFragment : Fragment() {
     // The complete, unfiltered list built by updateSettingsList(); rendering filters this.
     private var fullSettingsList: List<SettingItem> = emptyList()
 
-    // Curated everyday options shown in the Basic tab. Advanced shows everything.
-    // Wireless items here only appear in Basic when the user connects wirelessly (see filterSettings).
-    private val basicSettingIds = setOf(
-        // General
-        "autoOptimize", "projectionPlatform", "connectionMode", "appLanguage", "listenForUsbDevices", "autoRequestUsbPermission", "usbWirelessDongle",
-        // Apple CarPlay
-        "carPlayBoxEnabled", "carPlayNativeEnabled", "carPlayNativeStatus", "carPlayIdentityImport", "carPlayBluetoothAddress",
-        "carPlayWirelessLink", "carPlayNetworkSsid", "carPlayNetworkPassword",
-        // Wireless (shown in Basic only when WiFi is among the selected connection modes).
-        // The hotspot entries come along with the transport choice: they only render once Hotspot
-        // is picked, and on a device that will not let an app read its hotspot configuration the
-        // manual name is the only way to finish setting the route up.
-        "wifiConnectionMode",
-        // Headunit Server (Auto) only. Which network the two share is the one thing a user on the
-        // phone's hotspot has to say for the unit to wait for it, and it decides nothing else.
-        "headunitServerNetwork", "headunitServerAutoWifiScan",
-        "nativeApTransport", "useSystemHotspot", "hotspotBand",
-        // The WiFi Direct band, for the same reason as the hotspot one beside it: it is the first
-        // thing to try when a wireless session connects and shows no picture, and a user sent to
-        // Advanced to find it is a user who never finds it.
-        "wifiDirectBand",
-        // And the channel within the band, which is the same kind of first thing to try: a
-        // network on a channel the phone's regulatory domain forbids is one it never lists.
-        "fiveGhzChannel",
-        "hotspotSsidOverride", "hotspotPasswordOverride",
-        // "What is my head unit's WiFi password" is an everyday question, not an Advanced one.
-        "wifiDirectLastNetwork", "wifiDirectGroupIdentity",
-        // Which phone Native AA wakes: the first thing to set when two phones share the car.
-        "nativePhones", "nativeOnlyListedPhones",
-        // Which Bluetooth the phone pairs with, and the ESP32 relay page it leads to once chosen.
-        "bluetoothLink", "Esp32Relay",
-        "hotspotInterfaceOverride",
-        // Dark mode
-        "darkModeSettings",
-        // Automation
-        "autoStartSettings", "autoConnectSettings", "enableCarLauncher",
-        // Navigation
-        "gpsNavigation",
-        // Graphic
-        "resolution", "dpiPixelDensity", "viewMode", "screenOrientation", "displays",
-        "startInFullscreenMode",
-        // Theming
-        "loadingScreen", "customization",
-        // Video
-        "videoCodec", "fpsLimit",
-        // Input
-        "keymap",
-        // Audio
-        "enableAudioSink", "audioStreamSettings", "audioMatchingMode", "audioMatchingModeHint", "useAAudioOutput", "micSettings", "audioVolumeOffsets",
-        // Info
-        "version", "about", "support"
-    )
+    // OpenDash Auto: the Basic tab lists ScooterSettings.BASIC (see filterSettings).
 
     // Local state to hold changes before saving
     private val pending = SettingsPendingCopy()
@@ -3602,12 +3551,13 @@ class SettingsFragment : Fragment() {
     // The rules live in SettingsFilterPolicy so they can be tested without the views.
     private fun filterSettings(full: List<SettingItem>): List<SettingItem> =
         SettingsFilterPolicy.filter(
-            items = full,
+            // OpenDash Auto: only the rows a scooter can use, and its own short Basic page.
+            items = `in`.abhijithvijayan.opendash.auto.ScooterSettings.visible(full),
             query = searchQuery,
             advanced = settings.isAdvancedSettingsActive,
             showsUsb = settings.showsUsb(),
             showsWifi = settings.showsWifi(),
-            basicIds = basicSettingIds,
+            basicIds = `in`.abhijithvijayan.opendash.auto.ScooterSettings.BASIC,
             text = { getString(it) },
             showsAndroidAuto = settings.showsAndroidAuto(),
             showsCarPlay = settings.showsCarPlay(),

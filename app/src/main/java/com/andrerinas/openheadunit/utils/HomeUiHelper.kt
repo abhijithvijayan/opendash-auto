@@ -703,6 +703,37 @@ object HomeUiHelper {
     }
 
     /**
+     * OpenDash Auto: the "Not connected yet?" strip under the card, a neutral panel with one
+     * button in every look, so it never outshines the card. [text] null hides it.
+     */
+    fun applyScooterHint(context: Context, rootView: View, palette: Palette, text: String?, button: String?) {
+        val hint = rootView.findViewById<View>(R.id.scooter_hint) ?: return
+        if (text == null || button == null) {
+            hint.visibility = View.GONE
+            return
+        }
+        val resources = context.resources
+        val strokePx = dp(context, 1)
+        val radius = resources.getDimension(R.dimen.home_secondary_cta_height) / 2f
+        hint.background = shape(palette.panel, resources.getDimension(R.dimen.home_panel_radius), palette.panelStroke, strokePx)
+        rootView.findViewById<TextView>(R.id.scooter_hint_title)?.setTextColor(palette.text)
+        rootView.findViewById<TextView>(R.id.scooter_hint_text)?.apply {
+            setTextColor(palette.textMuted)
+            this.text = text
+        }
+        rootView.findViewById<TextView>(R.id.scooter_hint_button)?.apply {
+            background = pressable(
+                palette.ripple,
+                { shape(palette.tile, radius, palette.tileStroke, strokePx) },
+                { shape(palette.tilePressed, radius, palette.tileStroke, strokePx) }
+            )
+            setTextColor(palette.text)
+            this.text = button
+        }
+        hint.visibility = View.VISIBLE
+    }
+
+    /**
      * The card while the main button waits for the unit to join the phone's hotspot: the
      * subtitle says so, and Cancel stands where the main button was, since pressing that again
      * would only ask for the same thing. Runs after [applyPrimaryCard], whose choices it leaves

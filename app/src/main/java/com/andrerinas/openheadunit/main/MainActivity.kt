@@ -1596,10 +1596,11 @@ class MainActivity : BaseActivity() {
                 }
                 return
             }
-            ConnectionIssue.BLUETOOTH_SENT_NO_DATA -> getString(R.string.wireless_mode)
-            ConnectionIssue.BSSID_UNAVAILABLE -> getString(R.string.static_bssid_title)
-            ConnectionIssue.HOTSPOT_CONFIG_UNREADABLE ->
-                getString(R.string.connection_issue_remedy_hotspot_query)
+            // OpenDash Auto: the wireless mode and the typed BSSID rows are not offered on a scooter;
+            // both remedies are in the banner text.
+            ConnectionIssue.BLUETOOTH_SENT_NO_DATA -> return
+            ConnectionIssue.BSSID_UNAVAILABLE -> return
+            ConnectionIssue.HOTSPOT_CONFIG_UNREADABLE -> getString(R.string.native_ap_transport)
             ConnectionIssue.HOTSPOT_NOT_RUNNING -> getString(R.string.auto_enable_hotspot)
             ConnectionIssue.LOCAL_HOTSPOT_FAILED -> getString(R.string.use_system_hotspot)
             ConnectionIssue.WIFI_DIRECT_GROUP_REFUSED -> getString(R.string.native_ap_transport)
