@@ -70,7 +70,11 @@
         android:protectionLevel="signature" />
 
     <!-- OpenDash's projection link (ProjectionContract.PERMISSION): signature-level, so granted
-         only when this app is signed with OpenDash's key. -->
+         only when this app is signed with OpenDash's key. Declared here as in OpenDash, so
+         whichever is installed first defines it and the grant holds in either order. -->
+    <permission
+        android:name="in.abhijithvijayan.opendash.permission.PROJECTION"
+        android:protectionLevel="signature" />
     <uses-permission android:name="in.abhijithvijayan.opendash.permission.PROJECTION" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
