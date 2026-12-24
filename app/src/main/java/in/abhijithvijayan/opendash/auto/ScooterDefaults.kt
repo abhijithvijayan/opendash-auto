@@ -31,7 +31,7 @@ object ScooterDefaults {
     const val CODEC = "H.264"
     val ORIENTATION = Settings.ScreenOrientation.LANDSCAPE
     const val VEHICLE_TYPE = VehicleTypePolicy.MOTORCYCLE
-    const val DISPLAY_NAME = "OpenDash Auto"
+    const val DISPLAY_NAME = "OpenAuto"
 
     /** Android Auto offers 30 or 60 frames a second: 60 only where the panel refreshes that fast. */
     fun fpsFor(refreshHz: Float): Int = if (refreshHz >= 59f) 60 else 30
