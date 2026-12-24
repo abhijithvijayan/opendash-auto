@@ -1017,8 +1017,8 @@ class SettingsFragment : Fragment() {
             }
         ))
 
-        // Projection platform: Android Auto, Apple CarPlay, or both.
-        items.add(SettingItem.SettingEntry(
+        // Projection platform: Android Auto, Apple CarPlay, or both. Not offered without CarPlay.
+        if (com.andrerinas.openheadunit.BuildConfig.CARPLAY) items.add(SettingItem.SettingEntry(
             stableId = "projectionPlatform",
             nameResId = R.string.projection_platform,
             helpResId = R.string.projection_platform_help,

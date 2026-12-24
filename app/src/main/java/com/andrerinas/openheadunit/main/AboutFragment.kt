@@ -35,6 +35,7 @@ class AboutFragment : Fragment() {
         val contentText = view.findViewById<TextView>(R.id.about_content_text)
         
         val sb = StringBuilder()
+        sb.append(getString(R.string.about_opendash_auto)).append("<br/><br/>")
         sb.append("<b>Special thanks to Mike Reidis for the original idea and android auto protocol and code.</b><br/>")
         sb.append("<a href=\"https://github.com/mikereidis/headunit\">https://github.com/mikereidis/headunit</a><br/><br/>")
         sb.append(getString(R.string.about_carplay_credit)).append("<br/><br/>")

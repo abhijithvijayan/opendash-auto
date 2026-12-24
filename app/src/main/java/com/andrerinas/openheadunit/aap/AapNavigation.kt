@@ -5,6 +5,7 @@ import com.andrerinas.openheadunit.aap.protocol.Channel
 import com.andrerinas.openheadunit.aap.protocol.proto.NavigationStatus
 import com.andrerinas.openheadunit.utils.AppLog
 import com.andrerinas.openheadunit.utils.Settings
+import `in`.abhijithvijayan.opendash.auto.OpenDashLink
 
 /**
  * Handles navigation messages from the ID_NAV channel from any Android Auto-enabled app
@@ -190,6 +191,8 @@ internal class AapNavigation(
         val copy = snapshot.copy()
         hasNavigationBroadcast = true
         presentation.submit(PresentationQueue.Slot.NAV_BROADCAST, BROADCAST_DEBOUNCE_MS) {
+            // OpenDash Auto: the same turn-by-turn to OpenDash's dashboard, when it is linked.
+            OpenDashLink.navigation(copy, stopped = navEventType == NAV_EVENT_TYPE_STOP)
             helper.sendFullNavigationBroadcast(copy, navEventType)
         }
     }
@@ -208,6 +211,7 @@ internal class AapNavigation(
 
     /** Called once on the serial presentation executor after pending updates are cancelled. */
     fun close() {
+        OpenDashLink.navigation(null, stopped = true)
         try {
             if (hasNavigationBroadcast) {
                 // A STOP inside the debounce window must survive disconnect. Use an empty owned

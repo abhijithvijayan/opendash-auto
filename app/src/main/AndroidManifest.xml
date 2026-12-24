@@ -17,6 +17,8 @@
         <package android:name="com.roadrover.carinfo" />
         <package android:name="com.dftc.carinput" />
         <package android:name="com.olaelectric.hmiclient" />
+        <!-- OpenDash, whose projection link this app binds during a session (Android 11+). -->
+        <package android:name="in.abhijithvijayan.opendash" />
         <!-- Tengshi stock UI: asked to hand the speakers back after its car screen. -->
         <package android:name="com.ts.MainUI" />
         <intent>
@@ -60,10 +62,20 @@
         android:name="android.hardware.bluetooth"
         android:required="false" />
 
+    <!-- Named after the installed package, so a build under another application id does not
+         claim the same permission as this one (Android refuses to install the second app that
+         declares a permission another signer already owns). -->
     <permission
-        android:name="com.andrerinas.headunitrevived.permission.NAVIGATION_UPDATE"
+        android:name="${applicationId}.permission.NAVIGATION_UPDATE"
         android:protectionLevel="signature" />
 
+    <!-- OpenDash's projection link (ProjectionContract.PERMISSION): signature-level, so granted
+         only when this app is signed with OpenDash's key. Declared here as in OpenDash, so
+         whichever is installed first defines it and the grant holds in either order. -->
+    <permission
+        android:name="in.abhijithvijayan.opendash.permission.PROJECTION"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="in.abhijithvijayan.opendash.permission.PROJECTION" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />

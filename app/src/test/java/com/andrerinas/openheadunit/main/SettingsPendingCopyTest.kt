@@ -2,6 +2,7 @@ package com.andrerinas.openheadunit.main
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.andrerinas.openheadunit.BuildConfig
 import com.andrerinas.openheadunit.connection.wifi.direct.StoredP2pIdentity
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.NativeDriverSelectionPolicy
 import com.andrerinas.openheadunit.utils.Settings
@@ -172,7 +173,8 @@ class SettingsPendingCopyTest {
         copy.carPlayBoxEnabled = true
         assertTrue(copy.differsFrom(settings))
         copy.carPlayBoxEnabled?.let { if (it != settings.carPlayBoxEnabled) settings.carPlayBoxEnabled = it }
-        assertTrue(settings.carPlayBoxEnabled)
+        // OpenDash Auto: with CarPlay built out (BuildConfig.CARPLAY false) the switch always reads off.
+        assertEquals(BuildConfig.CARPLAY, settings.carPlayBoxEnabled)
         copy.loadFrom(settings)
         assertFalse(copy.differsFrom(settings))
     }

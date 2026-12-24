@@ -1,5 +1,6 @@
 package com.andrerinas.openheadunit.utils
 
+import com.andrerinas.openheadunit.BuildConfig
 import com.andrerinas.openheadunit.connection.usb.UsbAutoStartPolicy
 import com.andrerinas.openheadunit.connection.usb.UsbPlugInPolicy
 import com.andrerinas.openheadunit.connection.usb.UsbSelectionPolicy
@@ -127,7 +128,7 @@ class Settings(private val context: Context) {
         }
 
     var resolutionId: Int
-        get() = prefs.getInt("resolutionId", 0)
+        get() = prefs.getInt("resolutionId", `in`.abhijithvijayan.opendash.auto.ScooterDefaults.RESOLUTION.id)
         set(value) = prefs.edit().putInt("resolutionId", value).apply()
 
     // How the video is fitted into the panel, in CSS object-fit terms: FILL stretches,
@@ -564,15 +565,15 @@ class Settings(private val context: Context) {
 
     var screenOrientation: ScreenOrientation
         get() {
-            val value = prefs.getInt(KEY_SCREEN_ORIENTATION, 0)
-            return ScreenOrientation.fromInt(value) ?: ScreenOrientation.SYSTEM
+            val value = prefs.getInt(KEY_SCREEN_ORIENTATION, `in`.abhijithvijayan.opendash.auto.ScooterDefaults.ORIENTATION.value)
+            return ScreenOrientation.fromInt(value) ?: `in`.abhijithvijayan.opendash.auto.ScooterDefaults.ORIENTATION
         }
         set(orientation) {
             prefs.edit().putInt(KEY_SCREEN_ORIENTATION, orientation.value).apply()
         }
 
     var dpiPixelDensity: Int
-        get() = prefs.getInt("dpi-pixel-density", 0) // Default 0 for Auto
+        get() = prefs.getInt("dpi-pixel-density", `in`.abhijithvijayan.opendash.auto.ScooterDefaults.DPI)
         set(value) {
             prefs.edit().putInt("dpi-pixel-density", value).apply()
         }
@@ -827,8 +828,9 @@ class Settings(private val context: Context) {
 
     var softwareVideoDecoder: SoftwareVideoDecoder
         get() {
-            val value = prefs.getInt("software-video-decoder", SoftwareVideoDecoder.BUNDLED_FFMPEG.value)
-            return SoftwareVideoDecoder.fromInt(value) ?: SoftwareVideoDecoder.BUNDLED_FFMPEG
+            // OpenDash Auto ships without the FFmpeg libraries, so the device's own decoder is the default.
+            val value = prefs.getInt("software-video-decoder", SoftwareVideoDecoder.DEVICE_MEDIACODEC.value)
+            return SoftwareVideoDecoder.fromInt(value) ?: SoftwareVideoDecoder.DEVICE_MEDIACODEC
         }
         set(value) { prefs.edit().putInt("software-video-decoder", value.value).apply() }
 
@@ -982,12 +984,12 @@ class Settings(private val context: Context) {
 
     /** Opens a plugged-in CarPlay box instead of ignoring it. Off until a real box and iPhone pass. */
     var carPlayBoxEnabled: Boolean
-        get() = prefs.getBoolean("carplay-box-enabled", false)
+        get() = BuildConfig.CARPLAY && prefs.getBoolean("carplay-box-enabled", false)
         set(value) { prefs.edit().putBoolean("carplay-box-enabled", value).apply() }
 
     /** Opens an iPhone itself, with no box. Off until an iPhone round passes. */
     var carPlayNativeEnabled: Boolean
-        get() = prefs.getBoolean("carplay-native-enabled", false)
+        get() = BuildConfig.CARPLAY && prefs.getBoolean("carplay-native-enabled", false)
         set(value) { prefs.edit().putBoolean("carplay-native-enabled", value).apply() }
 
     /** Which network wireless CarPlay puts the iPhone on. WiFi Direct unless the user picks a named network. */
@@ -1378,7 +1380,7 @@ class Settings(private val context: Context) {
         // Cosmetic: the phone shows this in its connection history and on the Android Auto
         // welcome screen. It is not the reported manufacturer, which stays "Google" unless
         // the user picks a real car brand — see the car step in OnboardingActivity.
-        get() = prefs.getString("vehicle-display-name", "Open Headunit")!!
+        get() = prefs.getString("vehicle-display-name", `in`.abhijithvijayan.opendash.auto.ScooterDefaults.DISPLAY_NAME)!!
         set(value) { prefs.edit().putString("vehicle-display-name", value).apply() }
 
     var vehicleMake: String
@@ -1393,12 +1395,16 @@ class Settings(private val context: Context) {
         get() = prefs.getString("vehicle-year", "2025")!!
         set(value) { prefs.edit().putString("vehicle-year", value).apply() }
 
+    /** The rider set make, model or year themselves; OpenDash's names for the scooter then stay out. */
+    fun hasStoredVehicleIdentity(): Boolean =
+        prefs.contains("vehicle-make") || prefs.contains("vehicle-model") || prefs.contains("vehicle-year")
+
     var vehicleId: String
         get() = prefs.getString("vehicle-id", "headlessunit-001")!!
         set(value) { prefs.edit().putString("vehicle-id", value).apply() }
 
     var vehicleType: Int
-        get() = VehicleTypePolicy.sanitised(prefs.getInt("vehicle-type", VehicleTypePolicy.CAR))
+        get() = VehicleTypePolicy.sanitised(prefs.getInt("vehicle-type", `in`.abhijithvijayan.opendash.auto.ScooterDefaults.VEHICLE_TYPE))
         set(value) { prefs.edit().putInt("vehicle-type", value).apply() }
 
     /**
@@ -1455,7 +1461,7 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putInt("wifi-connection-mode", value.id).apply() }
 
     var videoCodec: String
-        get() = prefs.getString("video-codec", "Auto")!!
+        get() = prefs.getString("video-codec", `in`.abhijithvijayan.opendash.auto.ScooterDefaults.CODEC)!!
         set(value) { prefs.edit().putString("video-codec", value).apply() }
 
     /** Requests only GAL 1.2, as releases before negotiation did. Applies at the next connection. */
@@ -1464,7 +1470,7 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putBoolean("gal-compatibility-mode", value).apply() }
 
     var fpsLimit: Int
-        get() = prefs.getInt("fps-limit", 60)
+        get() = prefs.getInt("fps-limit", `in`.abhijithvijayan.opendash.auto.ScooterDefaults.fps(context))
         set(value) { prefs.edit().putInt("fps-limit", value).apply() }
 
     /**
@@ -1685,6 +1691,7 @@ class Settings(private val context: Context) {
 
     var projectionPlatform: ProjectionPlatform
         get() {
+            if (!BuildConfig.CARPLAY) return ProjectionPlatform.ANDROID_AUTO
             val stored = ProjectionPlatform.fromKey(prefs.getString("projection-platform", null))
             if (stored != null) return stored
             val migrated = if (carPlayNativeEnabled || carPlayBoxEnabled) {

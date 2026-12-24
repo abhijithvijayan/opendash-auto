@@ -131,7 +131,7 @@ class AapNavigationHelper(
             destination = prepared.destination
         )
         val appContext = context.applicationContext
-        appContext.sendBroadcast(intent, NavigationUpdateIntent.BROADCAST_PERMISSION)
+        appContext.sendBroadcast(intent, NavigationUpdatePermission.of(appContext.packageName))
         // An app the user named cannot hold the signature permission, so its copy goes without
         // one. setPackage() makes that copy reach this one app and nothing else.
         NavigationUpdateSharePolicy.targetPackages(

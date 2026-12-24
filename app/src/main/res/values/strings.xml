@@ -9,7 +9,7 @@
     <string name="bt_manufacturer_devices_title">Devices paired through the head unit</string>
     <string name="bt_manufacturer_devices_message">The head unit saved these devices in its own Bluetooth list:\n\n%1$s\n\nAndroid does not list them as paired. They cannot be selected for Android Bluetooth triggers or phone wake-up here. This saved list does not tell us whether they are connected or whether an Android Auto connection is available.</string>
     <string name="bt_manufacturer_devices_android_unavailable">The head unit saved these devices in its own Bluetooth list:\n\n%1$s\n\nThe Android Bluetooth list is currently unavailable. This saved list alone cannot be used for Android Bluetooth triggers or phone wake-up. It does not tell us whether these devices are connected or whether an Android Auto connection is available.</string>
-    <string name="app_name">Open Headunit</string>
+    <string name="app_name">OpenDash Auto</string>
     <string name="menu">Menu</string>
     <string name="settings">Settings</string>
 
@@ -264,7 +264,7 @@
     <string name="no_apps_found">No applications found</string>
     <string name="video">Android Auto</string>
     <string name="self_mode">Self Mode</string>
-    <string name="title">Open Headunit</string>
+    <string name="title">OpenDash Auto</string>
     <string name="remove">Remove</string>
     <string name="usb">USB</string>
     <string name="wifi">WiFi</string>
@@ -1140,8 +1140,9 @@
     <string name="open_github_releases">Open GitHub Releases</string>
     <string name="download_apk">Download APK</string>
     <string name="about_title">About Open Headunit</string>
+    <string name="about_opendash_auto" translatable="false"><![CDATA[<b>OpenDash Auto</b>, the Android Auto receiver for the OpenDash scooter dashboard, based on Open Headunit by andreknieriem. Licensed under the GNU AGPL v3; source: <a href="https://github.com/abhijithvijayan/opendash-auto">https://github.com/abhijithvijayan/opendash-auto</a>]]></string>
     <string name="about_carplay_credit" translatable="false">CarPlay support is based on LIVI by Lasse Heitgres (https://github.com/f-io/LIVI)</string>
-    <string name="copyright">© 2025-%d André Rinas</string>
+    <string name="copyright">© 2025-%d André Rinas · OpenDash Auto changes © 2026 Abhijith Vijayan</string>
 
     <!-- Safety Disclaimer -->
     <string name="disclaimer_title">Safety &amp; Liability</string>

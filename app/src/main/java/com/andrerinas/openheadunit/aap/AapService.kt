@@ -1,5 +1,7 @@
 package com.andrerinas.openheadunit.aap
 
+import `in`.abhijithvijayan.opendash.auto.OpenDashLink
+import `in`.abhijithvijayan.opendash.projection.ProjectionContract
 import com.andrerinas.openheadunit.connection.wifi.scan.WifiScanControl
 import com.andrerinas.openheadunit.connection.SettingsRestartRecovery
 import com.andrerinas.openheadunit.phonecall.CallControl
@@ -1597,16 +1599,28 @@ class AapService : Service() {
 
     /** Initialises [NightModeManager] and forwards night-mode changes to Android Auto via AAP. */
     private fun setupNightMode() {
-        nightModeManager = NightModeManager(this, App.provide(this).settings) { isNight ->
-            AppLog.i("NightMode update: $isNight")
-            commManager.send(NightModeEvent(isNight))
-            // Also notify local components (for AA monochrome filter)
-            val intent = Intent(ACTION_NIGHT_MODE_CHANGED).apply {
-                setPackage(packageName)
-                putExtra("isNight", isNight)
-            }
-            sendBroadcast(intent)
+        nightModeManager = NightModeManager(this, App.provide(this).settings) { managerNight ->
+            settingsNight = managerNight
+            sendNight()
         }
+        // OpenDash Auto: while OpenDash is linked, its dark style is the night value.
+        OpenDashLink.onNightChanged = { sendNight() }
+        OpenDashLink.sensorSink = { commManager.send(it) }
+    }
+
+    /** The app's own night value, as NightModeManager last said it. */
+    private var settingsNight: Boolean? = null
+
+    private fun sendNight() {
+        val isNight = OpenDashLink.night() ?: settingsNight ?: return
+        AppLog.i("NightMode update: $isNight")
+        commManager.send(NightModeEvent(isNight))
+        // Also notify local components (for AA monochrome filter)
+        val intent = Intent(ACTION_NIGHT_MODE_CHANGED).apply {
+            setPackage(packageName)
+            putExtra("isNight", isNight)
+        }
+        sendBroadcast(intent)
     }
 
     /**
@@ -1614,6 +1628,12 @@ class AapService : Service() {
      * apps cannot hold an app-declared permission; it carries no credentials and never names the phone.
      */
     private fun emitSessionState(state: String, reason: String = SessionStateIntent.REASON_NONE) {
+        when (state) {
+            SessionStateIntent.STATE_CONNECTING, SessionStateIntent.STATE_CONNECTED ->
+                OpenDashLink.session(this, ProjectionContract.SESSION_CONNECTING)
+            SessionStateIntent.STATE_PROJECTING -> OpenDashLink.session(this, ProjectionContract.SESSION_PROJECTING)
+            else -> OpenDashLink.session(this, ProjectionContract.SESSION_IDLE)
+        }
         // isLoopbackSession, not selfLauncherManager.isActive: the launcher flag is set before the
         // launchers run and outlives a launch that never connected, which is exactly the state this
         // reports on. A loopback session is a socket session too, so it has to be asked first.
@@ -3900,6 +3920,9 @@ class AapService : Service() {
 
     @SuppressLint("WrongConstant")
     override fun onDestroy() {
+        OpenDashLink.session(this, ProjectionContract.SESSION_IDLE)
+        OpenDashLink.sensorSink = null
+        OpenDashLink.onNightChanged = null
         carKeysManager.onLearnStateChanged = null
         selfLauncherManager.onActiveChanged = null
         if (Build.VERSION.SDK_INT >= 26) keyLearnTrack?.stop()

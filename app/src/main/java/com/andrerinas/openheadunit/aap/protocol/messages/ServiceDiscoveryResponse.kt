@@ -28,6 +28,8 @@ import com.andrerinas.openheadunit.secondscreen.SecondScreenHub
 import com.andrerinas.openheadunit.utils.HeadUnitScreenConfig
 import com.andrerinas.openheadunit.utils.VideoFallbackPolicy
 import com.andrerinas.openheadunit.aap.AudioSessionConfig
+import `in`.abhijithvijayan.opendash.auto.OpenDashLink
+import `in`.abhijithvijayan.opendash.auto.OpenDashSensors
 
 internal class ServiceDiscoveryResponse private constructor(proto: Control.ServiceDiscoveryResponse)
     : AapMessage(Channel.ID_CTR, Control.ControlMsgType.MESSAGE_SERVICE_DISCOVERY_RESPONSE_VALUE, proto) {
@@ -37,7 +39,7 @@ internal class ServiceDiscoveryResponse private constructor(proto: Control.Servi
     val bluetoothAddress = proto.servicesList.firstOrNull { it.hasBluetoothService() }?.bluetoothService?.carAddress
     val mediaOffer = GalMediaOffer.from(proto)
     val sensorTypes = proto.servicesList.filter { it.hasSensorSourceService() }
-        .flatMap { it.sensorSourceService.sensorsList }.map { it.type.number }.toSet()
+        .flatMap { OpenDashSensors.announcedTypes(it.sensorSourceService) }.toSet()
 
     companion object {
         /**
@@ -88,6 +90,13 @@ internal class ServiceDiscoveryResponse private constructor(proto: Control.Servi
                     // Always announce Night sensor, as we control it via NightModeManager
                     sources.addSensors(makeSensorType(Sensors.SensorType.NIGHT))
                     AppLog.i("[ServiceDiscovery] Announcing NIGHT sensor support. Strategy: ${settings.nightMode}")
+
+                    // OpenDash Auto: the scooter's battery, range and speed, while OpenDash is there.
+                    if (OpenDashLink.available(context)) {
+                        val energyModel = OpenDashLink.energyModelKnown(context)
+                        OpenDashSensors.announce(sources, energyModel)
+                        AppLog.i("[ServiceDiscovery] OpenDash is installed: announcing sensors ${OpenDashSensors.announced(energyModel)}")
+                    }
 
                 }.build()
             }.build()
@@ -407,12 +416,18 @@ internal class ServiceDiscoveryResponse private constructor(proto: Control.Servi
             // reusing one would make a changed type arrive as the old one.
             // One unit may serve two vehicles: the car's own Bluetooth says which this session is.
             val vehicleType = CarLink.typeForSession(context, settings)
+            // OpenDash names the scooter unless the rider named the vehicle in Settings.
+            val linkIdentity = if (!settings.hasStoredVehicleIdentity() && OpenDashLink.available(context))
+                OpenDashLink.identity(context) else Triple(null, null, null)
+            val vehicleMake = linkIdentity.first ?: settings.vehicleMake
+            val vehicleModel = linkIdentity.second ?: settings.vehicleModel
+            val vehicleYear = linkIdentity.third ?: settings.vehicleYear
             val announcedVehicleId = VehicleIdentityPolicy.vehicleId(settings.vehicleId, vehicleType)
 
             return Control.ServiceDiscoveryResponse.newBuilder().apply {
-                make = settings.vehicleMake
-                model = settings.vehicleModel // fun fact: AA checks internally if it ends with "truck"?!
-                year = settings.vehicleYear
+                make = vehicleMake
+                model = vehicleModel // fun fact: AA checks internally if it ends with "truck"?!
+                year = vehicleYear
                 vehicleId = announcedVehicleId
                 headUnitModel = settings.headUnitModel
                 headUnitMake = settings.headUnitMake
@@ -426,9 +441,9 @@ internal class ServiceDiscoveryResponse private constructor(proto: Control.Servi
                 setHeadunitInfo(com.andrerinas.openheadunit.aap.protocol.proto.Common.HeadUnitInfo.newBuilder().apply {
                     setHeadUnitMake(settings.headUnitMake)
                     setHeadUnitModel(settings.headUnitModel)
-                    setMake(settings.vehicleMake)
-                    setModel(settings.vehicleModel)
-                    setYear(settings.vehicleYear)
+                    setMake(vehicleMake)
+                    setModel(vehicleModel)
+                    setYear(vehicleYear)
                     setVehicleId(announcedVehicleId)
                     setHeadUnitSoftwareBuild("1")
                     setHeadUnitSoftwareVersion("0.1.0")

@@ -322,6 +322,7 @@ class OnboardingActivity : BaseActivity() {
             showsAndroidAuto = settings.showsAndroidAuto(),
             showsCarPlay = settings.showsCarPlay(),
             showsExternalGps = settings.showsExternalGps(),
+            carPlayBuilt = com.andrerinas.openheadunit.BuildConfig.CARPLAY,
         )
 
     /** The steps actually shown, in order, after removing the ones that do not apply. */
@@ -330,6 +331,7 @@ class OnboardingActivity : BaseActivity() {
             showsAndroidAuto = settings.showsAndroidAuto(),
             showsCarPlay = settings.showsCarPlay(),
             showsExternalGps = settings.showsExternalGps(),
+            carPlayBuilt = com.andrerinas.openheadunit.BuildConfig.CARPLAY,
         )
 
     /** Move forward to the next visible step, or finish on the last one. */
@@ -1525,11 +1527,13 @@ class OnboardingActivity : BaseActivity() {
             val previousViewMode = settings.viewMode
             // Set the resolution the panel warrants (the shared panel ceiling; mild downscaling of a
             // slightly-larger standard resolution is allowed, heavy downscaling is not — see panelCeiling).
+            // OpenDash Auto: the scooter's 7 inch 5:3 panel takes the scooter defaults unless the
+            // rider ran and applied the video test.
             settings.resolutionId = preflight?.resolution?.id
-                ?: SystemOptimizer.recommendedResolution(panel.widthPixels, panel.heightPixels).id
-            settings.videoCodec = preflight?.codec?.settingsValue ?: result.recommendedVideoCodec
+                ?: `in`.abhijithvijayan.opendash.auto.ScooterDefaults.RESOLUTION.id
+            settings.videoCodec = preflight?.codec?.settingsValue ?: `in`.abhijithvijayan.opendash.auto.ScooterDefaults.CODEC
             settings.viewMode = preflight?.viewMode ?: result.recommendedViewMode
-            settings.screenOrientation = result.suggestedOrientation
+            settings.screenOrientation = `in`.abhijithvijayan.opendash.auto.ScooterDefaults.ORIENTATION
             // If we changed the renderer, confirm the picture on the first projection.
             if (settings.viewMode != previousViewMode) settings.pendingRendererConfirm = true
         }
