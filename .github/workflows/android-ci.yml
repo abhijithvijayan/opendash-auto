@@ -1,9 +1,23 @@
 name: Android CI
 
+# Push and pull request to main only; a change to docs alone does not need a build.
 on:
-  pull_request:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE*'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/FUNDING.yml'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE*'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/FUNDING.yml'
 
 # Cancel superseded runs on the same ref (e.g. a new push to an open PR).
 concurrency:

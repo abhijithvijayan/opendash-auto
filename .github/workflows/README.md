@@ -2,7 +2,8 @@
 
 ## `android-ci.yml` — Android CI
 
-Runs on every pull request and on pushes to `main`. The jobs run in parallel:
+Runs on pushes and pull requests to `main`, except when only docs change
+(Markdown, `docs/`, `LICENSE`, issue templates). The jobs run in parallel:
 
 | Check                         | What it does                                                                                                                                         | Intended to block? |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------: |
@@ -74,8 +75,8 @@ these status checks:
 - **Action pinning:** all actions (GitHub first-party and third-party alike)
   are pinned to major-version tags. Maintainers who want stricter supply-chain
   hygiene can repin them to full commit SHAs and drop the `ref-pin` policy in
-  `.github/zizmor.yml`. Dependabot (`.github/dependabot.yml`) opens one grouped
-  PR a month when an action has a newer tag. Every checkout sets
+  `.github/zizmor.yml`. `release.yml` pins its actions to commits. Upstream's
+  Dependabot config was removed in this fork; actions are bumped by hand. Every checkout sets
   `persist-credentials: false`, so no later step can read the token from disk.
 - **Emulator start-up.** Robolectric runs API 23 and up only, so these jobs
   are the one check on the old versions minSdk 16 allows. They cover start-up
@@ -94,3 +95,13 @@ these status checks:
   go to `j$.*` classes, so the check does not see them. The baseline
   lists the calls that exist today. To rebuild it, run the script with
   `--write-baseline`.
+
+## `release.yml` — Release
+
+Runs for a `vX.Y.Z` tag on `main`, or by hand on `main` with a version. Checks
+that the version equals `versionName` in `app/build.gradle.kts`, builds
+`:app:assembleGithubRelease` signed with the `release` environment's key, checks
+the signer against `RELEASE_CERT_SHA256` and the package and version with
+`aapt2`, and drafts a GitHub release with `opendash-auto-<version>.apk` and
+`SHA256SUMS.txt`. It reads and writes no build cache. Steps and settings are in
+[`RELEASING.md`](../../RELEASING.md).
