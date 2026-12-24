@@ -29,8 +29,6 @@ import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.zjsocket.ZjSoc
 import com.andrerinas.openheadunit.utils.OemAppManager
 import com.andrerinas.openheadunit.utils.CarLauncherManager
 import com.andrerinas.openheadunit.utils.OnboardingLauncherPolicy
-import com.andrerinas.openheadunit.utils.UpdateChecker
-import com.andrerinas.openheadunit.utils.UpdateLinkPolicy
 import androidx.activity.OnBackPressedCallback
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
@@ -3405,14 +3403,7 @@ class SettingsFragment : Fragment() {
             onClick = { /* Read only */ }
         ))
 
-        items.add(SettingItem.SettingEntry(
-            stableId = "check_for_updates",
-            nameResId = R.string.check_for_updates,
-            value = getString(R.string.check_for_updates_description),
-            onClick = {
-                handleCheckForUpdates()
-            }
-        ))
+        // OpenDash Auto: no update check of its own: OpenDash and its Companion bring updates.
 
         items.add(SettingItem.SettingEntry(
             stableId = "support",
@@ -6054,68 +6045,6 @@ class SettingsFragment : Fragment() {
         }
 
         alertDialog.show()
-    }
-
-    private fun handleCheckForUpdates() {
-        val ctx = context ?: return
-        ToastUtils.showToast(ctx, R.string.checking_for_updates, Toast.LENGTH_SHORT, force = true)
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            val result = UpdateChecker.check(ctx)
-            if (!isAdded) return@launch
-
-            result.fold(
-                onSuccess = { info ->
-                    if (info.isUpdateAvailable) {
-                        val message = if (info.isPlayStore) {
-                            getString(R.string.update_available_playstore_message, info.latestVersionName)
-                        } else {
-                            getString(R.string.update_available_github_message, info.latestVersionName)
-                        }
-
-                        val builder = MaterialAlertDialogBuilder(ctx, R.style.DarkAlertDialog)
-                            .setTitle(R.string.update_available_title)
-                            .setMessage(message)
-                            .setNegativeButton(R.string.cancel, null)
-
-                        if (info.isPlayStore) {
-                            builder.setPositiveButton(R.string.open_play_store) { _, _ ->
-                                UpdateChecker.openPlayStore(ctx)
-                            }
-                        } else {
-                            val (primary, secondary) = UpdateLinkPolicy.choices(info.apkUrl)
-                            val open = { choice: UpdateLinkPolicy.Choice ->
-                                val apk = choice == UpdateLinkPolicy.Choice.APK
-                                val link = if (apk) info.apkUrl ?: info.releaseUrl else info.releaseUrl
-                                AppLog.i("SettingsFragment: opening update link (${if (apk) "apk" else "release page"}) $link")
-                                UpdateChecker.openGitHubReleases(ctx, link)
-                            }
-                            val label = { choice: UpdateLinkPolicy.Choice ->
-                                if (choice == UpdateLinkPolicy.Choice.APK) R.string.download_apk else R.string.open_github_releases
-                            }
-                            builder.setPositiveButton(label(primary)) { _, _ -> open(primary) }
-                            if (secondary != null) {
-                                builder.setNeutralButton(label(secondary)) { _, _ -> open(secondary) }
-                            }
-                        }
-                        builder.show()
-                    } else {
-                        MaterialAlertDialogBuilder(ctx, R.style.DarkAlertDialog)
-                            .setTitle(R.string.update_not_available_title)
-                            .setMessage(getString(R.string.update_not_available_message, info.currentVersionName))
-                            .setPositiveButton(android.R.string.ok, null)
-                            .show()
-                    }
-                },
-                onFailure = {
-                    MaterialAlertDialogBuilder(ctx, R.style.DarkAlertDialog)
-                        .setTitle(R.string.check_for_updates)
-                        .setMessage(R.string.update_check_failed)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .show()
-                }
-            )
-        }
     }
 }
 
