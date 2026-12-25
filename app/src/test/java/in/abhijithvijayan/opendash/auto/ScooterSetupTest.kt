@@ -118,7 +118,7 @@ class ScooterSetupTest {
             .putBoolean("right-hand-drive", true)
             .putStringSet("vehicle-car-bt-macs", setOf("AA:BB:CC:DD:EE:FF"))
             .putString("head-unit-make", "Google")
-            .putBoolean("volume-keys-to-phone", false)
+            .putBoolean("volume-keys-to-phone", true)
             .putInt("helper-connection-strategy", HelperStrategy.NEARBY_DEVICES.id)
             .commit()
         val settings = Settings(context)
@@ -129,7 +129,7 @@ class ScooterSetupTest {
         assertTrue(settings.carBluetoothDeviceMacs.isEmpty())
         assertEquals("OpenDash", settings.headUnitMake)
         assertEquals("OpenAuto", settings.headUnitModel)
-        assertTrue(settings.volumeKeysToPhone)
+        assertFalse(settings.volumeKeysToPhone)
         assertEquals(HelperStrategy.WIFI_DIRECT, settings.helperConnectionStrategy)
     }
 

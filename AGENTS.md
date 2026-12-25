@@ -30,7 +30,7 @@ Do not change these without the owner:
 - Android Auto video 800x480 at 170 dpi (`ScooterDefaults.RESOLUTION`, `ScooterDefaults.DPI`): the 5:3 tier that fills either panel, at the highest density that keeps Android Auto's full layout.
 - Wi-Fi only: Native mode (Bluetooth wake plus Wi-Fi Direct), with the phone's head unit server found by itself on a phone hotspot (`auto/PhoneServerProbe.kt`).
 - The name the phone sees is "OpenDash" (`ScooterDefaults.DISPLAY_NAME`); OpenDash supplies the scooter's make, model and year over the link. Never change the vehicle id: the phone would see a new vehicle.
-- The handlebar volume buttons go to the phone (`ScooterDefaults.VOLUME_KEYS_TO_PHONE`), which is what makes the triple-press skip work (`auto/HandlebarTriplePress.kt`).
+- Volume stays on the scooter (`ScooterDefaults.VOLUME_KEYS_TO_PHONE` is false; owner, 2026-12-26): never answer a volume change with a volume key to the phone, and never hold the volume at a level. The phone sets its level back over Bluetooth, which looks like another press and ran the volume down to 0 on a rider's scooter. Three quick handlebar presses still skip a track (`auto/HandlebarTriplePress.kt`): exactly three steps and then quiet, the volume put back after.
 
 ## The projection link
 
