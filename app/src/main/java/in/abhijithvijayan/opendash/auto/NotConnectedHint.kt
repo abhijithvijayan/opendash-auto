@@ -16,6 +16,9 @@ object NotConnectedHint {
         /** No paired Android phone: [Open Bluetooth]. */
         PAIR_PHONE,
 
+        /** Only an iPhone is paired, which has no Android Auto: [Open Bluetooth]. */
+        ONLY_IPHONE,
+
         /** The scooter is on a phone's hotspot and nothing answered there: [Show me]. */
         START_SERVER,
 
@@ -41,17 +44,23 @@ object NotConnectedHint {
     /**
      * [pairedPhones] is null when the paired devices cannot be read (no permission), so a phone
      * that is there is not reported missing. [onPhoneHotspot] is the scooter joined to a phone's own
-     * hotspot, not to just any router. [stage] is the step the home shows.
+     * hotspot, not to just any router. [stage] is the step the home shows. [iphonePaired] is an
+     * iPhone among the paired devices.
      */
-    fun cause(pairedPhones: Int?, onPhoneHotspot: Boolean, stage: ConnectionStage? = null): Cause = when {
+    fun cause(
+        pairedPhones: Int?, onPhoneHotspot: Boolean, stage: ConnectionStage? = null, iphonePaired: Boolean = false
+    ): Cause = when {
+        onlyIphone(pairedPhones, iphonePaired) -> Cause.ONLY_IPHONE
         stage == ConnectionStage.PHONE_SILENT -> Cause.PAIR_AGAIN
         pairedPhones == 0 -> Cause.PAIR_PHONE
         onPhoneHotspot -> Cause.START_SERVER
         else -> Cause.WAKE_PHONE
     }
 
+    fun onlyIphone(pairedPhones: Int?, iphonePaired: Boolean): Boolean = pairedPhones == 0 && iphonePaired
+
     /** Milliseconds until the hint is due, 0 when it shows now. [idleSinceMs] is when the wait began. */
-    fun remainingMs(idleSinceMs: Long, nowMs: Long, stage: ConnectionStage? = null): Long =
-        // This step has waited for minutes already before it is reported.
-        if (stage == ConnectionStage.PHONE_SILENT) 0L else (AFTER_MS - (nowMs - idleSinceMs)).coerceAtLeast(0)
+    fun remainingMs(idleSinceMs: Long, nowMs: Long, stage: ConnectionStage? = null, onlyIphone: Boolean = false): Long =
+        // The silent step has waited for minutes already, and no wait makes an iPhone answer.
+        if (onlyIphone || stage == ConnectionStage.PHONE_SILENT) 0L else (AFTER_MS - (nowMs - idleSinceMs)).coerceAtLeast(0)
 }

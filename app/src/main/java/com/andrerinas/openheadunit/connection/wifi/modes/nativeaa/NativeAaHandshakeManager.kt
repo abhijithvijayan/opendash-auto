@@ -907,6 +907,9 @@ class NativeAaHandshakeManager(
      */
     fun shouldAcceptHandshake(remoteAddress: String): Boolean {
         val now = SystemClock.elapsedRealtime()
+        if (`in`.abhijithvijayan.opendash.auto.ScooterLock.holds) {
+            return refuseAtGate(remoteAddress, "NativeAA: the scooter is locked — refusing connection from $remoteAddress")
+        }
         val mode = settings.nativeDriverSelectionMode
         // Recorded before any refusal, so a higher phone the prompt turns away still counts as here.
         noteDial(remoteAddress, now)
@@ -1772,6 +1775,7 @@ class NativeAaHandshakeManager(
 
     /** Whether an automatic poke may run, or the phone is only listened for. */
     fun wakesPhone(): Boolean = !wakeStoodDown && !launcher.manager.listeningOnly &&
+        !`in`.abhijithvijayan.opendash.auto.ScooterLock.holds &&
         (commManager.connectionState.value as? CommManager.ConnectionState.Disconnected)
             ?.holdsSettingsWake(SystemClock.elapsedRealtime()) != true
 
@@ -2193,7 +2197,8 @@ class NativeAaHandshakeManager(
             linked = candidates.connectedOffered.map { it.address }.toSet(),
             phones = candidates.offered.map { it.address },
             backedOffUntil = WakeBackoffs.snapshot(),
-            now = SystemClock.elapsedRealtime()
+            now = SystemClock.elapsedRealtime(),
+            androidAuto = candidates.androidAuto(settings.lastConnectedNativeMac)
         )
 
     /** Whether the wake plan holds a phone other than [mac]. */
@@ -2664,6 +2669,15 @@ class NativeAaHandshakeManager(
         // Credentials may queue this worker before the OEM carrier is selected. Never let
         // that stale Android-radio job compete with the manufacturer's HFP/AA connection.
         if (usesHctCarrier()) return BluetoothWakePolicy.WakeOutcome.STOOD_DOWN
+        if (`in`.abhijithvijayan.opendash.auto.ScooterLock.holds) return BluetoothWakePolicy.WakeOutcome.STOOD_DOWN
+        // Whoever asked: an iPhone never answers, and one that forgot this unit asks to pair again.
+        // A phone ruled out by its name alone still goes out when the rider tapped it themselves.
+        val named = chosenExplicit && !chosenFromPlan && device.address.equals(pendingSelectionTargetMac, ignoreCase = true)
+        if (DriverCandidatePolicy.neverDials(BluetoothHelper.classifyDevice(device, DriverCandidatePolicy.Pin.NONE).reason, named)) {
+            AppLog.i("NativeAA: Not poking ${device.name ?: "unnamed"} (${device.address}) — it is an iPhone.")
+            `in`.abhijithvijayan.opendash.applog.AppEventLog.event("bt/iphone", "dial=refused", forward = false)
+            return BluetoothWakePolicy.WakeOutcome.NOT_PAIRED
+        }
         // A poke that connects takes the phone's single hands-free slot, and this unit's own client
         // is dropped to make room. The link reads are adapter-wide, so the policy is told which role
         // is up and what the target itself is doing, and says whose link it takes it to be.
@@ -5156,6 +5170,7 @@ class NativeAaHandshakeManager(
 
             // Asked on Type 5 and on each tick of a held exchange, so a pick made later gets in.
             override fun admitsPhone(btAddress: String?, peerIp: String?, firstAsk: Boolean): Boolean {
+                if (`in`.abhijithvijayan.opendash.auto.ScooterLock.holds) return false
                 val mode = settings.nativeDriverSelectionMode
                 if (mode == NativeDriverSelectionPolicy.Mode.AUTO) return admitsAutoTcpPhone(btAddress, peerIp, firstAsk)
                 // A held phone's IP is kept, so it cannot dial 5288 during another phone's RFCOMM handoff.

@@ -14,6 +14,7 @@ import com.andrerinas.openheadunit.utils.Settings
 import com.andrerinas.openheadunit.connection.wifi.modes.WifiLauncherNative
 import `in`.abhijithvijayan.opendash.applog.AppEventLog
 import `in`.abhijithvijayan.opendash.auto.ListenPolicy
+import `in`.abhijithvijayan.opendash.auto.ScooterLock
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -89,10 +90,11 @@ open class WifiLauncherManager(val service: AapService) {
         noInfoToasts: Boolean = true,
         userRequested: Boolean = false,
         listenOnly: Boolean = false,
+        listenFrom: String = "settings_closed",
     ) {
         val settings = App.provide(service).settings
 
-        setActive(settings.wifiConnectionMode, force, noInfoToasts, userRequested, listenOnly)
+        setActive(settings.wifiConnectionMode, force, noInfoToasts, userRequested, listenOnly, listenFrom)
     }
 
     fun setActive(
@@ -101,8 +103,9 @@ open class WifiLauncherManager(val service: AapService) {
         noInfoToasts: Boolean = true,
         userRequested: Boolean = false,
         listenOnly: Boolean = false,
+        listenFrom: String = "settings_closed",
     ) {
-        setActive(mode.factory(this), force, noInfoToasts, userRequested, listenOnly)
+        setActive(mode.factory(this), force, noInfoToasts, userRequested, listenOnly, listenFrom)
     }
 
     fun setActive(
@@ -111,11 +114,20 @@ open class WifiLauncherManager(val service: AapService) {
         noInfoToasts: Boolean = true,
         userRequested: Boolean = false,
         listenOnly: Boolean = false,
+        listenFrom: String = "settings_closed",
     ) {
         if (newLauncher.manager != this)
             throw IllegalArgumentException("newLauncher.manager is different instance")
         if (active == newLauncher)
             throw IllegalArgumentException("newLauncher is already active")
+
+        // Every way up lands here. The unlock puts back what the lock ended.
+        if (ScooterLock.holds) {
+            AppLog.i("WifiLauncher: wireless bring-up requested while the scooter is locked. Not arming it.")
+            ScooterLock.policy.onStartRefused(wakes = !listenOnly && !cancelledByUser)
+            refused("locked")
+            return
+        }
 
         // Informational rather than debug: this refusal is why a documented re-arm could do
         // nothing at all, and a reporter's log is at INFO.
@@ -249,7 +261,7 @@ open class WifiLauncherManager(val service: AapService) {
         listenAgainJob?.cancel()
         // Before the start, which reads it.
         listeningOnly = quiet
-        if (quiet) AppEventLog.event("wireless/listen", "from=${if (listenOnly) "settings_closed" else "after_cancel"}", forward = false)
+        if (quiet) AppEventLog.event("wireless/listen", "from=${if (listenOnly) listenFrom else "after_cancel"}", forward = false)
 
         WirelessSleepHold.started(userRequested)
 
@@ -306,6 +318,7 @@ open class WifiLauncherManager(val service: AapService) {
      */
     fun stopForUser(phoneAnswered: Boolean = false) {
         service.releaseParkedHct()
+        ScooterLock.policy.onRiderChoice()
         cancelledByUser = true
         cancelledAtMs = 0L
         val handshake = (active as? WifiLauncherNative)?.handshakeManager
@@ -336,6 +349,7 @@ open class WifiLauncherManager(val service: AapService) {
 
     /** An explicit ask retires old cleanup and lifts the status pill's X hold, if any. */
     fun liftUserCancel(reason: String) {
+        ScooterLock.policy.onRiderChoice()
         // Even an already-running launcher can be explicitly chosen while old Exit awaits IO.
         noteRearm()
         if (cancelledByUser) AppLog.i("WifiLauncher: $reason, so the stop from the status pill is lifted.")

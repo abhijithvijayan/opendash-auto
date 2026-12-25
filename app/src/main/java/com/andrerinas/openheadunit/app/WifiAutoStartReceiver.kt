@@ -84,6 +84,8 @@ class WifiAutoStartReceiver : BroadcastReceiver() {
                     AppLog.e("Failed to start AapService from background: ${e.message}")
                 }
 
+                // The service was told, and starts once unlocked. No screen over the lock screen.
+                if (`in`.abhijithvijayan.opendash.auto.ScooterLock.holds) return
                 // The app is already open there, and raising the home screen would close settings.
                 if (SettingsActivity.isVisible) {
                     AppLog.i("WifiAutoStartReceiver: the settings screen is on show, so the home screen is not raised.")

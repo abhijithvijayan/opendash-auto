@@ -50,4 +50,11 @@ class NotConnectedHintTest {
         assertEquals(1_000L, NotConnectedHint.remainingMs(idleSinceMs = 1_000, nowMs = 30_000))
         assertEquals(0L, NotConnectedHint.remainingMs(idleSinceMs = 1_000, nowMs = 60_000))
     }
+
+    @Test fun `only an iPhone paired says so at once, whatever the step`() {
+        assertEquals(Cause.ONLY_IPHONE, NotConnectedHint.cause(0, onPhoneHotspot = true, stage = ConnectionStage.PHONE_SILENT, iphonePaired = true))
+        assertEquals(0L, NotConnectedHint.remainingMs(idleSinceMs = 1_000, nowMs = 1_000, onlyIphone = true))
+        assertEquals(Cause.WAKE_PHONE, NotConnectedHint.cause(1, onPhoneHotspot = false, iphonePaired = true))
+        assertEquals(Cause.WAKE_PHONE, NotConnectedHint.cause(null, onPhoneHotspot = false, iphonePaired = true))
+    }
 }

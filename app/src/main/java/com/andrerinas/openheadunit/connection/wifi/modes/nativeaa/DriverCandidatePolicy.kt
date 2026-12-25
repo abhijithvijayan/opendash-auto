@@ -11,7 +11,7 @@ object DriverCandidatePolicy {
     enum class Verdict { PHONE, UNKNOWN, NOT_A_PHONE }
 
     enum class Reason {
-        IPHONE, AUDIO_GATEWAY, HANDS_FREE_UNIT, LOW_ENERGY_ONLY, CLASS_PHONE, CLASS_NOT_PHONE,
+        IPHONE, IPHONE_NAME, AUDIO_GATEWAY, HANDS_FREE_UNIT, LOW_ENERGY_ONLY, CLASS_PHONE, CLASS_NOT_PHONE,
         GATEWAY_BUT_CLASS_NOT_PHONE, GATEWAY_BUT_CLASS_UNCATEGORIZED, PINNED, NO_SIGNAL
     }
 
@@ -32,6 +32,16 @@ object DriverCandidatePolicy {
     const val A2DP_SINK_UUID = "0000110b-0000-1000-8000-00805f9b34fb"
     /** Apple's iAP over Bluetooth: an iPhone has it, an Android phone never does. */
     const val IAP_UUID = "00000000-deca-fade-deca-deafdecacafe"
+    /**
+     * Records only an iPhone, iPad or iPod publishes: iAP2's device side, and the notification and
+     * media services Apple documents for accessories (ANCS, AMS). Not `…decacaff` or CarPlay's
+     * `ec884348-…`: those are the accessory's side, which a car kit or a receiver app publishes.
+     */
+    private val APPLE_UUIDS = setOf(
+        IAP_UUID, "7905f431-b5ce-4e99-a40f-4b1e122d00d0", "89d3502b-0f36-433a-8ef4-c502ad55f8dc",
+    )
+    /** The word itself, whatever the language puts round it: "Ana's iPhone", "iPhone de Ana (2)". */
+    private val IPHONE_NAME = Regex("(?<![a-z])iphone(?![a-z])", RegexOption.IGNORE_CASE)
     /** Android Auto's own wireless record. */
     const val ANDROID_AUTO_UUID = "4de17a00-52cb-11e6-bdf4-0800200c9a66"
 
@@ -77,14 +87,18 @@ object DriverCandidatePolicy {
         majorDeviceClass: Int,
         deviceClass: Int,
         deviceType: Int,
-        pin: Pin = Pin.NONE
+        pin: Pin = Pin.NONE,
+        name: String? = null
     ): Classification {
-        if (pin == Pin.PROVEN) return Classification(Verdict.PHONE, Reason.PINNED)
-
         val records = uuids.orEmpty().map { it.lowercase() }
         // An iPhone is a phone by class and records but can never run Android Auto (OpenDash
         // riders pair theirs for CarPlay): dialling it only delays the real phone.
-        if (IAP_UUID in records && ANDROID_AUTO_UUID !in records) return Classification(Verdict.NOT_A_PHONE, Reason.IPHONE)
+        // Before any pin: a tap in the selector stored iPhones as proven phones before this rule was.
+        if (ANDROID_AUTO_UUID !in records) {
+            if (records.any { it in APPLE_UUIDS }) return Classification(Verdict.NOT_A_PHONE, Reason.IPHONE)
+            if (name != null && IPHONE_NAME.containsMatchIn(name)) return Classification(Verdict.NOT_A_PHONE, Reason.IPHONE_NAME)
+        }
+        if (pin == Pin.PROVEN) return Classification(Verdict.PHONE, Reason.PINNED)
         val gateway = records.any { it in AUDIO_GATEWAY_UUIDS }
         val ruledOutByClass = hasDeviceClass && (
             majorDeviceClass in NON_PHONE_MAJORS ||
@@ -107,6 +121,12 @@ object DriverCandidatePolicy {
         return byClass
     }
 
+    fun isIphone(reason: Reason): Boolean = reason == Reason.IPHONE || reason == Reason.IPHONE_NAME
+
+    /** A name can be anything, so it alone does not refuse a phone the rider tapped ([namedByRider]). */
+    fun neverDials(reason: Reason, namedByRider: Boolean): Boolean =
+        reason == Reason.IPHONE || (reason == Reason.IPHONE_NAME && !namedByRider)
+
     /** The tier a list is offered at: any phone wins, else the unclassified, else nothing. */
     fun offeredVerdict(verdicts: Collection<Verdict>): Verdict = when {
         Verdict.PHONE in verdicts -> Verdict.PHONE
@@ -116,7 +136,8 @@ object DriverCandidatePolicy {
 
     /** The reason in a reporter's words, for the log line beside each device. */
     fun reasonText(classification: Classification, deviceClass: Int = 0): String = when (classification.reason) {
-        Reason.IPHONE -> "an iPhone (Apple's iAP record, no Android Auto record)"
+        Reason.IPHONE -> "an iPhone (an Apple record, no Android Auto record)"
+        Reason.IPHONE_NAME -> "named like an iPhone, with no Android Auto record"
         Reason.AUDIO_GATEWAY -> "advertises the Audio Gateway record"
         Reason.HANDS_FREE_UNIT -> "advertises the Hands-Free unit or A2DP Sink record and no Audio Gateway"
         Reason.LOW_ENERGY_ONLY -> "bonded over Bluetooth LE only"

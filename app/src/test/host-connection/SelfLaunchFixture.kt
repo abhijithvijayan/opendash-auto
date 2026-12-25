@@ -237,6 +237,7 @@ class Service(private var hasEverConnected: Boolean = true, val commManager: Com
     var ordinaryDisconnects = 0
     fun startObserver() { observeConnectionState() }
     private fun onConnected() { connectedCallbacks++ }
+    private fun endedByLock(state: CommManager.ConnectionState) = false
     private fun onDisconnected(state: CommManager.ConnectionState.Disconnected) {
         if (!manager.isActive) ordinaryDisconnects++
     }

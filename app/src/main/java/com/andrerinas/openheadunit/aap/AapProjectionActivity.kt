@@ -1321,13 +1321,17 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
                             if (!state.isClean && !state.isUserExit && !state.isSettingsRestart) {
                                 AppLog.w("AapProjectionActivity: Disconnected unexpectedly.")
                             }
-                            if (state.transport == ProjectionConnection.Type.USB) {
+                            // The scooter's lock ended it: nothing was lost and nothing reconnects until it is unlocked.
+                            val byLock = `in`.abhijithvijayan.opendash.auto.ScooterLock.holds
+                            if (byLock) {
+                                AppLog.i("AapProjectionActivity: the scooter is locked, so the session ended.")
+                            } else if (state.transport == ProjectionConnection.Type.USB) {
                                 watchdogHandler.postDelayed({ showDisconnectNotice(state) }, DisconnectNoticePolicy.USB_SETTLE_MS)
                             } else {
                                 showDisconnectNotice(state)
                             }
                             // Only finish immediately if the user explicitly exited, it was a clean close, or killOnDisconnect is enabled.
-                            if (!state.isSettingsRestart && (state.isUserExit || state.isClean || settings.killOnDisconnect)) {
+                            if (!state.isSettingsRestart && (state.isUserExit || state.isClean || settings.killOnDisconnect || byLock)) {
                                 AppLog.i("AapProjectionActivity: Finishing because state isUserExit=${state.isUserExit}, isClean=${state.isClean}, killOnDisconnect=${settings.killOnDisconnect}")
                                 hideReconnectingOverlay("the session ended")
                                 finish()

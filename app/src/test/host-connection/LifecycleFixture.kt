@@ -134,6 +134,7 @@ private class ObserverFixture(
     audioEnabled: Boolean = true,
 ) {
     private fun wifiLockHeldForMs(): Long? = null
+    private fun endedByLock(state: ConnectionState) = false
     private class Connection(
         val isWirelessSession: Boolean,
         val isLoopbackSession: Boolean,

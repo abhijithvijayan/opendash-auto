@@ -60,8 +60,9 @@ class WakePlanPolicyTest {
         explicit: String? = null,
         linked: Set<String> = emptySet(),
         phones: List<String> = listOf(a, b),
-        backedOff: Map<String, Long> = emptyMap()
-    ) = WakePlanPolicy.plan(list, onlyListed, learned, explicit, linked, phones, backedOff, now)
+        backedOff: Map<String, Long> = emptyMap(),
+        androidAuto: Set<String> = emptySet()
+    ) = WakePlanPolicy.plan(list, onlyListed, learned, explicit, linked, phones, backedOff, now, androidAuto)
 
     @Test
     fun `an empty Phones list wakes the learned phones first, most recent first, then every other phone`() {
@@ -281,5 +282,22 @@ class WakePlanPolicyTest {
         assertTrue(WakePlanPolicy.hasAnother(plan(phones = listOf(a, b)), a))
         assertFalse(WakePlanPolicy.hasAnother(plan(phones = listOf(a)), a.lowercase()))
         assertTrue(WakePlanPolicy.hasAnother(plan(list = listOf(b), onlyListed = true), a))
+    }
+
+    @Test
+    fun `a phone known to run Android Auto goes before a linked one nobody vouches for`() {
+        val p = plan(linked = setOf(b), androidAuto = setOf(a))
+        assertEquals(listOf(a, b), p.order)
+        assertEquals(a, WakePlanPolicy.autoPick(p, listOf(b)))
+    }
+
+    @Test
+    fun `a listed phone keeps its place beside one known to run Android Auto`() {
+        assertEquals(listOf(b, a, c), plan(list = listOf(b), phones = listOf(a, b, c), androidAuto = setOf(a)).order)
+    }
+
+    @Test
+    fun `with no phone known to run Android Auto the linked phone is still the pick`() {
+        assertEquals(b, WakePlanPolicy.autoPick(plan(linked = setOf(b)), listOf(b)))
     }
 }

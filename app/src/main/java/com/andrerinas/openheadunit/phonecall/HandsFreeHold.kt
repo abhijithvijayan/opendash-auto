@@ -157,7 +157,10 @@ class HandsFreeHold(
 
     @SuppressLint("MissingPermission") // runs only after canConnect checked BLUETOOTH_CONNECT
     private fun resolveTarget(gen: Int, adapter: BluetoothAdapter, link: GalHandsFreeLink, peer: String?): String? {
+        // Without a known peer the one linked phone is taken, and that can be an iPhone linked for calls.
+        val iphones = BluetoothHelper.pairedIphones(context).map { it.address.uppercase() }
         val phones = try { link.connectedPhones(context, adapter) } catch (e: Exception) { null }
+            ?.filterTo(LinkedHashSet()) { it.uppercase() !in iphones }
         val bonded = try { adapter.bondedDevices.map { it.address }.toSet() } catch (e: Exception) { emptySet() }
         val target = HandsFreeHoldPolicy.target(peer, phones, bonded)
         val address = target.address

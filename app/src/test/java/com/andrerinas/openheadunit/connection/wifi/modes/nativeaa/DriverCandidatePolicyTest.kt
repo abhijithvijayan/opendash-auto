@@ -20,8 +20,9 @@ class DriverCandidatePolicyTest {
         major: Int = 0,
         deviceClass: Int = 0,
         type: Int = classic,
-        pin: Pin = Pin.NONE
-    ) = DriverCandidatePolicy.classify(uuids, hasClass, major, deviceClass, type, pin)
+        pin: Pin = Pin.NONE,
+        name: String? = null
+    ) = DriverCandidatePolicy.classify(uuids, hasClass, major, deviceClass, type, pin, name)
 
     private fun assertVerdict(verdict: Verdict, reason: Reason, actual: DriverCandidatePolicy.Classification) {
         assertEquals(DriverCandidatePolicy.Classification(verdict, reason), actual)
@@ -252,5 +253,44 @@ class DriverCandidatePolicyTest {
     fun anAndroidPhoneWithoutIapIsUnchanged() {
         assertVerdict(Verdict.PHONE, Reason.AUDIO_GATEWAY,
             classify(listOf(audioGateway), major = DriverCandidatePolicy.MAJOR_PHONE))
+    }
+
+    @Test
+    fun `any record only Apple publishes rules a phone out`() {
+        for (uuid in listOf("7905F431-B5CE-4E99-A40F-4B1E122D00D0", "89D3502B-0F36-433A-8EF4-C502AD55F8DC")) {
+            assertVerdict(Verdict.NOT_A_PHONE, Reason.IPHONE,
+                classify(listOf(audioGateway, uuid), major = DriverCandidatePolicy.MAJOR_PHONE))
+        }
+    }
+
+    @Test
+    fun `an iPhone by name with no records is ruled out, in any language`() {
+        for (name in listOf("iPhone", "iPhone (2)", "Ana\u2019s iPhone", "iPhone de Ana", "Ana iPhone 15")) {
+            assertVerdict(Verdict.NOT_A_PHONE, Reason.IPHONE_NAME,
+                classify(major = DriverCandidatePolicy.MAJOR_PHONE, name = name))
+        }
+        assertEquals(Verdict.PHONE, classify(major = DriverCandidatePolicy.MAJOR_PHONE, name = "Pixel 8").verdict)
+        assertEquals(Verdict.PHONE, classify(major = DriverCandidatePolicy.MAJOR_PHONE, name = "MyiPhones").verdict)
+        assertEquals(Verdict.PHONE, classify(major = DriverCandidatePolicy.MAJOR_PHONE).verdict)
+    }
+
+    @Test
+    fun `an iPhone that was once stored as a proven phone is still ruled out`() {
+        assertVerdict(Verdict.NOT_A_PHONE, Reason.IPHONE, classify(listOf(DriverCandidatePolicy.IAP_UUID), pin = Pin.PROVEN))
+        assertVerdict(Verdict.NOT_A_PHONE, Reason.IPHONE_NAME, classify(name = "iPhone", pin = Pin.PROVEN))
+    }
+
+    @Test
+    fun `an Android phone named iPhone is a phone by its Android Auto record`() {
+        assertEquals(Verdict.PHONE,
+            classify(listOf(audioGateway, DriverCandidatePolicy.ANDROID_AUTO_UUID), major = DriverCandidatePolicy.MAJOR_PHONE, name = "iPhone").verdict)
+    }
+
+    @Test
+    fun `a name alone does not refuse a phone the rider tapped`() {
+        assertEquals(true, DriverCandidatePolicy.neverDials(Reason.IPHONE, namedByRider = true))
+        assertEquals(true, DriverCandidatePolicy.neverDials(Reason.IPHONE_NAME, namedByRider = false))
+        assertEquals(false, DriverCandidatePolicy.neverDials(Reason.IPHONE_NAME, namedByRider = true))
+        assertEquals(false, DriverCandidatePolicy.neverDials(Reason.AUDIO_GATEWAY, namedByRider = false))
     }
 }

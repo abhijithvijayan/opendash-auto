@@ -294,6 +294,11 @@ object BluetoothHelper {
         val connectedOffered: List<BluetoothDevice> =
             connectedAll.filter { device -> offered.any { it.address == device.address } }
 
+        /** The phones known to run Android Auto: their bond lists its record, or one is [lastConnected]. */
+        fun androidAuto(lastConnected: String): Set<String> = all
+            .filter { listsAndroidAuto(it.device) == true || it.device.address.equals(lastConnected, ignoreCase = true) }
+            .map { it.device.address }.toSet()
+
         fun verdictOf(mac: String): DriverCandidatePolicy.Verdict =
             all.firstOrNull { it.device.address.equals(mac, ignoreCase = true) }?.verdict
                 ?: DriverCandidatePolicy.Verdict.UNKNOWN
@@ -406,6 +411,11 @@ object BluetoothHelper {
         return uuids.any { it.uuid.toString().equals(DriverCandidatePolicy.ANDROID_AUTO_UUID, ignoreCase = true) }
     }
 
+    /** The paired devices ruled out as iPhones. Empty when they cannot be read. */
+    fun pairedIphones(context: Context): List<BluetoothDevice> = pairedDevicesOrEmpty(context).filter {
+        DriverCandidatePolicy.isIphone(classifyDevice(it, DriverCandidatePolicy.Pin.NONE).reason)
+    }
+
     /** The policy's verdict on one device, read from what the bond cached: records, class, type. */
     @SuppressLint("MissingPermission")
     fun classifyDevice(device: BluetoothDevice, pin: DriverCandidatePolicy.Pin): DriverCandidatePolicy.Classification {
@@ -422,7 +432,8 @@ object BluetoothHelper {
             majorDeviceClass = btClass?.majorDeviceClass ?: 0,
             deviceClass = btClass?.deviceClass ?: 0,
             deviceType = type,
-            pin = pin
+            pin = pin,
+            name = try { device.name } catch (e: Exception) { null }
         )
     }
 

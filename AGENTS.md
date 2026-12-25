@@ -34,7 +34,11 @@ Do not change these without the owner:
 
 ## The projection link
 
-`app/src/main/java/in/abhijithvijayan/opendash/projection/ProjectionContract.kt` is copied verbatim from OpenDash (`android/projection-contract` in the opendash repo). Never edit it here alone: a change lands in OpenDash, OpenAuto and OpenPlay together. The link is guarded by OpenDash's signature permission `in.abhijithvijayan.opendash.permission.PROJECTION`; `auto/OpenDashLink.kt` is the client.
+`app/src/main/java/in/abhijithvijayan/opendash/projection/ProjectionContract.kt` is copied verbatim from OpenDash (`android/projection-contract` in the opendash repo). Never edit it here alone: a change lands in OpenDash, OpenAuto and OpenPlay together. The link is guarded by OpenDash's signature permission `in.abhijithvijayan.opendash.permission.PROJECTION`; `auto/OpenDashLink.kt` is the client. It is bound for as long as `AapService` lives, not only in a session.
+
+While OpenDash says the scooter is locked (`K_LOCKED`), nothing connects: `auto/ScooterLock.kt` holds the rules and `ScooterLock.holds` is asked where every connection starts or comes in (`WifiLauncherManager.setActive`, `ConnectionArbiter.claim`, the handshake gates and wakes in `NativeAaHandshakeManager`, `AapService.onStartCommand`). A new way to connect has to ask it too. The unlock brings back what the lock ended, behind the dashboard. No key, or no link, means as if there were no lock.
+
+An iPhone is never dialled (`DriverCandidatePolicy`): an Apple record or the word "iPhone" in its name, with no Android Auto record, wins over any stored pin.
 
 ## Logging
 
