@@ -1,6 +1,8 @@
 package com.andrerinas.openheadunit.aap
 
+import `in`.abhijithvijayan.opendash.auto.LockPolicy
 import `in`.abhijithvijayan.opendash.auto.OpenDashLink
+import `in`.abhijithvijayan.opendash.auto.ScooterLock
 import `in`.abhijithvijayan.opendash.projection.ProjectionContract
 import com.andrerinas.openheadunit.connection.wifi.scan.WifiScanControl
 import com.andrerinas.openheadunit.connection.SettingsRestartRecovery
@@ -1436,6 +1438,10 @@ class AapService : Service() {
         }
         com.andrerinas.openheadunit.connection.bluetooth.xyauto.XyAutoMediaSession.open(this, this)
         observeConnectionState()
+        // After the observer, which ends a session the first snapshot finds on a locked scooter.
+        OpenDashLink.onLock = { onScooterLock(it) }
+        OpenDashLink.onLinkLost = { ScooterLock.policy.onLinkLost() }
+        OpenDashLink.open(this)
         // OpenAuto: each bring-up step in the log the companion shares (the flow is conflated, so a
         // step that passes in a moment can be missing).
         serviceScope.launch {
@@ -1615,6 +1621,88 @@ class AapService : Service() {
         OpenDashLink.sensorSink = { commManager.send(it) }
     }
 
+    private var lockJob: Job? = null
+    private var lockStoppedAtMs = 0L
+
+    /** OpenDash said whether the scooter is locked. The rules are [LockPolicy]'s. */
+    private fun onScooterLock(locked: Boolean?) {
+        when (val action = ScooterLock.policy.onSnapshot(locked, ::doingAtLock)) {
+            is LockPolicy.Action.None -> {}
+            is LockPolicy.Action.Hold -> {
+                `in`.abhijithvijayan.opendash.applog.AppEventLog.event("link/lock", "on=true ended=${action.ended.name.lowercase()}")
+                holdForLock()
+            }
+            is LockPolicy.Action.Release -> {
+                `in`.abhijithvijayan.opendash.applog.AppEventLog.event("link/lock", "on=false resumed=${action.resume.name.lowercase()}")
+                resumeAfterLock(action.resume)
+            }
+        }
+    }
+
+    private fun doingAtLock(): LockPolicy.Doing {
+        val handshake = (wifiLauncherManager.active as? WifiLauncherNative)?.handshakeManager
+        val wired = commManager.isUsbSession
+        return LockPolicy.doing(
+            session = commManager.isConnected && !wired,
+            connecting = (commManager.connectionState.value is CommManager.ConnectionState.Connecting && !wired) ||
+                handshake?.isHandshakeInFlight() == true || handshake?.isHandoffSettling() == true,
+            stackUp = wifiLauncherManager.activeIsStarted,
+            wakes = !wifiLauncherManager.cancelledByUser && !wifiLauncherManager.listeningOnly && !userExitedAA &&
+                handshake?.wakesPhone() != false,
+        )
+    }
+
+    /** The phone gets a goodbye before its network goes, and then nothing here listens or wakes. */
+    private fun holdForLock() {
+        val previous = lockJob
+        commManager.cancelPendingSettingsRestart()
+        (wifiLauncherManager.active as? WifiLauncherNative)?.handshakeManager?.cancelPoke()
+        endSessionForLock()
+        lockJob = serviceScope.launch {
+            previous?.join()
+            commManager.awaitDisconnectComplete()
+            if (isDestroying) return@launch
+            // Even when unlocked meanwhile: the resume waits for this and starts from nothing.
+            wifiLauncherManager.stop(WifiLauncherStopSequence.LAST, why = "locked")
+            lockStoppedAtMs = SystemClock.elapsedRealtime()
+        }
+    }
+
+    private fun endSessionForLock() {
+        if (commManager.isUsbSession) return
+        commManager.disconnect(sendByeBye = true, isUserExit = false, honorKillOnDisconnect = false)
+    }
+
+    /** Ends a connection that was already past the gates when the lock came. */
+    private fun endedByLock(state: CommManager.ConnectionState): Boolean {
+        if (!ScooterLock.holds || commManager.isUsbSession || state is CommManager.ConnectionState.Disconnected ||
+            state is CommManager.ConnectionState.Error) return false
+        AppLog.i("AapService: a connection came up while the scooter is locked, ending it")
+        endSessionForLock()
+        return true
+    }
+
+    private fun resumeAfterLock(resume: LockPolicy.Resume) {
+        if (resume == LockPolicy.Resume.NONE) return
+        val previous = lockJob
+        lockJob = serviceScope.launch {
+            previous?.join()
+            // Same settle the settings re-arm allows the P2P hardware.
+            delay((lockStoppedAtMs + 1500 - SystemClock.elapsedRealtime()).coerceIn(0L, 1500L))
+            if (isDestroying || ScooterLock.holds || isSessionUp()) return@launch
+            val full = resume == LockPolicy.Resume.FULL
+            if (wirelessPausedForSettings) {
+                if (full) wirelessRearmPendingForSettings = true else wirelessRanBeforeSettings = true
+                return@launch
+            }
+            if (full && !App.hasStartedActivity) ScooterLock.staysInBackground = true
+            wifiLauncherManager.setActiveFromSettings(listenOnly = !full, listenFrom = "unlocked")
+        }
+    }
+
+    /** The unlock brought this session back and the rider has opened nothing of ours since. */
+    private fun staysBehindDashboard() = ScooterLock.staysInBackground && !App.hasStartedActivity
+
     /** The app's own night value, as NightModeManager last said it. */
     private var settingsNight: Boolean? = null
 
@@ -1700,6 +1788,7 @@ class AapService : Service() {
                 refreshXyAutoMediaPolicy(state)
                 syncCarMode(state)
                 if (state === initialTerminal) return@collect
+                if (endedByLock(state)) return@collect
                 // Activity can advance the handshake before this conflated collector sees
                 // Connected. Every observed live phase must retire obsolete Save launch work.
                 if (state is CommManager.ConnectionState.Connected ||
@@ -1983,6 +2072,12 @@ class AapService : Service() {
             return false
         }
 
+        if (staysBehindDashboard() &&
+            (trigger == ProjectionCoverPolicy.Trigger.SSL || trigger == ProjectionCoverPolicy.Trigger.RAISE_RETRY)) {
+            AppLog.i("AapService: Not raising the projection, the unlock brought the session back in the background")
+            return false
+        }
+
         if (suppressNextProjectionRaise) {
             suppressNextProjectionRaise = false
             AppLog.i("AapService: Not raising the projection, a no_ui command asked for the session only")
@@ -2047,12 +2142,12 @@ class AapService : Service() {
      * a second display run meanwhile.
      */
     private fun raiseProjectionOrRunScreenless() {
-        val sessionOnly = suppressNextProjectionRaise
+        val sessionOnly = suppressNextProjectionRaise || staysBehindDashboard()
         val raised = launchAapProjectionActivity(ProjectionCoverPolicy.Trigger.SSL)
         armProjectionRaiseDeadline(raised)
         screenlessSession = ScreenlessSessionPolicy.startsWithoutScreen(sessionOnly, raised)
         if (screenlessSession) {
-            AppLog.i("AapService: no_ui session, starting the message loop without the projection screen")
+            AppLog.i("AapService: session without a screen, starting the message loop without the projection screen")
             serviceScope.launch { commManager.startReading() }
         }
     }
@@ -2244,6 +2339,7 @@ class AapService : Service() {
         // the Wi-Fi lock: a new arm alone does not take ownership of those resources.
         val endedByHand = sessionEndedByHand
         sessionEndedByHand = false
+        if (state.isUserExit) ScooterLock.policy.onRiderChoice()
         if (state.hadPhysicalConnection) {
             // Only a USB end nobody asked for opens the glitch window; any other end closes it.
             val glitch = !state.isUserExit && !endedByHand &&
@@ -2454,7 +2550,7 @@ class AapService : Service() {
                         // is still tearing down is one that gets refused.
                         val launcher = wifiLauncherManager.active as? WifiLauncherNative
                         AppLog.i("AapService: Native AA session ended; keeping the ${launcher?.strategy ?: "wireless"} network up for the phone's return.")
-                        if (!wifiLauncherManager.cancelledByUser) launcher?.rearmAfterSessionEnd(
+                        if (!wifiLauncherManager.cancelledByUser && !ScooterLock.holds) launcher?.rearmAfterSessionEnd(
                             wakePhone = SessionEndGroupPolicy.wakesPhoneAfterSessionEnd(
                                 state.isClean, endedByHand
                             ),
@@ -3942,9 +4038,13 @@ class AapService : Service() {
 
     @SuppressLint("WrongConstant")
     override fun onDestroy() {
-        OpenDashLink.session(this, ProjectionContract.SESSION_IDLE)
+        OpenDashLink.close()
         OpenDashLink.sensorSink = null
         OpenDashLink.onNightChanged = null
+        OpenDashLink.onLock = null
+        OpenDashLink.onLinkLost = null
+        ScooterLock.policy.reset()
+        ScooterLock.staysInBackground = false
         carKeysManager.onLearnStateChanged = null
         selfLauncherManager.onActiveChanged = null
         if (Build.VERSION.SDK_INT >= 26) keyLearnTrack?.stop()
@@ -4179,6 +4279,13 @@ class AapService : Service() {
             AppLog.e("ForegroundServiceStartNotAllowedException/Exception caught in onStartCommand: ${e.message}", e)
             stopSelf()
             return START_NOT_STICKY
+        }
+
+        // Both ask to connect now, past the wireless stack's own gate. The unlock starts it instead.
+        if (ScooterLock.holds && (intent?.action == ACTION_NATIVE_AA_POKE || intent?.action == ACTION_START_WIRELESS_SCAN)) {
+            AppLog.i("AapService: ${intent.action} refused while the scooter is locked")
+            ScooterLock.policy.onStartRefused(wakes = !wifiLauncherManager.cancelledByUser)
+            return START_STICKY
         }
 
         // An automation command may ask for the session without the screen; latch it before any
@@ -4822,6 +4929,7 @@ class AapService : Service() {
 
     private fun launchMainActivityOnBoot(trigger: ProjectionCoverPolicy.Trigger, launchSource: String) {
         if (!ProjectionRaiseGate.allows(trigger, opensProjection = false)) return
+        if (ScooterLock.holds) return // Nothing of ours over the lock screen.
         // Android < 10: no background activity start restrictions
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             AppLog.i("Boot auto-start: launching directly (API ${Build.VERSION.SDK_INT} < 29)")

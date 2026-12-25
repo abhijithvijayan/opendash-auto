@@ -662,7 +662,10 @@ class HomeFragment : Fragment() {
         }
         val now = SystemClock.elapsedRealtime()
         val since = hintIdleSinceMs ?: now.also { hintIdleSinceMs = it }
-        val left = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.remainingMs(since, now, decision.stage)
+        val paired = pairedPhoneCount(ctx)
+        val iphone = BluetoothHelper.pairedIphones(ctx).isNotEmpty()
+        val left = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.remainingMs(
+            since, now, decision.stage, `in`.abhijithvijayan.opendash.auto.NotConnectedHint.onlyIphone(paired, iphone))
         if (left > 0) {
             HomeUiHelper.applyScooterHint(ctx, root, palette, null, null)
             if (hintJob?.isActive != true) {
@@ -673,11 +676,12 @@ class HomeFragment : Fragment() {
             }
             return
         }
-        val cause = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.cause(pairedPhoneCount(ctx), onPhoneHotspot(ctx), decision.stage)
+        val cause = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.cause(paired, onPhoneHotspot(ctx), decision.stage, iphone)
         if (cause != hintCause) AppLog.i("HomeFragment: not connected after a while, suggesting ${cause.name.lowercase()}")
         hintCause = cause
         val (text, button) = when (cause) {
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_PHONE -> R.string.scooter_hint_pair to R.string.scooter_hint_pair_button
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.ONLY_IPHONE -> R.string.scooter_hint_iphone to R.string.scooter_hint_pair_button
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.START_SERVER -> R.string.scooter_hint_server to R.string.scooter_hint_server_button
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.WAKE_PHONE -> R.string.scooter_hint_wake to R.string.scooter_hint_wake_button
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_AGAIN -> R.string.scooter_hint_again to R.string.scooter_hint_again_button
@@ -687,7 +691,8 @@ class HomeFragment : Fragment() {
 
     private fun onScooterHintClicked() {
         when (hintCause ?: return) {
-            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_PHONE -> openBluetoothPage()
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_PHONE,
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.ONLY_IPHONE -> openBluetoothPage()
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_AGAIN ->
                 MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
                     .setTitle(R.string.scooter_hint_again_button)
@@ -2349,11 +2354,8 @@ class HomeFragment : Fragment() {
                     val knownCount = (plan.known + carPlayKnownMacs.filter { mac -> candidates.any { it.address.equals(mac, ignoreCase = true) } })
                         .map { it.uppercase() }.toSet().size
                     val hasHistory = knownCount > 0 || appSettings.lastConnectedNativeMac.isNotEmpty() || carPlayKnownMacs.isNotEmpty()
-                    val autoTargetMac = when {
-                        connectedMacs.size == 1 -> connectedMacs.first()
-                        else -> WakePlanPolicy.autoPick(plan, connectedMacs)
-                            ?: carPlayKnownMacs.firstOrNull { mac -> candidates.any { it.address.equals(mac, ignoreCase = true) } }
-                    }
+                    val autoTargetMac = WakePlanPolicy.autoPick(plan, connectedMacs)
+                        ?: carPlayKnownMacs.firstOrNull { mac -> candidates.any { it.address.equals(mac, ignoreCase = true) } }
 
                     val mode = appSettings.nativeDriverSelectionMode
                     val shouldShow = when {
@@ -2875,7 +2877,8 @@ class HomeFragment : Fragment() {
             linked = cands.connectedOffered.map { it.address }.toSet(),
             phones = cands.offered.map { it.address },
             backedOffUntil = WakeBackoffs.snapshot(),
-            now = SystemClock.elapsedRealtime()
+            now = SystemClock.elapsedRealtime(),
+            androidAuto = cands.androidAuto(settings.lastConnectedNativeMac)
         )
 
     /** @return whether this put something on screen, or started connecting, so nothing else should. */
@@ -2939,11 +2942,8 @@ class HomeFragment : Fragment() {
                 "known $knownCount, prompt $shouldShow"
         )
 
-        val autoTargetMac = when {
-            connectedMacs.size == 1 -> connectedMacs.first()
-            else -> WakePlanPolicy.autoPick(plan, connectedMacs)
-                ?: carPlayKnownMacs.firstOrNull { mac -> targetList.any { it.address.equals(mac, ignoreCase = true) } }
-        }
+        val autoTargetMac = WakePlanPolicy.autoPick(plan, connectedMacs)
+            ?: carPlayKnownMacs.firstOrNull { mac -> targetList.any { it.address.equals(mac, ignoreCase = true) } }
 
         if (shouldShow) {
             showNativeAaDeviceSelector(autoCountdown = NativeDriverSelectionPolicy.countsDown(mode))
@@ -3211,6 +3211,11 @@ class HomeFragment : Fragment() {
                 com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.DriverPlatformPolicy.Platform.CARPLAY
             ) {
                 connectToCarPlayDevice(chosen.address, chosen.name ?: "iPhone")
+            } else if (DriverCandidatePolicy.neverDials(
+                    BluetoothHelper.classifyDevice(chosen, DriverCandidatePolicy.Pin.NONE).reason, namedByRider = true)) {
+                // Under "Show all". Closing the selector without a choice is what the rest expects.
+                selectionResolved = false
+                ToastUtils.showToast(requireContext(), getString(R.string.scooter_iphone_picked), Toast.LENGTH_LONG, force = true)
             } else {
                 connectToNativeDevice(chosen.address, chosen.name ?: "Device", connectedMacs, explicit = true)
             }

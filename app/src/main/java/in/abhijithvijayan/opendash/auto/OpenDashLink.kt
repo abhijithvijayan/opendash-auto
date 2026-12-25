@@ -21,9 +21,9 @@ import `in`.abhijithvijayan.opendash.applog.AppEventLog
 import `in`.abhijithvijayan.opendash.projection.ProjectionContract as C
 
 /**
- * OpenDash Auto's side of the projection link: bound to OpenDash's ProjectionLinkService while an
- * Android Auto session runs, and nothing at all when OpenDash is not installed or not signed
- * like this app. OpenDash decides every value; this only turns them into Android Auto sensors and
+ * OpenDash Auto's side of the projection link: bound to OpenDash's ProjectionLinkService while
+ * AapService lives, session or not (a lock has to be heard with no session), and nothing at all
+ * when OpenDash is not installed or not signed like this app. OpenDash decides every value; this only turns them into Android Auto sensors and
  * sends back what the phone shows (session, turn-by-turn). It reads nothing from the scooter.
  */
 object OpenDashLink {
@@ -34,12 +34,20 @@ object OpenDashLink {
     /** Called on the main thread when OpenDash's night value changes; AapService re-sends night. */
     @Volatile var onNightChanged: (() -> Unit)? = null
 
-    // Lazy, and nothing touched before the first session: upstream's plain JVM tests reach
+    /** Called on the main thread with every snapshot's lock state, null when it says nothing. */
+    @Volatile var onLock: ((Boolean?) -> Unit)? = null
+
+    /** Called on the main thread when the link to OpenDash goes away. */
+    @Volatile var onLinkLost: (() -> Unit)? = null
+
+    // Lazy, and nothing touched before the service opens the link: upstream's plain JVM tests reach
     // navigation() through AapNavigation, where android.os is only stubs.
     private val main by lazy { Handler(Looper.getMainLooper()) }
     @Volatile private var appContext: Context? = null
     private var remote: Messenger? = null
     private var binding = false
+    private var wanted = false
+    private var rebinds = 0
     private var session: String = C.SESSION_IDLE
     private var lastNav: NavUpdate? = null
     private var navActive = false
@@ -77,7 +85,29 @@ object OpenDashLink {
         )
     }
 
-    /** The AA session changed: bind on the way in, say so, and let go when it ends. */
+    /** AapService is up: bind, and stay bound until [close]. */
+    fun open(context: Context) {
+        val app = context.applicationContext
+        appContext = app
+        main.post {
+            wanted = true
+            rebinds = 0
+            if (remote == null && !binding) bind(app)
+        }
+    }
+
+    /** AapService is going: say the session is over and let go. */
+    fun close() {
+        if (appContext == null) return
+        main.post {
+            wanted = false
+            main.removeCallbacks(rebind)
+            endSession()
+            unbind()
+        }
+    }
+
+    /** The AA session changed: say so, and forget what belonged to the last one when it ends. */
     fun session(context: Context, state: String) {
         appContext = context.applicationContext
         main.post { onSession(context, state) }
@@ -89,11 +119,20 @@ object OpenDashLink {
         if (state == C.SESSION_IDLE) {
             if (changed) send(C.MSG_SESSION, Bundle().apply { putString(C.K_SESSION, state) })
             endNav()
-            unbind()
+            lastSent.clear()
             return
         }
-        if (remote == null && !binding) bind(context.applicationContext)
+        // OpenDash can have been installed or updated since the service opened the link.
+        if (wanted && remote == null && !binding) bind(context.applicationContext)
         if (changed) send(C.MSG_SESSION, Bundle().apply { putString(C.K_SESSION, state) })
+    }
+
+    private fun endSession() {
+        if (session != C.SESSION_IDLE) {
+            session = C.SESSION_IDLE
+            send(C.MSG_SESSION, Bundle().apply { putString(C.K_SESSION, session) })
+        }
+        endNav()
     }
 
     /** Called with every navigation update the phone sent (on the presentation executor). */
@@ -143,8 +182,9 @@ object OpenDashLink {
         val before = vehicle
         vehicle = v
         appContext?.let { remember(it, v) }
+        // Only into a session: a value noted as sent to nobody would be missing from the next one.
         val sink = sensorSink
-        if (sink != null) {
+        if (sink != null && session != C.SESSION_IDLE) {
             for (type in OpenDashSensors.SENT_ON_CHANGE) {
                 val batch = OpenDashSensors.batchFor(type, v) ?: continue
                 if (lastSent[type] == batch) continue
@@ -153,6 +193,7 @@ object OpenDashLink {
             }
         }
         if (before.night != v.night) onNightChanged?.invoke()
+        onLock?.invoke(v.locked)
     }
 
     private fun remember(context: Context, v: VehicleState) {
@@ -177,6 +218,22 @@ object OpenDashLink {
         }
         AppLog.i("OpenDashLink: binding OpenDash's link: $binding")
         AppEventLog.event("link/bind", if (binding) "requested" else "not_possible")
+    }
+
+    private val rebind = Runnable {
+        val context = appContext
+        if (wanted && remote == null && !binding && context != null) {
+            bind(context)
+            if (!binding) bindAgainLater()
+        }
+    }
+
+    /** OpenDash being updated cannot be bound for a while: a few tries, further and further apart. */
+    private fun bindAgainLater() {
+        if (!wanted || rebinds >= MAX_REBINDS) return
+        main.removeCallbacks(rebind)
+        main.postDelayed(rebind, (REBIND_MS shl rebinds).coerceAtMost(REBIND_MAX_MS))
+        rebinds++
     }
 
     private fun unbind() {
@@ -209,6 +266,7 @@ object OpenDashLink {
         override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
             if (service == null) return
             remote = Messenger(service)
+            rebinds = 0
             AppLog.i("OpenDashLink: connected to OpenDash")
             AppEventLog.event("link/connected", "session=$session")
             AppEventLog.forward = { event, detail -> main.post { sendEvent(event, detail) } }
@@ -227,14 +285,15 @@ object OpenDashLink {
             AppEventLog.forward = null
             remote = null
             AppEventLog.event("link/disconnected", "session=$session")
+            onLinkLost?.invoke()
         }
 
         override fun onBindingDied(name: ComponentName?) {
             AppLog.w("OpenDashLink: OpenDash's link died")
             AppEventLog.event("link/died", "session=$session")
-            val context = appContext
             unbind()
-            if (context != null && session != C.SESSION_IDLE) bind(context)
+            onLinkLost?.invoke()
+            bindAgainLater()
         }
     }
 
@@ -266,6 +325,9 @@ object OpenDashLink {
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    private const val MAX_REBINDS = 10
+    private const val REBIND_MS = 1_000L
+    private const val REBIND_MAX_MS = 60_000L
     private const val PREFS = "opendash_link"
     private const val KEY_CAPACITY_SEEN = "capacity-seen"
     private const val KEY_MAKE = "make"

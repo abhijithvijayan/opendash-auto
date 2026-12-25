@@ -87,6 +87,7 @@ class WifiManager(val service: Service) {
     fun stop(seq: WifiLauncherStopSequence?=null, why: String="") { stops++; active=null }
     fun restartDiscovery() {}
 }
+object ScooterLock { val holds=false; val policy=this; fun onRiderChoice() {} }
 class UnitManager { fun stop() {}; fun onSessionEnded() {}; fun setSwitchingToProjection(b: Boolean) {} }
 class MediaSession { var isActive=true }
 class ReconnectPlayback { var records=0; fun onDisconnected(b: Boolean?, now: Long, deliberate: Boolean) { records++ } }

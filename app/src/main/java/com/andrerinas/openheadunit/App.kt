@@ -199,6 +199,7 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
     override fun onActivityStarted(activity: Activity) {
         startedActivityCount++
+        `in`.abhijithvijayan.opendash.auto.ScooterLock.staysInBackground = false
         if (startedActivityCount == 1) {
             hasStartedActivity = true
             FloatingButtonManager.onAppForegroundChanged(this, isForeground = true)

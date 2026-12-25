@@ -51,6 +51,11 @@ object ConnectionArbiter {
 
     /** Takes the arbiter for an attempt. Null means a higher attempt holds it: do not start. */
     fun claim(tier: Tier, owner: Owner, what: String, expectedHolder: Claim? = null): Claim? {
+        // Every socket and every Bluetooth handshake asks here first, whoever started it.
+        if (owner != Owner.USB && `in`.abhijithvijayan.opendash.auto.ScooterLock.holds) {
+            AppLog.i("ConnectionArbiter: $what ($tier) refused while the scooter is locked")
+            return null
+        }
         val now = clock()
         val loser: Claim?
         val claim: Claim

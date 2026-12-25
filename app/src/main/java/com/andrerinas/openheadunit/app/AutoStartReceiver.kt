@@ -86,6 +86,8 @@ class AutoStartReceiver : BroadcastReceiver() {
                 }
 
                 if (uiHeld) return
+                // The service was told, and starts once unlocked. No screen over the lock screen.
+                if (`in`.abhijithvijayan.opendash.auto.ScooterLock.holds) return
                 if (!ProjectionRaiseGate.allows(ProjectionCoverPolicy.Trigger.BLUETOOTH, opensProjection = false)) return
 
                 // Also attempt to start the UI (might be blocked on Android 10+ without special permission)

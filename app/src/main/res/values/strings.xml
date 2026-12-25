@@ -2237,6 +2237,8 @@
     <!-- OpenDash Auto: the home after half a minute with nothing connected (NotConnectedHint). -->
     <string name="scooter_hint_title">Not connected yet?</string>
     <string name="scooter_hint_pair">Pair your Android phone with the scooter in Bluetooth.</string>
+    <string name="scooter_hint_iphone">Only an iPhone is paired. OpenAuto needs an Android phone: pair one in Bluetooth.</string>
+    <string name="scooter_iphone_picked">That is an iPhone. OpenAuto needs an Android phone.</string>
     <string name="scooter_hint_pair_button">Open Bluetooth</string>
     <string name="scooter_hint_server">The scooter is on your phone\'s hotspot. Start the head unit server on your phone.</string>
     <string name="scooter_hint_server_button">Show me</string>

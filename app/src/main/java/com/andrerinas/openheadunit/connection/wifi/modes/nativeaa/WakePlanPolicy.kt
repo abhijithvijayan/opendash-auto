@@ -41,8 +41,11 @@ object WakePlanPolicy {
     /**
      * [order] is who to wake or pick, first to last; [known] are the bonded phones listed, learned or linked.
      * [chosen] are the bonded phones listed or learned: a link alone does not choose between two linked phones.
+     * [preferred] are the phones known to run Android Auto, and the listed ones; empty when no phone is known to.
      */
-    data class WakePlan(val order: List<String>, val known: Set<String>, val chosen: Set<String>)
+    data class WakePlan(
+        val order: List<String>, val known: Set<String>, val chosen: Set<String>, val preferred: Set<String> = emptySet()
+    )
 
     /** A phone is backed off while [now] is before its deadline. */
     fun isBackedOff(mac: String, backedOffUntil: Map<String, Long>, now: Long): Boolean =
@@ -51,7 +54,9 @@ object WakePlanPolicy {
     /**
      * The phones to wake or pick, in order: the Phones list, the learned phones, then the rest.
      * Linked phones go first, backed-off ones last (never removed), an explicit pick before all
-     * unless Only these phones leaves it out.
+     * unless Only these phones leaves it out. [androidAuto] are the phones that list Android Auto's
+     * record or finished a handshake: they and the listed ones go before a phone nobody vouches for,
+     * linked or not, since that one may be an iPhone whose records were never read.
      */
     fun plan(
         phonesList: List<String>,
@@ -61,7 +66,8 @@ object WakePlanPolicy {
         linked: Set<String>,
         phones: List<String>,
         backedOffUntil: Map<String, Long>,
-        now: Long
+        now: Long,
+        androidAuto: Set<String> = emptySet()
     ): WakePlan {
         val bonded = phones.associateBy { it.uppercase() }
         fun bondedOf(macs: Collection<String>) = macs.mapNotNull { bonded[it.uppercase()] }
@@ -71,6 +77,10 @@ object WakePlanPolicy {
         val linkedUpper = linked.map { it.uppercase() }.toSet()
         var order = base.distinctBy { it.uppercase() }
         order = order.filter { it.uppercase() in linkedUpper } + order.filter { it.uppercase() !in linkedUpper }
+        val vouched = androidAuto.map { it.uppercase() }.toSet()
+        val preferredUpper = if (order.none { it.uppercase() in vouched }) emptySet()
+            else vouched + phonesList.map { it.uppercase() }
+        order = order.filter { it.uppercase() in preferredUpper } + order.filter { it.uppercase() !in preferredUpper }
         fun backed(mac: String) = isBackedOff(mac, backedOffUntil, now)
         order = order.filter { !backed(it) } + order.filter { backed(it) }
         val pick = explicitPick?.let { bonded[it.uppercase()] }?.takeIf { p -> base.any { it.equals(p, ignoreCase = true) } }
@@ -80,7 +90,8 @@ object WakePlanPolicy {
         return WakePlan(
             order,
             order.filterTo(LinkedHashSet()) { it.uppercase() in knownUpper },
-            order.filterTo(LinkedHashSet()) { it.uppercase() in chosenUpper }
+            order.filterTo(LinkedHashSet()) { it.uppercase() in chosenUpper },
+            order.filterTo(LinkedHashSet()) { it.uppercase() in preferredUpper }
         )
     }
 
@@ -93,6 +104,10 @@ object WakePlanPolicy {
      * leaves out is not a pick.
      */
     fun autoPick(plan: WakePlan, connected: Collection<String>): String? {
+        // With a phone known to run Android Auto here, a link does not make a pick of any other.
+        if (plan.preferred.isNotEmpty() && plan.order.any { it !in plan.preferred }) {
+            return autoPick(plan.copy(order = plan.order.filter { it in plan.preferred }), connected)
+        }
         val linked = connected.filter { c -> plan.order.any { it.equals(c, ignoreCase = true) } }
         if (linked.size == 1) return linked.first()
         val connectedUpper = linked.map { it.uppercase() }.toSet()
