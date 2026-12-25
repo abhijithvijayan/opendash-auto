@@ -1,7 +1,11 @@
 package `in`.abhijithvijayan.opendash.auto
 
+import com.andrerinas.openheadunit.connection.ConnectionStage
+import com.andrerinas.openheadunit.main.HomePrimaryPolicy.Status
 import `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NotConnectedHintTest {
@@ -19,6 +23,26 @@ class NotConnectedHintTest {
 
     @Test fun `unreadable paired devices never report a missing phone`() {
         assertEquals(Cause.WAKE_PHONE, NotConnectedHint.cause(pairedPhones = null, onPhoneHotspot = false))
+    }
+
+    @Test fun `a phone that stays silent is told to pair again at once`() {
+        assertEquals(Cause.PAIR_AGAIN, NotConnectedHint.cause(1, onPhoneHotspot = true, stage = ConnectionStage.PHONE_SILENT))
+        assertEquals(0L, NotConnectedHint.remainingMs(idleSinceMs = 1_000, nowMs = 1_000, stage = ConnectionStage.PHONE_SILENT))
+    }
+
+    @Test fun `a wake or the network coming up does not start the wait again`() {
+        for (stage in listOf(ConnectionStage.PREPARING_NETWORK, ConnectionStage.CREATING_NETWORK, ConnectionStage.WAKING_PHONE)) {
+            assertTrue("$stage", NotConnectedHint.stillWaiting(Status.CONNECTING, stage))
+        }
+        assertTrue(NotConnectedHint.stillWaiting(Status.READY, null))
+        assertTrue(NotConnectedHint.stillWaiting(Status.WAITING, ConnectionStage.WAITING_FOR_PHONE))
+    }
+
+    @Test fun `a phone that answered does`() {
+        assertFalse(NotConnectedHint.stillWaiting(Status.CONNECTING, ConnectionStage.PHONE_ANSWERED))
+        assertFalse(NotConnectedHint.stillWaiting(Status.CONNECTING, null))
+        assertFalse(NotConnectedHint.stillWaiting(Status.ACTIVE_SESSION, null))
+        assertFalse(NotConnectedHint.stillWaiting(Status.RECONNECTING, ConnectionStage.WAITING_FOR_PHONE))
     }
 
     @Test fun `it waits half a minute`() {

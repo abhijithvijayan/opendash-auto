@@ -1,5 +1,6 @@
 package com.andrerinas.openheadunit.connection.wifi.modes.nativeaa
 
+import `in`.abhijithvijayan.opendash.auto.WakeReport
 import com.andrerinas.openheadunit.R
 import com.andrerinas.openheadunit.app.BtAutoDisconnectPolicy
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.hct.HctWppOwner
@@ -1435,6 +1436,7 @@ class NativeAaHandshakeManager(
                 notStartedReason = "the app does not have the Bluetooth permission it needs."
                 AppLog.e("NativeAA: Missing BLUETOOTH_CONNECT permission. Handshake server cannot start.")
                 notStartedReason = "the app has no BLUETOOTH_CONNECT permission"
+                noteListener("down reason=no_permission")
                 return
             }
         }
@@ -1452,6 +1454,7 @@ class NativeAaHandshakeManager(
             notStartedReason = "this unit's Bluetooth is switched off or unavailable."
             AppLog.e("NativeAA: Bluetooth adapter not available or disabled")
             notStartedReason = "this unit's Bluetooth was off or unavailable when the mode was armed"
+            noteListener("down reason=bluetooth_off")
             return
         }
 
@@ -1558,6 +1561,7 @@ class NativeAaHandshakeManager(
                 if (serviceName == null) {
                     aaServerSocket = server
                     AppLog.i("NativeAA: ACTIVELY LISTENING on Android Auto UUID ($AA_UUID) on radio [$radioName]... Waiting for phone to connect back!")
+                    noteListener("up")
                     // A stood-down wake has nothing to show: the pill would claim an attempt that
                     // is only a socket waiting. The phone's own return below puts it back up.
                     if (!wakeStoodDown) ConnectionStageTracker.report(ConnectionStage.WAITING_FOR_PHONE)
@@ -1601,7 +1605,9 @@ class NativeAaHandshakeManager(
                     }
                 }
             } catch (e: Exception) {
-                when (AaListenerRecoveryPolicy.exitKind(aaListenersClosedForSession, isRunning)) {
+                val exit = AaListenerRecoveryPolicy.exitKind(aaListenersClosedForSession, isRunning)
+                if (serviceName == null) noteListener("down reason=${exit.name.lowercase()}")
+                when (exit) {
                     AaListenerRecoveryPolicy.Exit.HANDOFF ->
                         AppLog.i("NativeAA: $label closed after successful handoff$suffix.")
                     AaListenerRecoveryPolicy.Exit.STOPPED ->
@@ -1614,6 +1620,10 @@ class NativeAaHandshakeManager(
             }
         }
     }
+
+    /** Whether a phone can find the Android Auto record at all, in the log the companion shares. */
+    private fun noteListener(state: String) =
+        `in`.abhijithvijayan.opendash.applog.AppEventLog.event("bt/listener", state, forward = false)
 
     private fun registerBtStateReceiver() {
         if (btStateReceiverRegistered) return
@@ -1761,15 +1771,9 @@ class NativeAaHandshakeManager(
     }
 
     /** Whether an automatic poke may run, or the phone is only listened for. */
-    fun wakesPhone(): Boolean = !wakeStoodDown &&
+    fun wakesPhone(): Boolean = !wakeStoodDown && !launcher.manager.listeningOnly &&
         (commManager.connectionState.value as? CommManager.ConnectionState.Disconnected)
             ?.holdsSettingsWake(SystemClock.elapsedRealtime()) != true
-
-    /**
-     * Whether a wake here sends anything. False on a module that opens Android Auto by itself,
-     * where reporting a wake would leave the pill claiming one that never runs.
-     */
-    fun reportsWake(): Boolean = moduleCarrier?.sendsWake ?: true
 
     /** Credentials and carrier selection can complete in either order. Report readiness from both. */
     fun reportHctNetworkReady() {
@@ -2219,12 +2223,43 @@ class NativeAaHandshakeManager(
     }
 
     /** A round the phone did not answer backs it off; an answer clears it. A stand-down says nothing. */
-    private fun noteWakeOutcome(mac: String, outcome: BluetoothWakePolicy.WakeOutcome) {
+    private fun noteWakeOutcome(device: BluetoothDevice, outcome: BluetoothWakePolicy.WakeOutcome) {
+        val mac = device.address
+        logWake(device, outcome.name, gaveUp = false)
         when (outcome) {
             BluetoothWakePolicy.WakeOutcome.DIALLED -> WakeBackoffs.noteUnanswered(mac, SystemClock.elapsedRealtime())
             BluetoothWakePolicy.WakeOutcome.ANSWERED -> WakeBackoffs.clear(mac)
             else -> {}
         }
+    }
+
+    @Volatile private var lastWakeLine: String? = null
+
+    /** One line per change, not per round: the loop asks every half a minute for as long as it waits. */
+    private fun logWake(device: BluetoothDevice, outcome: String, gaveUp: Boolean) {
+        val line = WakeReport.line(
+            outcome = outcome,
+            callsLink = BluetoothHelper.handsFreeLinkState(context, includeGatewayRole = false),
+            wakesOverLink = escalatedWakes,
+            gaveUp = gaveUp,
+            recordListed = BluetoothHelper.listsAndroidAuto(device),
+        )
+        if (line == lastWakeLine) return
+        lastWakeLine = line
+        `in`.abhijithvijayan.opendash.applog.AppEventLog.event("bt/wake", line, forward = false)
+    }
+
+    /** Stops saying "waiting" once the phone sits connected for calls and no wake is left to send. */
+    private fun reportIfSilent() {
+        val silent = WakeReport.connectedButSilent(
+            heldThisArming = standDownReachedThisArming,
+            openedAndroidAuto = acceptedAaConnectionThisArming,
+            wakesSpent = HandsFreeWakeEscalationPolicy.escalationSpent(escalatedWakes, pokesSinceLastAccept),
+            wakesOverLink = escalatedWakes,
+            heldSinceMs = handsFreeStandDownSince.values.minOrNull() ?: 0L,
+            nowMs = SystemClock.elapsedRealtime(),
+        )
+        if (silent) ConnectionStageTracker.report(ConnectionStage.PHONE_SILENT)
     }
 
     /**
@@ -2759,6 +2794,8 @@ class NativeAaHandshakeManager(
                     currentCoroutineContext().ensureActive()
                     AppLog.i("NativeAA: Calling socket.connect() for ${device.name} via $profile ($uuid)...")
                     pokeConnectingTo = device.address
+                    // Here and not at the callers: a round can stand down without sending anything.
+                    ConnectionStageTracker.report(ConnectionStage.WAKING_PHONE)
                     socket.connect()
                     // A cancel that closed the socket can still let connect() return: stop before the hold.
                     currentCoroutineContext().ensureActive()
@@ -3269,6 +3306,7 @@ class NativeAaHandshakeManager(
                         HandsFreeWakeEscalationPolicy.escalationSpent(escalatedWakes, pokesSinceLastAccept)) {
                         if (escalationSpentLoggedFor != device.address) {
                             escalationSpentLoggedFor = device.address
+                            logWake(device, "none", gaveUp = true)
                             AppLog.i("NativeAA: Leaving ${device.name ?: "unnamed"} (${device.address}) " +
                                 "alone for now: this unit woke it over its hands-free link and it has " +
                                 "ignored $pokesSinceLastAccept pokes since, so the link is given back " +
@@ -3280,8 +3318,7 @@ class NativeAaHandshakeManager(
                     // Recheck after credential/listener waits, including jobs queued before Save.
                     if (!wakesPhone()) break
                     AppLog.i("NativeAA: Attempting active poke to device: ${device.name} (${device.address})...")
-                    ConnectionStageTracker.report(ConnectionStage.WAKING_PHONE)
-                    noteWakeOutcome(device.address, pokeDevice(device, holdMs = 15000))
+                    noteWakeOutcome(device, pokeDevice(device, holdMs = 15000))
                     if (refusing == null) {
                         val next = HandsFreeRefusalPolicy.afterPlanAsk(
                             device.address, planRefusal,
@@ -3332,6 +3369,7 @@ class NativeAaHandshakeManager(
                 // This loop never gives up, so nothing else would take the pill off "waking" when
                 // a round ends unanswered. A phone that did answer has already moved it higher.
                 ConnectionStageTracker.retreat(ConnectionStage.WAKING_PHONE, ConnectionStage.WAITING_FOR_PHONE)
+                reportIfSilent()
                 // The only gap [JoinRefusalPolicy] governs here. The deferral above is not a
                 // refusal, and the driver-selection rounds happen with the user standing there
                 // having just pressed something. A refusal's own gap is usually spent at the head
@@ -3480,9 +3518,6 @@ class NativeAaHandshakeManager(
                         }
                         escalationProbeUntil.remove(device.address)
                         AppLog.i("NativeAA: Attempting manual poke to ${device.name}...")
-                        // The pill shows this wake like the retry loop's: waking while a round
-                        // runs, back to waiting after one the phone did not answer.
-                        ConnectionStageTracker.report(ConnectionStage.WAKING_PHONE)
                         // Read before the round: a handshake or a new pick that clears it meanwhile wins.
                         val roundStamp = refusingPick.stamp
                         outcome = pokeDevice(device, holdMs = 20000)
@@ -3490,7 +3525,7 @@ class NativeAaHandshakeManager(
                             firstRefusalAt = SystemClock.elapsedRealtime()
                         }
                         AppLog.i("NativeAA: Manual poke to ${device.name} finished.")
-                        noteWakeOutcome(device.address, outcome)
+                        noteWakeOutcome(device, outcome)
                         // A cancelled job's blocking connect can return after a newer pick.
                         if (selectionTargetSetAt == pickStamp &&
                             pendingSelectionTargetMac.equals(device.address, ignoreCase = true)) {
@@ -3511,9 +3546,10 @@ class NativeAaHandshakeManager(
                                 }
                             }
                         }
-                        if (outcome != BluetoothWakePolicy.WakeOutcome.ANSWERED) {
-                            ConnectionStageTracker.retreat(ConnectionStage.WAKING_PHONE, ConnectionStage.WAITING_FOR_PHONE)
-                        }
+                        // Back to waiting once the round is over. A phone that opened Android Auto
+                        // has moved it higher already.
+                        ConnectionStageTracker.retreat(ConnectionStage.WAKING_PHONE, ConnectionStage.WAITING_FOR_PHONE)
+                        reportIfSilent()
                         if (NativeDriverSelectionPolicy.wakeRoundSpent(outcome)) roundsDialled++
                         // Only the refusal keeps this wake alive, so the other phones get their turns.
                         if (!ordinaryRoundsLeft() && keepWaking() && isActive && selectionTargetSetAt == pickStamp) {

@@ -1254,6 +1254,7 @@
     <string name="stage_usb_switching">Switching your phone to Android Auto</string>
     <string name="stage_creating_network">Creating the WiFi network</string>
     <string name="stage_waiting_for_phone">Waiting for your phone to connect</string>
+    <string name="stage_phone_silent">Your phone is connected, but Android Auto has not started</string>
     <string name="stage_waking_phone">Waking your phone</string>
     <string name="stage_phone_answered">Your phone answered</string>
     <string name="stage_sending_credentials">Sending network details to your phone</string>
@@ -2243,5 +2244,10 @@
     <string name="scooter_hint_server_steps">1. Join the scooter to your phone\'s hotspot.\n2. On the phone, open the Android Auto settings, tap Version ten times, then ⋮ → Start head unit server.\n\nOpenAuto connects by itself.</string>
     <string name="scooter_hint_wake">Unlock your phone, keep Wi-Fi and Bluetooth on, and open Android Auto.</string>
     <string name="scooter_hint_wake_button">Try again</string>
+    <string name="scooter_hint_again">Your phone is connected for calls and music, but Android Auto has not started. Pairing it again may help.</string>
+    <string name="scooter_hint_again_button">Pair again</string>
+    <string name="scooter_hint_again_steps">1. On the phone, open Bluetooth and forget the scooter.\n2. On the scooter, open Bluetooth and forget the phone.\n3. Pair them again.\n\nAlso check that Wireless Android Auto is on in the phone\'s Android Auto settings.</string>
+    <string name="scooter_page_locked">Unlock the scooter to pair a phone.</string>
+    <string name="scooter_page_moving">Stop to pair a phone.</string>
     <string name="home_back_to_dashboard">Back to dashboard</string>
 </resources>

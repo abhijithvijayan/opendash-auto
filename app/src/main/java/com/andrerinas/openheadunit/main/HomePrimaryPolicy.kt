@@ -72,6 +72,7 @@ object HomePrimaryPolicy {
     private val listeningStages = setOf(
         ConnectionStage.ARMED,
         ConnectionStage.WAITING_FOR_PHONE,
+        ConnectionStage.PHONE_SILENT,
         ConnectionStage.SEARCHING,
         // Any USB device reports it, a flash drive included, so it is no promise of a phone.
         ConnectionStage.USB_ATTACHED,

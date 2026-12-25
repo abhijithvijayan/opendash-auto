@@ -37,6 +37,16 @@ object PhoneServerProbe {
     fun target(stationIp: String?, gateway: String?): String? =
         gateway?.takeIf { stationIp != null && it != stationIp && it != "0.0.0.0" }
 
+    /**
+     * Whether the network joined is a phone's hotspot rather than any router. [target] is what may be
+     * dialled there; Android marks its own hotspot as metered to whoever joins it, and older ones
+     * always use one address.
+     */
+    fun onPhoneHotspot(target: String?, metered: Boolean): Boolean =
+        target != null && (metered || target == ANDROID_HOTSPOT_GATEWAY)
+
+    private const val ANDROID_HOTSPOT_GATEWAY = "192.168.43.1"
+
     /** When to look again after a session or attempt ended: a server that stays silent is left alone longer. */
     fun delayAfterSessionMs(silentFailures: Int): Long =
         if (silentFailures >= UnresponsivePeerPolicy.SILENT_FAILURES_BEFORE_BACKOFF) {

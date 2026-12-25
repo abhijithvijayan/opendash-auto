@@ -50,7 +50,7 @@ class WirelessSettingsCommandTest {
                 assertSame(saved, state.value)
                 assertEquals(fromSave, saved.acceptsSettingsRestart(state.value))
                 assertEquals(!fromSave, retry.isCancelled)
-                verify(wireless).stop()
+                verify(wireless).stop(why = if (fromSave) "settings_saved" else "command")
                 retry.cancel()
             }
         }

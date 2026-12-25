@@ -1,5 +1,11 @@
 package com.andrerinas.openheadunit.connection.wifi.modes
 
+import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.NativeAaHandshakeManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.mockito.kotlin.whenever
 import android.app.Application
 import com.andrerinas.openheadunit.aap.AapService
 import com.andrerinas.openheadunit.connection.wifi.WifiLauncherManager
@@ -23,7 +29,9 @@ import org.robolectric.annotation.ConscryptMode
 @ConscryptMode(ConscryptMode.Mode.OFF)
 class WifiLauncherNativeStopTest {
 
-    private val manager = WifiLauncherManager(mock<AapService>())
+    private val manager = WifiLauncherManager(mock<AapService>().also {
+        whenever(it.serviceScope).thenReturn(CoroutineScope(Job().apply { cancel() }))
+    })
     private val provider = mock<SoftApCredentialsProvider>()
     private val launcher = WifiLauncherNative(manager, NativeStrategy.HOTSPOT).also {
         set(WifiLauncherNative::class.java, "softApCredentialsProvider", it, provider)
@@ -71,5 +79,34 @@ class WifiLauncherNativeStopTest {
     fun `the status pill Cancel closes the hotspot as a user exit`() {
         manager.stopForUser()
         verify(provider).stop(CloseReason.USER_EXIT)
+    }
+
+    /** Runs the launcher with its Android Auto record up. */
+    private fun listening(): NativeAaHandshakeManager {
+        val handshake = mock<NativeAaHandshakeManager>()
+        whenever(handshake.isActive()).thenReturn(true)
+        set(WifiLauncherNative::class.java, "handshakeManager", launcher, handshake)
+        set(WifiLauncherManager::class.java, "activeIsStarted", manager, true)
+        return handshake
+    }
+
+    @Test
+    fun `Cancel while waiting ends the wakes and keeps the record`() {
+        val handshake = listening()
+        manager.stopForUser()
+        verify(handshake).cancelPoke()
+        verify(handshake, never()).stop()
+        assertTrue(manager.listeningOnly && manager.cancelledByUser && manager.activeIsStarted)
+        manager.endListeningOnly()
+        assertFalse(manager.listeningOnly || manager.cancelledByUser)
+    }
+
+    @Test
+    fun `Cancel on a phone that answered takes the stack down`() {
+        val handshake = listening()
+        manager.stopForUser(phoneAnswered = true)
+        verify(handshake).stop()
+        assertFalse(manager.activeIsStarted || manager.listeningOnly)
+        assertTrue(manager.cancelledByUser)
     }
 }

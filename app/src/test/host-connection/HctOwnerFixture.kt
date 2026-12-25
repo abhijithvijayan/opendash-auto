@@ -32,7 +32,7 @@ class AapService {
 class CarPlayWirelessStub { fun close() = Unit; suspend fun start() = Unit }
 object CarPlayNativeWiring { fun enabled(context: AapService) = false }
 interface CancelRestart { fun cancelPendingSettingsRestart() = Unit }
-class RecordingLauncher { var onStop: () -> Unit = {}; fun stop() = onStop() }
+class RecordingLauncher { var onStop: () -> Unit = {}; fun stop(why: String = "") = onStop() }
 class Settings {
     enum class ConnectionMode { USB, WIFI, SELF }
     var connectionModes = setOf(ConnectionMode.USB, ConnectionMode.WIFI)

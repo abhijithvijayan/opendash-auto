@@ -35,6 +35,13 @@ class PhoneServerProbeTest {
         assertNull(PhoneServerProbe.target("192.168.43.1", "192.168.43.1"))
     }
 
+    @Test fun aHomeRouterIsNotCalledAPhoneHotspot() {
+        assertFalse(PhoneServerProbe.onPhoneHotspot("192.168.1.1", metered = false))
+        assertTrue(PhoneServerProbe.onPhoneHotspot("192.168.187.15", metered = true))
+        assertTrue(PhoneServerProbe.onPhoneHotspot("192.168.43.1", metered = false))
+        assertFalse(PhoneServerProbe.onPhoneHotspot(null, metered = true))
+    }
+
     @Test fun aSilentServerIsLeftAloneLonger() {
         assertEquals(PhoneServerProbe.AFTER_SESSION_MS, PhoneServerProbe.delayAfterSessionMs(0))
         assertEquals(PhoneServerProbe.AFTER_SESSION_MS, PhoneServerProbe.delayAfterSessionMs(2))

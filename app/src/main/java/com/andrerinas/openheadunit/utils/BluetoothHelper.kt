@@ -384,17 +384,26 @@ object BluetoothHelper {
             AppLog.i(summary)
             // Counts and reasons only: the rider's log never names a paired device.
             val hiddenReasons = candidates.hidden.groupingBy { it.classification.reason.name.lowercase() }.eachCount()
-                .entries.joinToString(",") { "${it.key}:${it.value}" }
             `in`.abhijithvijayan.opendash.applog.AppEventLog.event(
                 "bt/candidates",
-                all.groupingBy { it.verdict.name.lowercase() }.eachCount().entries.joinToString(" ") { "${it.key}=${it.value}" } +
-                    (if (hiddenReasons.isEmpty()) "" else " hidden=$hiddenReasons"),
+                `in`.abhijithvijayan.opendash.auto.WakeReport.candidatesLine(
+                    all.groupingBy { it.verdict.name.lowercase() }.eachCount(), hiddenReasons,
+                    listingAndroidAuto = all.count { listsAndroidAuto(it.device) == true },
+                ),
                 forward = false,
             )
         } else {
             AppLog.d(summary)
         }
         return candidates
+    }
+
+    /** Whether the bond cached the Android Auto record for [device]; null when it cached no records. */
+    @SuppressLint("MissingPermission")
+    fun listsAndroidAuto(device: BluetoothDevice): Boolean? {
+        val uuids = try { device.uuids } catch (e: Exception) { null }
+        if (uuids == null || uuids.isEmpty()) return null
+        return uuids.any { it.uuid.toString().equals(DriverCandidatePolicy.ANDROID_AUTO_UUID, ignoreCase = true) }
     }
 
     /** The policy's verdict on one device, read from what the bond cached: records, class, type. */

@@ -14,6 +14,17 @@ object ConnectionStagePolicy {
         current == null || candidate.rank >= current.rank
 
     /**
+     * What a stack that only listens shows (OpenAuto: after Cancel, or after a visit to the
+     * settings): nothing until a phone comes in by itself.
+     */
+    fun whileListeningOnly(stage: ConnectionStage?): ConnectionStage? = when (stage) {
+        ConnectionStage.ARMED, ConnectionStage.PREPARING_NETWORK, ConnectionStage.SEARCHING,
+        ConnectionStage.CREATING_NETWORK, ConnectionStage.WAITING_FOR_PHONE,
+        ConnectionStage.PHONE_SILENT, ConnectionStage.WAKING_PHONE -> null
+        else -> stage
+    }
+
+    /**
      * Whether a step that ended without result may drop the display back. Only honest from the
      * stage that asked: anything higher means the phone did answer while the step was running.
      */

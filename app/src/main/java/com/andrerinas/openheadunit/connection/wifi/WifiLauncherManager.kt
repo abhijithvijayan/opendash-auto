@@ -11,6 +11,12 @@ import com.andrerinas.openheadunit.connection.wifi.direct.NativeBringUpReentryPo
 import com.andrerinas.openheadunit.utils.AppLog
 import com.andrerinas.openheadunit.utils.ScreenPower
 import com.andrerinas.openheadunit.utils.Settings
+import com.andrerinas.openheadunit.connection.wifi.modes.WifiLauncherNative
+import `in`.abhijithvijayan.opendash.applog.AppEventLog
+import `in`.abhijithvijayan.opendash.auto.ListenPolicy
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 open class WifiLauncherManager(val service: AapService) {
 
@@ -58,6 +64,17 @@ open class WifiLauncherManager(val service: AapService) {
     var cancelledByUser: Boolean = false
         private set
 
+    /**
+     * The stack is up for a phone that comes by itself, and nothing here wakes one or dials one
+     * (see [ListenPolicy]). Ended by the rider asking, or by a phone's session.
+     */
+    @Volatile
+    var listeningOnly: Boolean = false
+        private set
+
+    /** When a Cancel took the whole stack down; 0 when it only ended the wakes. */
+    private var cancelledAtMs = 0L
+    private var listenAgainJob: Job? = null
 
     val isActive: Boolean get() = active != null
 
@@ -71,10 +88,11 @@ open class WifiLauncherManager(val service: AapService) {
         force: Boolean = false,
         noInfoToasts: Boolean = true,
         userRequested: Boolean = false,
+        listenOnly: Boolean = false,
     ) {
         val settings = App.provide(service).settings
 
-        setActive(settings.wifiConnectionMode, force, noInfoToasts, userRequested)
+        setActive(settings.wifiConnectionMode, force, noInfoToasts, userRequested, listenOnly)
     }
 
     fun setActive(
@@ -82,8 +100,9 @@ open class WifiLauncherManager(val service: AapService) {
         force: Boolean = false,
         noInfoToasts: Boolean = true,
         userRequested: Boolean = false,
+        listenOnly: Boolean = false,
     ) {
-        setActive(mode.factory(this), force, noInfoToasts, userRequested)
+        setActive(mode.factory(this), force, noInfoToasts, userRequested, listenOnly)
     }
 
     fun setActive(
@@ -91,6 +110,7 @@ open class WifiLauncherManager(val service: AapService) {
         force: Boolean = false,
         noInfoToasts: Boolean = true,
         userRequested: Boolean = false,
+        listenOnly: Boolean = false,
     ) {
         if (newLauncher.manager != this)
             throw IllegalArgumentException("newLauncher.manager is different instance")
@@ -106,6 +126,7 @@ open class WifiLauncherManager(val service: AapService) {
             )
         ) {
             AppLog.i("WifiLauncher: WiFi Mode ${newLauncher.mode}.mode with same start-configuration is already initialized.")
+            refused("already_up")
             return
         }
 
@@ -115,6 +136,7 @@ open class WifiLauncherManager(val service: AapService) {
         // this only ever blocks a start nobody asked for.
         if (Settings.isWirelessPausedByBootLoop(service)) {
             AppLog.w("AapService: Wireless bring-up requested, but it is paused by the boot-loop guard. Open the app to re-enable it.")
+            refused("boot_loop")
             return
         }
 
@@ -130,6 +152,7 @@ open class WifiLauncherManager(val service: AapService) {
             )
         ) {
             AppLog.i("AapService: wireless bring-up requested while a USB session is live — not arming it")
+            refused("usb_session")
             return
         }
 
@@ -142,6 +165,7 @@ open class WifiLauncherManager(val service: AapService) {
         ) {
             AppLog.i("WifiLauncher: wireless bring-up requested, but WiFi is not one of the chosen " +
                 "connection modes. Not arming it; the WiFi button still works.")
+            refused("wifi_not_chosen")
             return
         }
 
@@ -151,16 +175,29 @@ open class WifiLauncherManager(val service: AapService) {
         if (service.wirelessPausedForSettings) {
             AppLog.i("AapService: wireless bring-up requested while the settings screen is open. " +
                 "Not arming it until the screen closes.")
+            refused("settings_open")
             return
         }
 
         // The status pill's X. Every automatic re-arm lands here too, the Bluetooth auto-start
-        // included, and its ACL is often the cancelled bring-up's own. Only the user lifts it.
-        if (WirelessCancelPolicy.refusesBringUp(cancelledByUser, userRequested)) {
+        // included, and its ACL is often the cancelled bring-up's own. Only the user lifts it; the
+        // rest may at most put the Android Auto record back up, for a phone paired meanwhile.
+        val start = ListenPolicy.automaticStart(
+            cancelledByUser = cancelledByUser,
+            userRequested = userRequested,
+            native = newLauncher.mode == WifiLauncherMode.NATIVE,
+            running = activeIsStarted,
+            force = force,
+            sinceCancelMs = SystemClock.elapsedRealtime() - cancelledAtMs,
+        )
+        if (start == ListenPolicy.Start.REFUSED) {
             AppLog.i("WifiLauncher: wireless bring-up requested, but the user stopped it from the " +
                 "status pill. Not arming it; the WiFi button still works.")
+            refused("cancelled")
             return
         }
+        val quiet = newLauncher.mode == WifiLauncherMode.NATIVE && !userRequested &&
+            (listenOnly || start == ListenPolicy.Start.LISTEN_ONLY)
         // A relaunch during the unit's sleep armed the radios within seconds. The wake replays it.
         val screen = ScreenPower.isInteractive(service)
         val asleep = WirelessSleepHold.isAsleep(screen)
@@ -169,11 +206,15 @@ open class WifiLauncherManager(val service: AapService) {
                 AppLog.i("WifiLauncher: wireless bring-up held while the screen is off. " +
                     "The screen coming on re-arms it.")
             }
+            refused("asleep")
             return
         }
         // A USB or user connection attempt in flight outranks the background stack; it is re-armed
         // when that attempt ends. A bring-up the user asked for ends that attempt instead.
-        if (ConnectionArbiter.refusesBackground(userRequested)) return
+        if (ConnectionArbiter.refusesBackground(userRequested)) {
+            refused("other_attempt")
+            return
+        }
         if (userRequested) ConnectionArbiter.yieldToUser("a wireless bring-up the user asked for")
         if (userRequested) liftUserCancel("the user asked for a wireless connection")
 
@@ -190,6 +231,7 @@ open class WifiLauncherManager(val service: AapService) {
                 "WifiLauncher: a Native AA bring-up was re-armed ${now - lastNativeRearmAtMs}ms ago, " +
                     "so this one is not started on top of it."
             )
+            refused("just_started")
             return
         }
         if (newLauncher.mode == WifiLauncherMode.NATIVE) lastNativeRearmAtMs = now
@@ -199,9 +241,15 @@ open class WifiLauncherManager(val service: AapService) {
         // Manual mode has no background discovery or server waiting for connections, so it must not arm the pill.
         if (newLauncher.mode == WifiLauncherMode.MANUAL) {
             ConnectionStageTracker.clear()
+        } else if (quiet) {
+            ConnectionStageTracker.beginListeningOnly()
         } else {
             ConnectionStageTracker.beginAttempt(ConnectionStage.ARMED)
         }
+        listenAgainJob?.cancel()
+        // Before the start, which reads it.
+        listeningOnly = quiet
+        if (quiet) AppEventLog.event("wireless/listen", "from=${if (listenOnly) "settings_closed" else "after_cancel"}", forward = false)
 
         WirelessSleepHold.started(userRequested)
 
@@ -225,7 +273,12 @@ open class WifiLauncherManager(val service: AapService) {
      * and after onDestroy. Each of the shared stops already handles being called with nothing
      * running.
      */
-    fun stop(seq: WifiLauncherStopSequence = WifiLauncherStopSequence.ANY, keepNativeGroup: Boolean = false) {
+    fun stop(
+        seq: WifiLauncherStopSequence = WifiLauncherStopSequence.ANY,
+        keepNativeGroup: Boolean = false,
+        why: String = "other",
+    ) {
+        if (activeIsStarted) AppEventLog.event("wireless/stop", "reason=$why", forward = false)
         active?.stop(seq)
         activeIsStarted = false
         WirelessSleepHold.stopped()
@@ -236,25 +289,66 @@ open class WifiLauncherManager(val service: AapService) {
         if (seq.handledAt(WifiLauncherStopSequence.LAST)) {
             sharedServices.stopAll(keepNativeGroup)
             active = null
+            listeningOnly = false
             ConnectionStageTracker.clear()
         }
     }
 
-    /** The status pill's X: a full stop that no automatic re-arm undoes. */
-    fun stopForUser() {
+    /** Which refusal kept the stack from starting, in the log the companion shares. */
+    private fun refused(why: String) = AppEventLog.event("wireless/refused", "reason=$why", forward = false)
+
+    /**
+     * The status pill's X: the wakes end and no automatic re-arm brings them back. The Android Auto
+     * record stays up, or a phone paired next would never start (see [ListenPolicy]).
+     *
+     * @param phoneAnswered the phone was already on its way in, so the stack goes down with it and
+     *   the record comes back a little later.
+     */
+    fun stopForUser(phoneAnswered: Boolean = false) {
         service.releaseParkedHct()
         cancelledByUser = true
+        cancelledAtMs = 0L
+        val handshake = (active as? WifiLauncherNative)?.handshakeManager
+        val answered = phoneAnswered || ListenPolicy.phoneAnswered(ConnectionStageTracker.stage.value)
+        if (ListenPolicy.cancelKeepsRecord(activeIsStarted && handshake?.isActive() == true, answered)) {
+            AppLog.i("WifiLauncher: stopped waking the phone; still listening for one that connects by itself.")
+            listeningOnly = true
+            ConnectionStageTracker.beginListeningOnly()
+            handshake?.cancelPoke()
+            AppEventLog.event("wireless/listen", "from=cancel", forward = false)
+            return
+        }
+        cancelledAtMs = SystemClock.elapsedRealtime()
         active?.noteUserExit()
-        stop(WifiLauncherStopSequence.LAST)
+        stop(WifiLauncherStopSequence.LAST, why = "cancel")
+        listenAgainJob?.cancel()
+        listenAgainJob = service.serviceScope.launch {
+            delay(ListenPolicy.AFTER_CANCEL_MS + 500)
+            if (cancelledByUser && !activeIsStarted) setActiveFromSettings()
+        }
+    }
+
+    /** Arms again now that a permission it needs is there. A refusal leaves what runs running. */
+    fun rearmWithPermission() {
+        lastNativeRearmAtMs = 0L
+        setActiveFromSettings(force = true)
     }
 
     /** An explicit ask retires old cleanup and lifts the status pill's X hold, if any. */
     fun liftUserCancel(reason: String) {
         // Even an already-running launcher can be explicitly chosen while old Exit awaits IO.
         noteRearm()
-        if (!cancelledByUser) return
-        AppLog.i("WifiLauncher: $reason, so the stop from the status pill is lifted.")
+        if (cancelledByUser) AppLog.i("WifiLauncher: $reason, so the stop from the status pill is lifted.")
+        endListeningOnly()
+    }
+
+    /** A phone came in or is asked for again: wakes and automatic starts work as usual. */
+    fun endListeningOnly() {
         cancelledByUser = false
+        listenAgainJob?.cancel()
+        if (!listeningOnly) return
+        listeningOnly = false
+        ConnectionStageTracker.endListeningOnly()
     }
 
     /**

@@ -84,7 +84,7 @@ class WifiManager(val service: Service) {
     fun cleanupTicket()=cleanupGeneration.capture()
     fun isCleanupCurrent(ticket: Any)=cleanupGeneration.isCurrent(ticket)
     // LAUNCHER_ARM
-    fun stop(seq: WifiLauncherStopSequence?=null) { stops++; active=null }
+    fun stop(seq: WifiLauncherStopSequence?=null, why: String="") { stops++; active=null }
     fun restartDiscovery() {}
 }
 class UnitManager { fun stop() {}; fun onSessionEnded() {}; fun setSwitchingToProjection(b: Boolean) {} }

@@ -436,6 +436,7 @@ class MainActivity : BaseActivity() {
         val stage = ConnectionStageTracker.stage.value
         val usbAttempt = App.provide(this).commManager.isUsbSession ||
             stage == ConnectionStage.USB_ATTACHED || stage == ConnectionStage.USB_SWITCHING
+        val phoneAnswered = `in`.abhijithvijayan.opendash.auto.ListenPolicy.phoneAnswered(stage)
         // The home's own auto-connect countdown lives in HomeFragment, not here. The countdown
         // only runs while the home's view is up, so the home in the nav host is the one to tell.
         supportFragmentManager.findFragmentById(R.id.main_content)?.childFragmentManager?.fragments
@@ -444,6 +445,7 @@ class MainActivity : BaseActivity() {
         ContextCompat.startForegroundService(this, Intent(this, AapService::class.java).apply {
             action = AapService.ACTION_CANCEL_WIRELESS
             putExtra(AapService.EXTRA_USB_ATTEMPT, usbAttempt)
+            putExtra(AapService.EXTRA_PHONE_ANSWERED, phoneAnswered)
         })
     }
 
@@ -1333,14 +1335,15 @@ class MainActivity : BaseActivity() {
         if (requestCode == permissionRequestCode) {
             hasRequestedPermissionsThisSession = true
             AppLog.i("MainActivity: Permissions request completed.")
-            // The service armed before this answer, and Wi-Fi Direct needs location: arm it again.
-            val locationGranted = permissions.indices.any {
-                permissions[it] == android.Manifest.permission.ACCESS_FINE_LOCATION &&
+            // The service armed before this answer. Wi-Fi Direct needs location and the Android Auto
+            // record needs Bluetooth: arm it again.
+            val neededGranted = permissions.indices.any {
+                (permissions[it] == android.Manifest.permission.ACCESS_FINE_LOCATION ||
+                    permissions[it] == "android.permission.BLUETOOTH_CONNECT") &&
                     grantResults.getOrNull(it) == PackageManager.PERMISSION_GRANTED
             }
-            if (locationGranted && !App.provide(this).commManager.isBusy) {
-                AapService.applyWirelessSettings(this, startWireless = false)
-                AapService.applyWirelessSettings(this, startWireless = true)
+            if (neededGranted && !App.provide(this).commManager.isBusy) {
+                AapService.rearmWithPermission()
             }
         }
     }

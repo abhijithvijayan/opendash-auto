@@ -653,10 +653,7 @@ class HomeFragment : Fragment() {
      * (NotConnectedHint). Gone while a connection comes up or runs.
      */
     private fun renderScooterHint(ctx: Context, root: View, decision: HomePrimaryPolicy.Decision, palette: HomeUiHelper.Palette) {
-        val idle = decision.status == HomePrimaryPolicy.Status.READY ||
-            decision.status == HomePrimaryPolicy.Status.WAITING ||
-            decision.status == HomePrimaryPolicy.Status.SEARCHING
-        if (!idle) {
+        if (!`in`.abhijithvijayan.opendash.auto.NotConnectedHint.stillWaiting(decision.status, decision.stage)) {
             hintIdleSinceMs = null
             hintJob?.cancel()
             hintCause = null
@@ -665,7 +662,7 @@ class HomeFragment : Fragment() {
         }
         val now = SystemClock.elapsedRealtime()
         val since = hintIdleSinceMs ?: now.also { hintIdleSinceMs = it }
-        val left = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.remainingMs(since, now)
+        val left = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.remainingMs(since, now, decision.stage)
         if (left > 0) {
             HomeUiHelper.applyScooterHint(ctx, root, palette, null, null)
             if (hintJob?.isActive != true) {
@@ -676,24 +673,28 @@ class HomeFragment : Fragment() {
             }
             return
         }
-        val cause = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.cause(pairedPhoneCount(ctx), onPhoneHotspot(ctx))
+        val cause = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.cause(pairedPhoneCount(ctx), onPhoneHotspot(ctx), decision.stage)
         if (cause != hintCause) AppLog.i("HomeFragment: not connected after a while, suggesting ${cause.name.lowercase()}")
         hintCause = cause
         val (text, button) = when (cause) {
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_PHONE -> R.string.scooter_hint_pair to R.string.scooter_hint_pair_button
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.START_SERVER -> R.string.scooter_hint_server to R.string.scooter_hint_server_button
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.WAKE_PHONE -> R.string.scooter_hint_wake to R.string.scooter_hint_wake_button
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_AGAIN -> R.string.scooter_hint_again to R.string.scooter_hint_again_button
         }
         HomeUiHelper.applyScooterHint(ctx, root, palette, getString(text), getString(button))
     }
 
     private fun onScooterHintClicked() {
         when (hintCause ?: return) {
-            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_PHONE -> try {
-                startActivity(Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS))
-            } catch (e: Exception) {
-                AppLog.w("HomeFragment: Bluetooth settings unavailable: ${e.message}")
-            }
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_PHONE -> openBluetoothPage()
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_AGAIN ->
+                MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+                    .setTitle(R.string.scooter_hint_again_button)
+                    .setMessage(R.string.scooter_hint_again_steps)
+                    .setPositiveButton(R.string.scooter_hint_pair_button) { _, _ -> openBluetoothPage() }
+                    .setNegativeButton(R.string.close, null)
+                    .show()
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.START_SERVER ->
                 MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
                     .setTitle(R.string.scooter_hint_server_title)
@@ -708,6 +709,26 @@ class HomeFragment : Fragment() {
         }
     }
 
+    /** OpenDash's Bluetooth page, or Android's when OpenDash cannot open it. */
+    private fun openBluetoothPage() {
+        val activity = activity ?: return
+        `in`.abhijithvijayan.opendash.auto.BluetoothPage.open(
+            activity,
+            say = { step ->
+                val text = if (step == `in`.abhijithvijayan.opendash.auto.BluetoothPageAnswer.Step.SAY_LOCKED) R.string.scooter_page_locked
+                    else R.string.scooter_page_moving
+                ToastUtils.showToast(activity, activity.getString(text), Toast.LENGTH_LONG, force = true)
+            },
+            androidPage = {
+                try {
+                    activity.startActivity(Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS))
+                } catch (e: Exception) {
+                    AppLog.w("HomeFragment: Bluetooth settings unavailable: ${e.message}")
+                }
+            },
+        )
+    }
+
     /** Null when the paired devices cannot be read, so a phone that is there is not called missing. */
     private fun pairedPhoneCount(ctx: Context): Int? {
         if (!BluetoothHelper.canReadPairedDevices(ctx)) return null
@@ -717,7 +738,7 @@ class HomeFragment : Fragment() {
         }
     }
 
-    /** The scooter joined to a network whose gateway could be a phone running the head unit server. */
+    /** The scooter joined to a phone's hotspot, where the phone may run the head unit server. */
     private fun onPhoneHotspot(ctx: Context): Boolean = try {
         val wifi = ctx.applicationContext.getSystemService(Context.WIFI_SERVICE) as? android.net.wifi.WifiManager
         @Suppress("DEPRECATION")
@@ -727,11 +748,25 @@ class HomeFragment : Fragment() {
                 it, swapBytes = java.nio.ByteOrder.nativeOrder() == java.nio.ByteOrder.BIG_ENDIAN
             )
         }
-        `in`.abhijithvijayan.opendash.auto.PhoneServerProbe.target(
+        val target = `in`.abhijithvijayan.opendash.auto.PhoneServerProbe.target(
             com.andrerinas.openheadunit.utils.NetworkAddresses.stationIpv4(ctx), gateway
-        ) != null
+        )
+        `in`.abhijithvijayan.opendash.auto.PhoneServerProbe.onPhoneHotspot(target, wifiIsMetered(ctx))
     } catch (e: Exception) {
         false
+    }
+
+    /** Whether the joined Wi-Fi says it is metered, as an Android phone's hotspot does. */
+    private fun wifiIsMetered(ctx: Context): Boolean {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M) return false
+        val cm = ctx.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager ?: return false
+        @Suppress("DEPRECATION")
+        return cm.allNetworks.any { network ->
+            val caps = cm.getNetworkCapabilities(network) ?: return@any false
+            caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) &&
+                !caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_WIFI_P2P) &&
+                !caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+        }
     }
 
     private fun onPrimaryCancelClicked() {

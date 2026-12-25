@@ -20,6 +20,37 @@ class ConnectionStageTrackerTest {
     }
 
     @Test
+    fun `a stack that only listens shows nothing until a phone comes in`() {
+        ConnectionStageTracker.report(ConnectionStage.WAKING_PHONE)
+        ConnectionStageTracker.beginListeningOnly()
+        assertNull(ConnectionStageTracker.stage.value)
+        for (step in listOf(ConnectionStage.CREATING_NETWORK, ConnectionStage.WAITING_FOR_PHONE, ConnectionStage.WAKING_PHONE)) {
+            ConnectionStageTracker.report(step)
+            assertNull("$step", ConnectionStageTracker.stage.value)
+        }
+        ConnectionStageTracker.report(ConnectionStage.PHONE_ANSWERED)
+        assertEquals(ConnectionStage.PHONE_ANSWERED, ConnectionStageTracker.stage.value)
+        ConnectionStageTracker.reportWirelessHandoffEnded()
+        assertNull(ConnectionStageTracker.stage.value)
+    }
+
+    @Test
+    fun `asking for a connection shows the wait again`() {
+        ConnectionStageTracker.beginListeningOnly()
+        ConnectionStageTracker.endListeningOnly()
+        assertEquals(ConnectionStage.WAITING_FOR_PHONE, ConnectionStageTracker.stage.value)
+    }
+
+    @Test
+    fun `a silent phone is not turned back into waiting, but a real wake shows`() {
+        ConnectionStageTracker.report(ConnectionStage.PHONE_SILENT)
+        ConnectionStageTracker.report(ConnectionStage.WAITING_FOR_PHONE)
+        assertEquals(ConnectionStage.PHONE_SILENT, ConnectionStageTracker.stage.value)
+        ConnectionStageTracker.report(ConnectionStage.WAKING_PHONE)
+        assertEquals(ConnectionStage.WAKING_PHONE, ConnectionStageTracker.stage.value)
+    }
+
+    @Test
     fun `report honours the policy in both directions`() {
         ConnectionStageTracker.report(ConnectionStage.WAITING_FOR_PHONE)
         ConnectionStageTracker.report(ConnectionStage.CREATING_NETWORK)
