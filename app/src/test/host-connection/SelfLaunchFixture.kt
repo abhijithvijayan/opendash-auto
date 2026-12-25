@@ -196,8 +196,8 @@ class WifiLauncherManager {
     var stops = 0
     val sharedServices get() = this
     fun startWirelessServer(launcher: Any) { listenerStarts++ }
-    fun stopForUser() { stops++ }
-    fun stop() { stops++ }
+    fun stopForUser(phoneAnswered: Boolean = false) { stops++ }
+    fun stop(why: String = "") { stops++ }
 }
 class UsbLauncherManager { var projectionHandshakeFailures = 0; fun onHandshakeFailed() {}; fun isSwitchingToProjection() = false; fun stopForUser() {} }
 enum class ConnectionStage { IDLE, USB_ATTACHED, USB_SWITCHING }
@@ -316,6 +316,7 @@ class Service(private var hasEverConnected: Boolean = true, val commManager: Com
         const val EXTRA_SELF_MODE_VPN = "needs-vpn"
         const val ACTION_CANCEL_WIRELESS = "cancel"
         const val EXTRA_USB_ATTEMPT = "usb"
+        private val EXTRA_PHONE_ANSWERED = "answered"
         const val START_STICKY = 1
     }
 }

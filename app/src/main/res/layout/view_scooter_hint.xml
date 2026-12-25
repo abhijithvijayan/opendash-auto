@@ -34,7 +34,7 @@
             android:id="@+id/scooter_hint_text"
             style="@style/HomeCardText"
             android:layout_marginTop="2dp"
-            android:maxLines="2"
+            android:maxLines="3"
             android:textSize="@dimen/home_card_subtitle" />
 
     </LinearLayout>

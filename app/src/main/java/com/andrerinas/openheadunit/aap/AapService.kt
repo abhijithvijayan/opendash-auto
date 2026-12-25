@@ -1925,6 +1925,8 @@ class AapService : Service() {
         // than left to the loop's own 15 s poll. A wireless session also marks the P2P group as
         // one that works, which is what keeps it up when the phone leaves later.
         (wifiLauncherManager.active as? WifiLauncherNative)?.onSessionEstablished()
+        // A phone came in by itself, so an earlier Cancel is over.
+        wifiLauncherManager.endListeningOnly()
         if (UsbSessionQuiescePolicy.shouldAcquireWifiLock(commManager.isWirelessSession)) {
             acquireWifiLock()
         }
@@ -2301,7 +2303,7 @@ class AapService : Service() {
             // ended. Something has to ask for the stack back: the Bluetooth auto-start, the
             // Home screen, external power coming back, or a service restart.
             AppLog.i("AapService: $label: keeping the wireless bring-up down until something re-arms it.")
-            wifiLauncherManager.stop(WifiLauncherStopSequence.LAST)
+            wifiLauncherManager.stop(WifiLauncherStopSequence.LAST, why = "stand_down")
             userExitedAA = true
             if (screenOffAfterStandDown) {
                 externalPowerTurnedScreenOff = ScreenPower.turnOff(this@AapService)
@@ -2440,7 +2442,7 @@ class AapService : Service() {
                         AppLog.i("AapService: Native AA user exit. Stopping active launcher.")
                         // The stop below nulls `active`, so the exit is noted while it is still set.
                         if (state.isUserExit) (wifiLauncherManager.active as? WifiLauncherNative)?.noteUserExit()
-                        wifiLauncherManager.stop()
+                        wifiLauncherManager.stop(why = "session_ended_by_user")
                         wirelessTornDown = true
                     }
                     SessionEndGroupPolicy.Action.KEEP_AND_REARM -> {
@@ -2508,7 +2510,7 @@ class AapService : Service() {
                         // holds a system broadcast receiver and can still re-enable the hotspot on its
                         // own long after the user has finished with it. The native launcher does it at
                         // this sequence position for exactly this reason.
-                        wifiLauncherManager.stop(WifiLauncherStopSequence.BEFORE_HOTSPOT_DISABLE)
+                        wifiLauncherManager.stop(WifiLauncherStopSequence.BEFORE_HOTSPOT_DISABLE, why = "hotspot_exit")
                     }
                     when (action) {
                         HotspotExitAction.DISABLE -> {
@@ -2697,7 +2699,7 @@ class AapService : Service() {
                 selfLauncherManager.isActive = false
                 selfLauncherManager.clearLaunchInFlight()
             }
-            if (stopsWireless) wifiLauncherManager.stop()
+            if (stopsWireless) wifiLauncherManager.stop(why = "self_mode")
             return
         }
         if (state.holdsRecovery) {
@@ -2800,8 +2802,8 @@ class AapService : Service() {
                 return false
             }
             // stop() clears the status pill, so on Main it runs before the claimer reports its stage.
-            if (Looper.myLooper() == Looper.getMainLooper()) wifiLauncherManager.stop()
-            else serviceScope.launch { wifiLauncherManager.stop() }
+            if (Looper.myLooper() == Looper.getMainLooper()) wifiLauncherManager.stop(why = "other_attempt")
+            else serviceScope.launch { wifiLauncherManager.stop(why = "other_attempt") }
             return true
         }
 
@@ -3532,7 +3534,7 @@ class AapService : Service() {
         )
         wirelessQuiescedForWiredSession = true
 
-        wifiLauncherManager.stop()
+        wifiLauncherManager.stop(why = "usb_session")
     }
 
     /**
@@ -3586,6 +3588,9 @@ class AapService : Service() {
     @Volatile private var wirelessRearmPendingForSettings = false
 
     private var settingsRearmJob: Job? = null
+
+    /** Whether the settings screen took a running stack down, so its close has one to put back. */
+    private var wirelessRanBeforeSettings = false
 
     private var sleepReplayJob: Job? = null
 
@@ -3671,7 +3676,8 @@ class AapService : Service() {
                 "AapService: the settings screen is open, so the wireless stack stops until it " +
                     "closes. A wake poke that works would raise the projection over it."
             )
-            wifiLauncherManager.stop()
+            wirelessRanBeforeSettings = wifiLauncherManager.activeIsStarted
+            wifiLauncherManager.stop(why = "settings_open")
             return
         }
 
@@ -3681,9 +3687,11 @@ class AapService : Service() {
 
         if (!SettingsScreenPausePolicy.rearmsOnRelease(settingsQrHold, wirelessRearmPendingForSettings)) {
             AppLog.i(
-                "AapService: the settings screen closed with nothing wireless changed, so the " +
-                    "wireless stack stays down. The WiFi button re-arms it."
+                "AapService: the settings screen closed with nothing wireless changed, so no " +
+                    "phone is woken. The WiFi button does that."
             )
+            // A phone paired now must still find the Android Auto record.
+            if (wirelessRanBeforeSettings || wifiLauncherManager.cancelledByUser) wifiLauncherManager.setActiveFromSettings(listenOnly = true)
             return
         }
 
@@ -3989,7 +3997,7 @@ class AapService : Service() {
             stableIdentity = settings.wifiDirectStableIdentity,
             rotationPending = settings.wifiDirectRotationPending,
         )
-        wifiLauncherManager.stop(WifiLauncherStopSequence.BEFORE_HOTSPOT_DISABLE)
+        wifiLauncherManager.stop(WifiLauncherStopSequence.BEFORE_HOTSPOT_DISABLE, why = "service_destroyed")
         // The access point is left up here. Taking it down serves one purpose, putting the phone
         // off the network, and onDisconnected already decides that through UserExitHotspotPolicy:
         // it restarts the access point rather than leaving it down, and remembers a device that
@@ -4009,7 +4017,7 @@ class AapService : Service() {
 
         releaseWifiLock()
         unregisterNetworkMonitor()
-        wifiLauncherManager.stop(WifiLauncherStopSequence.LAST, keepNativeGroup)
+        wifiLauncherManager.stop(WifiLauncherStopSequence.LAST, keepNativeGroup, why = "service_destroyed")
         destroyIsUserStop = false
         stopDummyVpn(DummyVpnPolicy.Reason.SERVICE_DESTROYED)
         try {
@@ -4098,7 +4106,7 @@ class AapService : Service() {
             commManager.cancelPendingSettingsRestart()
         }
         wirelessRearmPendingForSettings = false
-        wifiLauncherManager.stop()
+        wifiLauncherManager.stop(why = if (fromSettings) "settings_saved" else "command")
     }
 
     /**
@@ -4316,8 +4324,10 @@ class AapService : Service() {
                     ConnectionStageTracker.clear()
                     return START_STICKY
                 }
-                AppLog.i("AapService: the status pill's X stopped the wireless bring-up. It stays " +
-                    "down until the WiFi button or a wireless setting asks for it.")
+                AppLog.i("AapService: the status pill's X stopped the wireless bring-up. No phone is " +
+                    "woken until the WiFi button or a wireless setting asks for it.")
+                // The connection it was on may be gone already, so the presser says how far it was.
+                val phoneAnswered = intent?.getBooleanExtra(EXTRA_PHONE_ANSWERED, false) == true
                 wirelessRearmPendingForSettings = false
                 if (commManager.connectionState.value is CommManager.ConnectionState.Connecting) {
                     // The pill's CONNECTING step: the socket goes before the interface, as on a
@@ -4329,11 +4339,11 @@ class AapService : Service() {
                         // Only a new arm supersedes the user's X. An automatic socket
                         // arriving during teardown must not cancel this deferred stop.
                         if (!isDestroying && wifiLauncherManager.isCleanupCurrent(cleanupTicket)) {
-                            wifiLauncherManager.stopForUser()
+                            wifiLauncherManager.stopForUser(phoneAnswered = true)
                         }
                     }
                 } else {
-                    wifiLauncherManager.stopForUser()
+                    wifiLauncherManager.stopForUser(phoneAnswered)
                 }
             }
             ACTION_ROTATE_WIFI_DIRECT_IDENTITY -> rotateWifiDirectIdentity()
@@ -4569,6 +4579,8 @@ class AapService : Service() {
                 // Before the policy, and unconditionally: a cancelled prompt otherwise refuses the
                 // very phone whose arrival raised this.
                 launcher?.handshakeManager?.clearSelectionCancel()
+                // After a settings visit the stack only listens; the phone arriving is the news that ends it.
+                if (!wifiLauncherManager.cancelledByUser) wifiLauncherManager.endListeningOnly()
                 val attemptInFlight = launcher?.handshakeManager?.isAttemptInFlight()
 
                 val networkComingUp = launcher?.networkComingUp()
@@ -5027,6 +5039,16 @@ class AapService : Service() {
         }
 
         /**
+         * The rider answered the permission dialog, and Wi-Fi Direct needs location. One forced
+         * start, not a stop and a start: refused, it leaves the Android Auto record up.
+         */
+        internal fun rearmWithPermission() {
+            val service = instance ?: return
+            Settings.clearBootLoopState(service)
+            service.wifiLauncherManager.rearmWithPermission()
+        }
+
+        /**
          * If set to `true`, the service will call [System.exit] at the very end of [onDestroy].
          * This is used by `killOnDisconnect` to ensure all cleanup (like Car Mode) completes
          * before the process dies.
@@ -5167,6 +5189,9 @@ class AapService : Service() {
         /** On [ACTION_CHECK_USB]: [USB_TRIGGER_PLUG_IN] when the attach screen handed a plug-in on. */
         const val EXTRA_USB_TRIGGER = "usb_trigger"
         const val USB_TRIGGER_PLUG_IN = "plug_in"
+        /** On [ACTION_CANCEL_WIRELESS]: the phone had already answered when Cancel was pressed. */
+        const val EXTRA_PHONE_ANSWERED = "phone_answered"
+
         /** On [ACTION_CANCEL_WIRELESS]: the X was pressed on a USB attempt, read before it disconnected. */
         const val EXTRA_USB_ATTEMPT = "usb_attempt"
         /** On [ACTION_BT_AUTO_START]: the receiver did not raise the home screen over settings. */

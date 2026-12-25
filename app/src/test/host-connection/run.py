@@ -714,7 +714,7 @@ extra += r'''
 class SettingsActionFixture(val commManager:CommManager) {
  private val serviceScope=CoroutineScope(SupervisorJob()+Dispatchers.Unconfined)
  private val intent:android.content.Intent?=null
- private val EXTRA_USB_ATTEMPT="usb";private val EXTRA_SETTINGS_REARM="settings";private val START_STICKY=1
+ private val EXTRA_USB_ATTEMPT="usb";private val EXTRA_PHONE_ANSWERED="answered";private val EXTRA_SETTINGS_REARM="settings";private val START_STICKY=1
  var userExitedAA=false
  private fun parkRetainedHct(){}
  private val isDestroying=false
@@ -726,7 +726,7 @@ class SettingsActionFixture(val commManager:CommManager) {
   fun holdForUser(){}
   fun cleanupTicket()=ticket
   fun isCleanupCurrent(value:Any)=value===ticket
-  val active:Any?=null;fun stop(){};fun stopForUser(){}
+  val active:Any?=null;fun stop(why:String=""){};fun stopForUser(phoneAnswered:Boolean=false){}
  }
  private class WifiLauncherNative {val handshakeManager=Handshake(); fun onSessionSecured(){}}
  private class Handshake {fun noteSessionEnded(wake:Boolean){}}

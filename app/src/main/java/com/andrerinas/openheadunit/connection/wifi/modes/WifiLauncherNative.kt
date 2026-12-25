@@ -105,7 +105,7 @@ class WifiLauncherNative : WifiLauncher {
     /** Why the head unit server must not be dialled now, or null. See [PhoneServerProbe]. */
     fun phoneServerProbeRefusal(): String? = PhoneServerProbe.refusal(
         sessionBusy = App.provide(service).commManager.isBusy,
-        userExited = service.userExitedAA,
+        userExited = service.userExitedAA || manager.listeningOnly,
         handshakeInFlight = handshakeManager?.isHandshakeInFlight() == true,
         phoneJoining = handshakeManager?.isHandoffSettling() == true,
     )
@@ -535,7 +535,8 @@ class WifiLauncherNative : WifiLauncher {
             // a wake that will not run.
             AppLog.i("AapService: automatic wake is paused by the session policy. Keeping listeners available.")
         } else if (!service.userExitedAA) {
-            if (handshakeManager?.reportsWake() != false) ConnectionStageTracker.report(ConnectionStage.WAKING_PHONE)
+            // The network is ready; "waking" is the wake's own to say, and it may stand down.
+            ConnectionStageTracker.report(ConnectionStage.WAITING_FOR_PHONE)
             handshakeManager?.reportHctNetworkReady()
             handshakeManager?.triggerPoke()
         } else {

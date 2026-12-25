@@ -22,9 +22,31 @@ object ConnectionStageTracker {
     /** The group the pill's third line describes; null while there is none. */
     val network = _network.asStateFlow()
 
+    /** The stack only listens: its own steps stay off the screen until a phone comes in. */
+    @Volatile
+    var listeningOnly = false
+        private set
+
+    private fun shown(stage: ConnectionStage?): ConnectionStage? =
+        if (listeningOnly) ConnectionStagePolicy.whileListeningOnly(stage) else stage
+
     /** A step of the attempt already running. Ignored if it would rewind the display. */
     fun report(candidate: ConnectionStage) {
-        if (ConnectionStagePolicy.shouldApply(_stage.value, candidate)) _stage.value = candidate
+        if (shown(candidate) != null && ConnectionStagePolicy.shouldApply(_stage.value, candidate)) _stage.value = candidate
+    }
+
+    /** From here on the stack only listens, until [beginAttempt], [endListeningOnly] or [clear]. */
+    fun beginListeningOnly() {
+        listeningOnly = true
+        phoneLeftAtMs = 0L
+        _stage.update { shown(it) }
+    }
+
+    /** The rider asked for a connection from a stack that was only listening. */
+    fun endListeningOnly() {
+        if (!listeningOnly) return
+        listeningOnly = false
+        report(ConnectionStage.WAITING_FOR_PHONE)
     }
 
     /** A genuine restart: the floor drops so [opening] shows even though it ranks lower. The
@@ -33,6 +55,7 @@ object ConnectionStageTracker {
         // A fresh arming is somebody asking for a connection, so the hold from the phone's own
         // exit is no longer about anything.
         phoneLeftAtMs = 0L
+        listeningOnly = false
         _stage.value = opening
     }
 
@@ -51,7 +74,7 @@ object ConnectionStageTracker {
 
     /** A step that ended with nothing to show: [from] gives way to [to], and any other stage stays. */
     fun retreat(from: ConnectionStage, to: ConnectionStage) {
-        if (ConnectionStagePolicy.shouldRetreat(_stage.value, from)) _stage.value = to
+        if (ConnectionStagePolicy.shouldRetreat(_stage.value, from)) _stage.value = shown(to)
     }
 
     /** A passive wireless carrier is ready; preserve USB, completed handoffs and a hidden pill. */
@@ -77,7 +100,7 @@ object ConnectionStageTracker {
                 ConnectionStage.PREPARING_NETWORK, ConnectionStage.CREATING_NETWORK,
                 ConnectionStage.WAKING_PHONE, ConnectionStage.PHONE_ANSWERED,
                 ConnectionStage.SENDING_CREDENTIALS, ConnectionStage.PHONE_JOINING ->
-                    ConnectionStage.WAITING_FOR_PHONE
+                    shown(ConnectionStage.WAITING_FOR_PHONE)
                 else -> current
             }
         }
@@ -104,6 +127,7 @@ object ConnectionStageTracker {
     /** The stack is down. */
     fun clear() {
         phoneLeftAtMs = 0L
+        listeningOnly = false
         _stage.value = null
         _network.value = null
     }

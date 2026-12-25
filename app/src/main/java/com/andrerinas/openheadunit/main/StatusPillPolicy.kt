@@ -32,6 +32,7 @@ object StatusPillPolicy {
     private val waitingStages = setOf(
         ConnectionStage.ARMED,
         ConnectionStage.WAITING_FOR_PHONE,
+        ConnectionStage.PHONE_SILENT,
         ConnectionStage.SEARCHING,
         ConnectionStage.USB_ATTACHED,
     )

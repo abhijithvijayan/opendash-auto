@@ -7,6 +7,15 @@ import org.junit.Test
 import org.mockito.Mockito.*
 
 class SettingsRestartWakeTest {
+    /** The launcher a mocked manager lacks; its own manager says whether the stack only listens. */
+    private fun setLauncher(native: NativeAaHandshakeManager): com.andrerinas.openheadunit.connection.wifi.WifiLauncherManager {
+        val manager = mock(com.andrerinas.openheadunit.connection.wifi.WifiLauncherManager::class.java)
+        val launcher = mock(com.andrerinas.openheadunit.connection.wifi.modes.WifiLauncherNative::class.java)
+        doReturn(manager).`when`(launcher).manager
+        NativeAaHandshakeManager::class.java.getDeclaredField("launcher").apply { isAccessible = true }.set(native, launcher)
+        return manager
+    }
+
     @Test fun `save wake gate expires without a connection and keeps ordinary stand down intact`() {
         mockStatic(android.os.SystemClock::class.java).use { clock ->
             var now = 100L
@@ -24,6 +33,7 @@ class SettingsRestartWakeTest {
             .apply { isAccessible = true }.set(native, java.util.concurrent.atomic.AtomicReference(NativeDriverSelectionPolicy.AlwaysAdmission()))
             NativeAaHandshakeManager::class.java.getDeclaredField("commManager")
                 .apply { isAccessible = true }.set(native, comm)
+            val listening = setLauncher(native)
             assertFalse(native.wakesPhone())
             native.noteSessionEnded(true)
             now = 199L
@@ -31,6 +41,10 @@ class SettingsRestartWakeTest {
             now = 200L
             assertSame(state, flow.value)
             assertTrue(native.wakesPhone())
+            // OpenAuto: after Cancel the record stays up and nothing is woken.
+            `when`(listening.listeningOnly).thenReturn(true)
+            assertFalse(native.wakesPhone())
+            `when`(listening.listeningOnly).thenReturn(false)
             native.noteSessionEnded(false)
             assertFalse(native.wakesPhone())
             flow.value = CommManager.ConnectionState.Disconnected()
@@ -51,6 +65,7 @@ class SettingsRestartWakeTest {
             .apply { isAccessible = true }.set(native, java.util.concurrent.atomic.AtomicReference(NativeDriverSelectionPolicy.AlwaysAdmission()))
             NativeAaHandshakeManager::class.java.getDeclaredField("commManager")
                 .apply { isAccessible = true }.set(native, comm)
+            setLauncher(native)
             saved.releaseSettingsWake()
             native.noteSessionEnded(true)
             assertTrue(native.wakesPhone())

@@ -1,5 +1,8 @@
 package `in`.abhijithvijayan.opendash.auto
 
+import com.andrerinas.openheadunit.connection.ConnectionStage
+import com.andrerinas.openheadunit.main.HomePrimaryPolicy.Status
+
 /**
  * What the home says when nothing has connected for a while: one likely cause and one button,
  * instead of a list of settings. Pure, so the order is a unit test.
@@ -18,19 +21,37 @@ object NotConnectedHint {
 
         /** The Bluetooth wake found the phone asleep or Android Auto closed: [Try again]. */
         WAKE_PHONE,
+
+        /** The phone is connected for calls and music and no wake opened Android Auto: [Pair again]. */
+        PAIR_AGAIN,
+    }
+
+    /**
+     * Whether the home still has nothing but waiting to show. A wake or the network coming up goes
+     * out every few seconds while the phone stays away, so those steps do not start the wait again;
+     * a phone that answered does.
+     */
+    fun stillWaiting(status: Status, stage: ConnectionStage?): Boolean = when (status) {
+        Status.READY, Status.WAITING, Status.SEARCHING -> true
+        Status.CONNECTING -> stage == ConnectionStage.PREPARING_NETWORK ||
+            stage == ConnectionStage.CREATING_NETWORK || stage == ConnectionStage.WAKING_PHONE
+        else -> false
     }
 
     /**
      * [pairedPhones] is null when the paired devices cannot be read (no permission), so a phone
-     * that is there is not reported missing. [onPhoneHotspot] is the scooter joined to a network
-     * whose gateway could be a phone's head unit server.
+     * that is there is not reported missing. [onPhoneHotspot] is the scooter joined to a phone's own
+     * hotspot, not to just any router. [stage] is the step the home shows.
      */
-    fun cause(pairedPhones: Int?, onPhoneHotspot: Boolean): Cause = when {
+    fun cause(pairedPhones: Int?, onPhoneHotspot: Boolean, stage: ConnectionStage? = null): Cause = when {
+        stage == ConnectionStage.PHONE_SILENT -> Cause.PAIR_AGAIN
         pairedPhones == 0 -> Cause.PAIR_PHONE
         onPhoneHotspot -> Cause.START_SERVER
         else -> Cause.WAKE_PHONE
     }
 
     /** Milliseconds until the hint is due, 0 when it shows now. [idleSinceMs] is when the wait began. */
-    fun remainingMs(idleSinceMs: Long, nowMs: Long): Long = (AFTER_MS - (nowMs - idleSinceMs)).coerceAtLeast(0)
+    fun remainingMs(idleSinceMs: Long, nowMs: Long, stage: ConnectionStage? = null): Long =
+        // This step has waited for minutes already before it is reported.
+        if (stage == ConnectionStage.PHONE_SILENT) 0L else (AFTER_MS - (nowMs - idleSinceMs)).coerceAtLeast(0)
 }
