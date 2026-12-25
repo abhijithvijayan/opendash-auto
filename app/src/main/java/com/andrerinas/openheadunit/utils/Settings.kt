@@ -1811,8 +1811,7 @@ class Settings(private val context: Context) {
     // the stored default, so an unset preference keeps the behaviour every existing install has.
     // Speed-dependent volume sends its steps the same way.
     var volumeKeysToPhone: Boolean
-        // OpenDash Auto: always on, so the handlebar buttons reach the phone and three quick presses
-        // skip a track (OlaVolumeReceiver returns early without it).
+        // OpenDash Auto: always off, see ScooterDefaults.
         get() = `in`.abhijithvijayan.opendash.auto.ScooterDefaults.VOLUME_KEYS_TO_PHONE
         set(value) { prefs.edit().putBoolean("volume-keys-to-phone", value).apply() }
 

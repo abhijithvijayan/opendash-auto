@@ -37,8 +37,11 @@ object ScooterDefaults {
     const val HEAD_UNIT_MAKE = "OpenDash"
     const val HEAD_UNIT_MODEL = "OpenAuto"
 
-    /** The handlebar volume buttons go to the phone: it is what makes the triple-press skip work. */
-    const val VOLUME_KEYS_TO_PHONE = true
+    /**
+     * Volume stays on the scooter, which plays Android Auto's sound. Sent to the phone, a press came
+     * back over Bluetooth as a new level, was taken for another press, and ran the volume down to 0.
+     */
+    const val VOLUME_KEYS_TO_PHONE = false
 
     /** Leaving the phone's hotspot for a better Wi-Fi Direct band would cut the head unit server and the internet. */
     val STATION_STAND_DOWN = StationStandDownMode.NEVER
