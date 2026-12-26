@@ -1,3 +1,21 @@
+# OpenAuto
+
+**Android Auto receiver for [OpenDash](https://github.com/abhijithvijayan/opendash), the dashboard for Ola S1 scooters.** It runs on the scooter's own screen, over Wi-Fi, and shows your Android phone there.
+
+OpenAuto is a modified version of [Open Headunit](https://github.com/andreknieriem/open-headunit). Thanks to andreknieriem and its contributors, and to Michael Reid for the original headunit.
+
+- **Install it:** on the scooter, Apps → All → Android Auto → Install. OpenDash and its Companion bring the updates.
+- **Report a problem:** in [this repository's issues](https://github.com/abhijithvijayan/opendash-auto/issues), not to Open Headunit. Say which scooter and MoveOS version you have, and leave out anything personal.
+- **Help build it:** read [AGENTS.md](AGENTS.md) first, for people too: it holds the riding-safety rules and what is deliberate. Keep a pull request to one topic, open it here against `main`, and say what you tested it on. "Not tested on a scooter" is a fine answer.
+- **Run the tests:** `./gradlew :app:testGithubDebugUnitTest`. 14 tests already fail on `main` (December 2026); just add no new ones.
+- **Your own build** is signed with your key, so it cannot link to OpenDash (its turns, lock and riding state need OpenDash's key). It also needs its own package name to sit beside the released one.
+
+Independent community project, not affiliated with Ola Electric, Google or Apple. Licence: [GNU AGPL v3](LICENSE), as the original.
+
+---
+
+*Below is Open Headunit's own README, kept as it was. Its downloads, supported devices and support links are for Open Headunit, not OpenAuto.*
+
 # Open Headunit
 
 <a href='https://play.google.com/store/apps/details?id=com.andrerinas.headunitrevived'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' width="200"/></a>

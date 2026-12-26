@@ -1,3 +1,5 @@
+> **Contributing to OpenAuto?** Start with [AGENTS.md](AGENTS.md) and the top of the [README](README.md), and open issues and pull requests in this repository. What follows is Open Headunit's own guide: its advice on code and tests still helps, but its links go to Open Headunit.
+
 # Contributing to Open Headunit
 
 Thank you for contributing to Open Headunit! To keep reviews fast and regressions low across Android 4.1 (API 16) through the latest Android releases, please follow these guidelines.
