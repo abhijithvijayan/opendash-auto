@@ -20,7 +20,7 @@ object ConnectionStagePolicy {
     fun whileListeningOnly(stage: ConnectionStage?): ConnectionStage? = when (stage) {
         ConnectionStage.ARMED, ConnectionStage.PREPARING_NETWORK, ConnectionStage.SEARCHING,
         ConnectionStage.CREATING_NETWORK, ConnectionStage.WAITING_FOR_PHONE,
-        ConnectionStage.PHONE_SILENT, ConnectionStage.WAKING_PHONE -> null
+        ConnectionStage.PHONE_SILENT, ConnectionStage.RECONNECTING_PHONE, ConnectionStage.WAKING_PHONE -> null
         else -> stage
     }
 

@@ -32,7 +32,7 @@ object NotConnectedHint {
     /**
      * Whether the home still has nothing but waiting to show. A wake or the network coming up goes
      * out every few seconds while the phone stays away, so those steps do not start the wait again;
-     * a phone that answered does.
+     * a phone that answered does, and so does OpenDash reconnecting it, which "Try again" would cut off.
      */
     fun stillWaiting(status: Status, stage: ConnectionStage?): Boolean = when (status) {
         Status.READY, Status.WAITING, Status.SEARCHING -> true

@@ -23,6 +23,8 @@ enum class ConnectionStage(val rank: Int, @StringRes val label: Int) {
     WAITING_FOR_PHONE(40, R.string.stage_waiting_for_phone),
     /** Connected for calls and music, but Android Auto stayed shut and no wake is left (WakeReport). */
     PHONE_SILENT(42, R.string.stage_phone_silent),
+    /** OpenDash drops the phone's Bluetooth and connects it again (PhoneReconnect). */
+    RECONNECTING_PHONE(43, R.string.stage_reconnecting_phone),
     WAKING_PHONE(45, R.string.stage_waking_phone),
     PHONE_ANSWERED(50, R.string.stage_phone_answered),
     SENDING_CREDENTIALS(55, R.string.stage_sending_credentials),

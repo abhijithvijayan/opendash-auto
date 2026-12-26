@@ -2996,7 +2996,17 @@ class HomeFragment : Fragment() {
             requireContext(), appSettings.nativePhonesList, combinedProvenMacs
         )
         val planOrder = wakePlanFor(cands, appSettings).order
-        val bondedDevices = cands.all.map { it.device }
+        // An iPhone has no Android Auto, so its row leads nowhere. One known by its name alone stays
+        // under "Show all": a name can be anything.
+        val listed = if (carPlayWirelessEnabled) cands.all
+            else cands.all.filter { it.classification.reason != DriverCandidatePolicy.Reason.IPHONE }
+        val withoutIphones = if (carPlayWirelessEnabled) cands.all
+            else cands.all.filterNot { DriverCandidatePolicy.isIphone(it.classification.reason) }
+        if (withoutIphones.isEmpty() && cands.all.isNotEmpty()) {
+            ToastUtils.showToast(requireContext(), getString(R.string.scooter_hint_iphone), Toast.LENGTH_LONG, force = true)
+            return
+        }
+        val bondedDevices = listed.map { it.device }
         if (bondedDevices.isEmpty()) {
             if (BluetoothDevicePicker.showManufacturerDevices(requireContext(), cands.inventory)) return
             ToastUtils.showToast(requireContext(), "No paired Bluetooth devices found", Toast.LENGTH_SHORT, force = true)
@@ -3010,7 +3020,7 @@ class HomeFragment : Fragment() {
 
         val likelyPhones = cands.offered
         var showAllDevices = likelyPhones.isEmpty()
-        val initialCandidates = if (showAllDevices) bondedDevices else likelyPhones
+        val initialCandidates = if (showAllDevices) withoutIphones.map { it.device } else likelyPhones
 
         fun sortDeviceList(devices: List<BluetoothDevice>): List<BluetoothDevice> {
             return devices.sortedWith(

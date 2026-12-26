@@ -1255,6 +1255,7 @@
     <string name="stage_creating_network">Creating the WiFi network</string>
     <string name="stage_waiting_for_phone">Waiting for your phone to connect</string>
     <string name="stage_phone_silent">Your phone is connected, but Android Auto has not started</string>
+    <string name="stage_reconnecting_phone">Reconnecting your phone</string>
     <string name="stage_waking_phone">Waking your phone</string>
     <string name="stage_phone_answered">Your phone answered</string>
     <string name="stage_sending_credentials">Sending network details to your phone</string>

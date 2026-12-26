@@ -1,6 +1,9 @@
 package com.andrerinas.openheadunit.connection.wifi.modes.nativeaa
 
+import `in`.abhijithvijayan.opendash.auto.PhoneReconnect
+import `in`.abhijithvijayan.opendash.auto.PhoneReconnectPolicy
 import `in`.abhijithvijayan.opendash.auto.WakeReport
+import `in`.abhijithvijayan.opendash.projection.ProjectionContract
 import com.andrerinas.openheadunit.R
 import com.andrerinas.openheadunit.app.BtAutoDisconnectPolicy
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.hct.HctWppOwner
@@ -344,6 +347,10 @@ class NativeAaHandshakeManager(
     // of link rather than one: the link never got an uninterrupted window to come back.
     private val escalationProbeUntil = ConcurrentHashMap<String, Long>()
     @Volatile private var wakeProbeJob: Job? = null
+    // OpenDash reconnecting the phone (PhoneReconnect): one job at a time, one reconnect per arming.
+    @Volatile private var phoneReconnectJob: Job? = null
+    @Volatile private var phoneReconnectSpent = false
+    @Volatile private var phoneReconnectLogged: String? = null
     // The radio cycle that replaces the wake below API 33, and its own probe. Budgeted per arming
     // like the wake, because it costs every Bluetooth device on the unit a few seconds.
     @Volatile private var radioCycles = 0
@@ -894,6 +901,7 @@ class NativeAaHandshakeManager(
         clearGateRefusals()
         pokeJob?.cancel()
         pokeJob = null
+        endPhoneReconnect()
         closePokeSocket()
     }
 
@@ -2341,6 +2349,63 @@ class NativeAaHandshakeManager(
     }
 
     /**
+     * Has OpenDash connect [device] again once it has held the calls link long enough without
+     * opening Android Auto. The phone is left undialled meanwhile: a poke would take the hands-free
+     * slot the scooter is about to connect.
+     */
+    private fun armPhoneReconnect(device: BluetoothDevice, standDownSince: Long) {
+        if (phoneReconnectSpent || phoneReconnectJob?.isActive == true) return
+        val mac = device.address
+        val ranHere = mac.equals(settings.lastConnectedNativeMac.trim(), ignoreCase = true) ||
+            settings.nativeProvenPhones.any { it.equals(mac, ignoreCase = true) }
+        phoneReconnectJob = scope.launch(CoroutineName("NativeAa-PhoneReconnect")) {
+            delay((standDownSince + PhoneReconnectPolicy.waitMs(ranHere) - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+            val may = isActive() && PhoneReconnectPolicy.mayAsk(
+                wakesPhone = wakesPhone(),
+                phoneLinked = BluetoothHelper.deviceConnectionState(device) == true,
+                openedAndroidAuto = acceptedAaConnectionThisArming,
+                sessionInProgress = commManager.isConnected || isHandshakeInFlight() || isHandoffSettling(),
+                callActive = isCallActiveNow(),
+                lastStartedMs = PhoneReconnect.lastStartedMs,
+                nowMs = SystemClock.elapsedRealtime(),
+            )
+            if (!may) return@launch
+            escalationProbeUntil[mac] = SystemClock.elapsedRealtime() + ProjectionContract.RECONNECT_QUIET_MS
+            val (outcome, answer) = PhoneReconnect.ask(context)
+            logPhoneReconnect("answer=$answer known=$ranHere")
+            if (outcome != PhoneReconnectPolicy.Outcome.STARTED) {
+                escalationProbeUntil.remove(mac)
+                phoneReconnectSpent = outcome == PhoneReconnectPolicy.Outcome.CANNOT
+                return@launch
+            }
+            phoneReconnectSpent = true
+            PhoneReconnect.lastStartedMs = SystemClock.elapsedRealtime()
+            if (!acceptedAaConnectionThisArming) ConnectionStageTracker.report(ConnectionStage.RECONNECTING_PHONE)
+            delay(ProjectionContract.RECONNECT_QUIET_MS)
+            val linked = BluetoothHelper.deviceConnectionState(device) == true
+            logPhoneReconnect("opened=$acceptedAaConnectionThisArming linked=$linked")
+            ConnectionStageTracker.retreat(
+                ConnectionStage.RECONNECTING_PHONE,
+                if (linked) ConnectionStage.PHONE_SILENT else ConnectionStage.WAITING_FOR_PHONE,
+            )
+        }
+    }
+
+    /** One line per change: a refusal is asked again every round. */
+    private fun logPhoneReconnect(line: String) {
+        if (line == phoneReconnectLogged) return
+        phoneReconnectLogged = line
+        `in`.abhijithvijayan.opendash.applog.AppEventLog.event("bt/reconnect", line, forward = false)
+    }
+
+    private fun endPhoneReconnect() {
+        phoneReconnectJob?.cancel()
+        phoneReconnectJob = null
+        phoneReconnectSpent = false
+        phoneReconnectLogged = null
+    }
+
+    /**
      * Whether the radio cycle may take this stand-down instead of the wake. Reads the three live
      * facts the policy cannot: the release, a call on the link this would drop, and a session.
      */
@@ -2663,6 +2728,7 @@ class NativeAaHandshakeManager(
      * manual poke alike. The outcome separates a stand-down, which opens nothing, from a dial that
      * nothing answered: a budget counted in attempts must not spend one on the first.
      */
+    @SuppressLint("MissingPermission")
     private suspend fun pokeDevice(device: BluetoothDevice, holdMs: Long): BluetoothWakePolicy.WakeOutcome {
         // Only a poke that connects can be refused; every other way out of here says nothing about it.
         lastPokeRefusedMac = null
@@ -2700,6 +2766,7 @@ class NativeAaHandshakeManager(
             // letting go of this device clears it.
             val standDownSince = handsFreeStandDownSince.getOrPut(device.address) { now }
             standDownReachedThisArming = true
+            if (decision.reason == BluetoothWakePolicy.WakeReason.TARGET_CONNECTED) armPhoneReconnect(device, standDownSince)
             // The cycle and the wake are chosen between in one place so they can never both run for
             // one pass. Below API 33 the cycle goes first: it gives the link back, the wake cannot.
             val action = BluetoothRadioCyclePolicy.chooseAction(
@@ -5413,6 +5480,7 @@ class NativeAaHandshakeManager(
         escalationSpentLoggedFor = null
         wakeProbeJob?.cancel()
         wakeProbeJob = null
+        endPhoneReconnect()
         escalationProbeUntil.clear()
         radioCycles = 0
         lastRadioCycleAt = 0L
