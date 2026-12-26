@@ -1726,7 +1726,8 @@ class AapService : Service() {
         when (state) {
             SessionStateIntent.STATE_CONNECTING, SessionStateIntent.STATE_CONNECTED ->
                 OpenDashLink.session(this, ProjectionContract.SESSION_CONNECTING)
-            SessionStateIntent.STATE_PROJECTING -> OpenDashLink.session(this, ProjectionContract.SESSION_PROJECTING)
+            SessionStateIntent.STATE_PROJECTING -> 
+                OpenDashLink.session(this, ProjectionContract.SESSION_PROJECTING, commManager.sessionMusicOnPhone)
             else -> OpenDashLink.session(this, ProjectionContract.SESSION_IDLE)
         }
         // isLoopbackSession, not selfLauncherManager.isActive: the launcher flag is set before the

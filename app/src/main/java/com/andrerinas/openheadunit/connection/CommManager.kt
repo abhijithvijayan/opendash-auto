@@ -483,6 +483,13 @@ class CommManager(
                 _transport?.aapAudio?.sessionConfig?.enabled == true) acceptedWirelessSession else null
         }
 
+    /**
+     * The running session leaves the music on the phone: sound is off, or only the map's voice was
+     * asked for. From the session's own config, as Save may already hold the next one's.
+     */
+    internal val sessionMusicOnPhone: Boolean
+        get() = _transport?.aapAudio?.sessionConfig?.let { !it.enabled || it.mapsAudioOnly } == true
+
     /** `true` when this session, or the attempt in flight, runs over a USB cable. */
     val isUsbSession: Boolean
         get() = _connection is AbstractUsbProjectionConnection

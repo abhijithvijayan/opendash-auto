@@ -49,6 +49,7 @@ object OpenDashLink {
     private var wanted = false
     private var rebinds = 0
     private var session: String = C.SESSION_IDLE
+    private var soundOnPhone = false
     private var lastNav: NavUpdate? = null
     private var navActive = false
     private val lastSent = HashMap<Int, Any>()
@@ -107,30 +108,35 @@ object OpenDashLink {
         }
     }
 
-    /** The AA session changed: say so, and forget what belonged to the last one when it ends. */
-    fun session(context: Context, state: String) {
+    /**
+     * The AA session changed: say so, and forget what belonged to the last one when it ends.
+     * [soundOnPhone]: this session's music stays on the phone, so OpenDash keeps it off Bluetooth.
+     */
+    fun session(context: Context, state: String, soundOnPhone: Boolean = false) {
         appContext = context.applicationContext
-        main.post { onSession(context, state) }
+        main.post { onSession(context, state, soundOnPhone) }
     }
 
-    private fun onSession(context: Context, state: String) {
-        val changed = state != session
+    private fun onSession(context: Context, state: String, onPhone: Boolean) {
+        val changed = state != session || onPhone != soundOnPhone
         session = state
+        soundOnPhone = onPhone
         if (state == C.SESSION_IDLE) {
-            if (changed) send(C.MSG_SESSION, Bundle().apply { putString(C.K_SESSION, state) })
+            if (changed) send(C.MSG_SESSION, sessionBundle())
             endNav()
             lastSent.clear()
             return
         }
         // OpenDash can have been installed or updated since the service opened the link.
         if (wanted && remote == null && !binding) bind(context.applicationContext)
-        if (changed) send(C.MSG_SESSION, Bundle().apply { putString(C.K_SESSION, state) })
+        if (changed) send(C.MSG_SESSION, sessionBundle())
     }
 
     private fun endSession() {
         if (session != C.SESSION_IDLE) {
             session = C.SESSION_IDLE
-            send(C.MSG_SESSION, Bundle().apply { putString(C.K_SESSION, session) })
+            soundOnPhone = false
+            send(C.MSG_SESSION, sessionBundle())
         }
         endNav()
     }
@@ -275,7 +281,7 @@ object OpenDashLink {
                 putString(C.K_APP, C.APP_ANDROID_AUTO)
                 putInt(C.K_BUILD, BuildConfig.VERSION_CODE)
             })
-            send(C.MSG_SESSION, Bundle().apply { putString(C.K_SESSION, session) })
+            send(C.MSG_SESSION, sessionBundle())
             lastNav?.let { send(C.MSG_NAV, navBundle(it)) }
         }
 
@@ -310,6 +316,11 @@ object OpenDashLink {
     /** One line of this app's log for OpenDash's ([C.MSG_EVENT]); already masked by [AppEventLog]. */
     private fun sendEvent(event: String, detail: String) =
         send(C.MSG_EVENT, Bundle().apply { putString(C.K_EVENT, event); putString(C.K_DETAIL, detail) })
+
+    private fun sessionBundle() = Bundle().apply {
+        putString(C.K_SESSION, session)
+        putBoolean(C.K_SOUND_ON_PHONE, soundOnPhone)
+    }
 
     private fun navBundle(u: NavUpdate) = Bundle().apply {
         putString(C.K_NAV_MANEUVER, u.maneuver)
