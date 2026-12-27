@@ -110,6 +110,12 @@ object ScooterLock {
 
     val holds: Boolean get() = policy.holds
 
+    /** OpenDash has let the phone go for a lock, seconds before [holds]: see `K_PHONE_HELD`. */
+    @Volatile var phoneHeld = false
+
+    /** No phone may be dialled over Bluetooth. */
+    val keepsPhoneAway: Boolean get() = holds || phoneHeld
+
     /**
      * A session the unlock brought back stays behind the dashboard until the rider opens OpenAuto.
      * Cleared by any screen of ours starting.

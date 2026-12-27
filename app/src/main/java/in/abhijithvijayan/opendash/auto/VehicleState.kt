@@ -18,6 +18,7 @@ data class VehicleState(
     val gear: String? = null,
     val night: Boolean? = null,
     val locked: Boolean? = null,
+    val phoneHeld: Boolean? = null,
     val make: String? = null,
     val model: String? = null,
     val year: String? = null,
@@ -36,6 +37,7 @@ data class VehicleState(
             gear = get(C.K_GEAR) as? String,
             night = get(C.K_NIGHT) as? Boolean,
             locked = get(C.K_LOCKED) as? Boolean,
+            phoneHeld = get(C.K_PHONE_HELD) as? Boolean,
             make = (get(C.K_MAKE) as? String)?.takeIf { it.isNotBlank() },
             model = (get(C.K_MODEL) as? String)?.takeIf { it.isNotBlank() },
             year = (get(C.K_YEAR) as? String ?: (get(C.K_YEAR) as? Number)?.toInt()?.toString())

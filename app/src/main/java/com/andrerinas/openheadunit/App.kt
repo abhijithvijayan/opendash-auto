@@ -202,6 +202,7 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
         `in`.abhijithvijayan.opendash.auto.ScooterLock.staysInBackground = false
         if (startedActivityCount == 1) {
             hasStartedActivity = true
+            onOpened?.invoke()
             FloatingButtonManager.onAppForegroundChanged(this, isForeground = true)
         }
     }
@@ -236,6 +237,9 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
         @Volatile
         var hasStartedActivity = false
             private set
+
+        /** OpenAuto came to the front. Set by AapService while it lives; main thread. */
+        var onOpened: (() -> Unit)? = null
 
         @Volatile
         var instance: App? = null

@@ -2257,9 +2257,9 @@
     <string name="scooter_connect_with_help">Bluetooth starts Android Auto on a paired phone by itself. Head unit server needs no Bluetooth: put the phone and the scooter on the same Wi-Fi, or join the scooter to the phone\'s hotspot, and start the head unit server in the phone\'s Android Auto settings.</string>
     <string name="scooter_hint_wake">Unlock your phone, keep Wi-Fi and Bluetooth on, and open Android Auto.</string>
     <string name="scooter_hint_wake_button">Try again</string>
-    <string name="scooter_hint_again">Your phone is connected for calls and music, but Android Auto has not started. Pairing it again may help.</string>
-    <string name="scooter_hint_again_button">Pair again</string>
-    <string name="scooter_hint_again_steps">1. On the phone, open Bluetooth and forget the scooter.\n2. On the scooter, open Bluetooth and forget the phone.\n3. Pair them again.\n\nAlso check that Wireless Android Auto is on in the phone\'s Android Auto settings.</string>
+    <string name="scooter_hint_again">Your phone is connected for calls and music, but Android Auto did not start.</string>
+    <string name="scooter_hint_again_button">What to check</string>
+    <string name="scooter_hint_again_steps">1. On the phone, open the Android Auto settings and turn Wireless Android Auto on.\n2. Open OpenAuto again.\n\nStill nothing? Forget the scooter in the phone\'s Bluetooth, forget the phone in the scooter\'s, and pair them again.</string>
     <string name="scooter_page_locked">Unlock the scooter to pair a phone.</string>
     <string name="scooter_page_moving">Stop to pair a phone.</string>
     <string name="home_back_to_dashboard">Back to dashboard</string>

@@ -37,6 +37,9 @@ object OpenDashLink {
     /** Called on the main thread with every snapshot's lock state, null when it says nothing. */
     @Volatile var onLock: ((Boolean?) -> Unit)? = null
 
+    /** Called on the main thread with every snapshot, before [onLock]: OpenDash keeps the phone off Bluetooth. */
+    @Volatile var onPhoneHeld: ((Boolean) -> Unit)? = null
+
     /** Called on the main thread when the link to OpenDash goes away. */
     @Volatile var onLinkLost: (() -> Unit)? = null
 
@@ -199,6 +202,7 @@ object OpenDashLink {
             }
         }
         if (before.night != v.night) onNightChanged?.invoke()
+        onPhoneHeld?.invoke(v.phoneHeld == true)
         onLock?.invoke(v.locked)
     }
 

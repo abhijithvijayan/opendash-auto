@@ -42,6 +42,15 @@ object ConnectionStageTracker {
         _stage.update { shown(it) }
     }
 
+    /**
+     * OpenAuto: the wakes got no answer and are over. A phone that stayed connected without opening
+     * Android Auto is still said, because the rider can do something about that one.
+     */
+    fun wakesSpent(connectedButSilent: Boolean) {
+        beginListeningOnly()
+        if (connectedButSilent) _stage.compareAndSet(null, ConnectionStage.PHONE_SILENT)
+    }
+
     /** The rider asked for a connection from a stack that was only listening. */
     fun endListeningOnly() {
         if (!listeningOnly) return

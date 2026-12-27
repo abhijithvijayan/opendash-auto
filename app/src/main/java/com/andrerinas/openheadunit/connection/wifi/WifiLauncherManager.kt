@@ -15,6 +15,7 @@ import com.andrerinas.openheadunit.connection.wifi.modes.WifiLauncherNative
 import `in`.abhijithvijayan.opendash.applog.AppEventLog
 import `in`.abhijithvijayan.opendash.auto.ListenPolicy
 import `in`.abhijithvijayan.opendash.auto.ScooterLock
+import `in`.abhijithvijayan.opendash.auto.WakeBudget
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -71,6 +72,11 @@ open class WifiLauncherManager(val service: AapService) {
      */
     @Volatile
     var listeningOnly: Boolean = false
+        private set
+
+    /** The rider asked for the running bring-up: by a button, or by having OpenAuto open. */
+    @Volatile
+    var askedByRider: Boolean = false
         private set
 
     /** When a Cancel took the whole stack down; 0 when it only ended the wakes. */
@@ -208,8 +214,10 @@ open class WifiLauncherManager(val service: AapService) {
             refused("cancelled")
             return
         }
+        val asked = userRequested || App.hasStartedActivity
+        val mayWake = WakeBudget.mayWake(asked, App.provide(service).settings.nativeProvenPhones.isNotEmpty())
         val quiet = newLauncher.mode == WifiLauncherMode.NATIVE && !userRequested &&
-            (listenOnly || start == ListenPolicy.Start.LISTEN_ONLY)
+            (listenOnly || start == ListenPolicy.Start.LISTEN_ONLY || !mayWake)
         // A relaunch during the unit's sleep armed the radios within seconds. The wake replays it.
         val screen = ScreenPower.isInteractive(service)
         val asleep = WirelessSleepHold.isAsleep(screen)
@@ -261,7 +269,8 @@ open class WifiLauncherManager(val service: AapService) {
         listenAgainJob?.cancel()
         // Before the start, which reads it.
         listeningOnly = quiet
-        if (quiet) AppEventLog.event("wireless/listen", "from=${if (listenOnly) listenFrom else "after_cancel"}", forward = false)
+        askedByRider = asked
+        if (quiet) AppEventLog.event("wireless/listen", "from=${if (listenOnly) listenFrom else if (start == ListenPolicy.Start.LISTEN_ONLY) "after_cancel" else "never_worked"}", forward = false)
 
         WirelessSleepHold.started(userRequested)
 
@@ -347,11 +356,21 @@ open class WifiLauncherManager(val service: AapService) {
         setActiveFromSettings(force = true)
     }
 
+    /** The wakes had their time ([WakeBudget]): from here a phone comes by itself or is asked for again. */
+    fun wakesSpent(connectedButSilent: Boolean) {
+        if (listeningOnly || !activeIsStarted) return
+        AppLog.i("WifiLauncher: no phone started Android Auto, so the wakes end; still listening.")
+        listeningOnly = true
+        ConnectionStageTracker.wakesSpent(connectedButSilent)
+        AppEventLog.event("wireless/listen", "from=no_answer asked=$askedByRider silent=$connectedButSilent", forward = false)
+    }
+
     /** An explicit ask retires old cleanup and lifts the status pill's X hold, if any. */
     fun liftUserCancel(reason: String) {
         ScooterLock.policy.onRiderChoice()
         // Even an already-running launcher can be explicitly chosen while old Exit awaits IO.
         noteRearm()
+        askedByRider = true
         if (cancelledByUser) AppLog.i("WifiLauncher: $reason, so the stop from the status pill is lifted.")
         endListeningOnly()
     }

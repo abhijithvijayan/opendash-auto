@@ -370,6 +370,9 @@ class NativeAaHandshakeManager(
     // Whether any poke pass this arming was stood down over a hands-free link. Only those armings
     // count towards re-measuring a DESTRUCTIVE verdict; one the phone never reached says nothing.
     @Volatile private var standDownReachedThisArming = false
+
+    /** When the wakes of this bring-up, or since its last session, began; 0 before the first. */
+    @Volatile private var wakingSinceMs = 0L
     // The wake plan last stated, so the INFO line prints on a change only.
     @Volatile private var wakePlanLogged: String? = null
     // When this manager last closed a socket to each phone, so a Bluetooth loss that follows one
@@ -905,7 +908,12 @@ class NativeAaHandshakeManager(
         closePokeSocket()
     }
 
-    /** Closes the poke's socket so a blocked connect() throws now. Always after the job is cancelled. */
+    /** OpenDash lets the phone go for a lock: a wake in progress would hold it, or bring it back. */
+    fun letGoForLock() {
+        if (!commManager.isConnected && !isHandshakeInFlight()) closePokeSocket()
+    }
+
+    /** Closes the poke's socket so a blocked connect() throws now. After the job is cancelled, or for a lock. */
     private fun closePokeSocket() {
         pokeSocketInFlight.getAndSet(null)?.let { closePhoneSocket(it) }
     }
@@ -1770,6 +1778,7 @@ class NativeAaHandshakeManager(
      */
     fun noteSessionEnded(wakePhone: Boolean) {
         wakeStoodDown = !wakePhone
+        wakingSinceMs = 0L
         sessionEndedAt = SystemClock.elapsedRealtime()
         // A link loss opens the return window; a deliberate end shuts it.
         updateAdmission { if (wakePhone) it.linkLost(sessionEndedAt) else it.userEnded() }
@@ -2262,6 +2271,21 @@ class NativeAaHandshakeManager(
         `in`.abhijithvijayan.opendash.applog.AppEventLog.event("bt/wake", line, forward = false)
     }
 
+    /** Whether the wakes have had their time (WakeBudget); if so the stack only listens from here. */
+    private fun wakesSpent(): Boolean {
+        val now = SystemClock.elapsedRealtime()
+        if (wakingSinceMs == 0L) wakingSinceMs = now
+        if (isHandshakeInFlight() || isHandoffSettling() ||
+            !`in`.abhijithvijayan.opendash.auto.WakeBudget.spent(launcher.manager.askedByRider, wakingSinceMs, now)) return false
+        val silent = handsFreeStandDownSince.isNotEmpty() && !acceptedAaConnectionThisArming
+        scope.launch(Dispatchers.Main) {
+            if (launcher.handshakeManager === this@NativeAaHandshakeManager && !commManager.isConnected) {
+                launcher.manager.wakesSpent(silent)
+            }
+        }
+        return true
+    }
+
     /** Stops saying "waiting" once the phone sits connected for calls and no wake is left to send. */
     private fun reportIfSilent() {
         val silent = WakeReport.connectedButSilent(
@@ -2735,7 +2759,7 @@ class NativeAaHandshakeManager(
         // Credentials may queue this worker before the OEM carrier is selected. Never let
         // that stale Android-radio job compete with the manufacturer's HFP/AA connection.
         if (usesHctCarrier()) return BluetoothWakePolicy.WakeOutcome.STOOD_DOWN
-        if (`in`.abhijithvijayan.opendash.auto.ScooterLock.holds) return BluetoothWakePolicy.WakeOutcome.STOOD_DOWN
+        if (`in`.abhijithvijayan.opendash.auto.ScooterLock.keepsPhoneAway) return BluetoothWakePolicy.WakeOutcome.STOOD_DOWN
         // Whoever asked: an iPhone never answers, and one that forgot this unit asks to pair again.
         // A phone ruled out by its name alone still goes out when the rider tapped it themselves.
         val named = chosenExplicit && !chosenFromPlan && device.address.equals(pendingSelectionTargetMac, ignoreCase = true)
@@ -2873,6 +2897,8 @@ class NativeAaHandshakeManager(
                     socket = device.createRfcommSocketToServiceRecord(uuid)
                     pokeSocketInFlight.set(socket)
                     currentCoroutineContext().ensureActive()
+                    // After the socket is set, so a lock from here on closes it (letGoForLock).
+                    if (`in`.abhijithvijayan.opendash.auto.ScooterLock.keepsPhoneAway) return BluetoothWakePolicy.WakeOutcome.STOOD_DOWN
                     AppLog.i("NativeAA: Calling socket.connect() for ${device.name} via $profile ($uuid)...")
                     pokeConnectingTo = device.address
                     // Here and not at the callers: a round can stand down without sending anything.
@@ -2914,6 +2940,8 @@ class NativeAaHandshakeManager(
                     } else {
                         AppLog.i("NativeAA: Poke via $profile to ${device.name ?: "unnamed"} (${device.address}) failed: ${e.message}")
                     }
+                    // The lock closed it: no fault of the phone's, and no second record to try.
+                    if (!cancelled && `in`.abhijithvijayan.opendash.auto.ScooterLock.keepsPhoneAway) return BluetoothWakePolicy.WakeOutcome.STOOD_DOWN
                     if (DeadLinkRecoveryPolicy.countsPokeFailure(cancelled)) noteDeadLinkFailure(device.address)
                     if (cancelled) throw CancellationException("the wake was cancelled")
                 } finally {
@@ -3182,6 +3210,7 @@ class NativeAaHandshakeManager(
             var rearmAsked = false
             while (isActive) {
                 if (!wakesPhone()) break
+                if (wakesSpent()) break
                 when (PokeReadinessPolicy.step(isRunning, aaListenersClosedForSession, commManager.isConnected)) {
                     PokeReadinessPolicy.Step.STOP -> break
                     PokeReadinessPolicy.Step.REARM_FIRST -> {
@@ -3485,6 +3514,7 @@ class NativeAaHandshakeManager(
      * Start a manual poke (wakeup) for a specific Bluetooth device.
      */
     fun manualPoke(address: String) {
+        wakingSinceMs = 0L
         if (enablingAndroidBluetooth) {
             pendingSelectionTargetMac = address
             wakeAwaitingModule = true

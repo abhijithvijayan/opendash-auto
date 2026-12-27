@@ -1440,7 +1440,16 @@ class AapService : Service() {
         observeConnectionState()
         // After the observer, which ends a session the first snapshot finds on a locked scooter.
         OpenDashLink.onLock = { onScooterLock(it) }
-        OpenDashLink.onLinkLost = { ScooterLock.policy.onLinkLost() }
+        OpenDashLink.onPhoneHeld = { held ->
+            val began = held && !ScooterLock.phoneHeld
+            ScooterLock.phoneHeld = held
+            if (began) (wifiLauncherManager.active as? WifiLauncherNative)?.handshakeManager?.letGoForLock()
+        }
+        OpenDashLink.onLinkLost = {
+            ScooterLock.phoneHeld = false
+            ScooterLock.policy.onLinkLost()
+        }
+        App.onOpened = { onRiderOpened() }
         OpenDashLink.open(this)
         // OpenAuto: each bring-up step in the log the companion shares (the flow is conflated, so a
         // step that passes in a moment can be missing).
@@ -1621,6 +1630,27 @@ class AapService : Service() {
         OpenDashLink.sensorSink = { commManager.send(it) }
     }
 
+    /**
+     * The rider opened OpenAuto: that asks for Android Auto, also after a Cancel, an Exit or wakes
+     * that got no answer, so there is no button to find first.
+     */
+    private fun onRiderOpened() {
+        if (App.provide(this).settings.wifiConnectionMode == WifiLauncherMode.MANUAL) return
+        val launcher = wifiLauncherManager.active as? WifiLauncherNative
+        val handshake = launcher?.handshakeManager
+        val busy = isSessionUp() || commManager.isConnected ||
+            commManager.connectionState.value is CommManager.ConnectionState.Connecting ||
+            handshake?.isHandshakeInFlight() == true || handshake?.isHandoffSettling() == true ||
+            launcher?.networkComingUp() == true
+        val waking = wifiLauncherManager.activeIsStarted && !wifiLauncherManager.listeningOnly
+        if (!`in`.abhijithvijayan.opendash.auto.WakeBudget.startsOnOpen(ScooterLock.holds, waking, busy)) return
+        if (wirelessPausedForSettings) return
+        AppLog.i("AapService: OpenAuto was opened, so the phone is asked for again")
+        userExitedAA = false
+        userExitCooldownUntil = 0L
+        wifiLauncherManager.setActiveFromSettings(force = true, userRequested = true)
+    }
+
     private var lockJob: Job? = null
     private var lockStoppedAtMs = 0L
 
@@ -1647,8 +1677,9 @@ class AapService : Service() {
             connecting = (commManager.connectionState.value is CommManager.ConnectionState.Connecting && !wired) ||
                 handshake?.isHandshakeInFlight() == true || handshake?.isHandoffSettling() == true,
             stackUp = wifiLauncherManager.activeIsStarted,
-            wakes = !wifiLauncherManager.cancelledByUser && !wifiLauncherManager.listeningOnly && !userExitedAA &&
-                handshake?.wakesPhone() != false,
+            // Wakes that got no answer were still wanted: the phone may be here at the unlock.
+            wakes = !wifiLauncherManager.cancelledByUser && !userExitedAA &&
+                (wifiLauncherManager.listeningOnly || handshake?.wakesPhone() != false),
         )
     }
 
@@ -1693,6 +1724,7 @@ class AapService : Service() {
             val full = resume == LockPolicy.Resume.FULL
             if (wirelessPausedForSettings) {
                 if (full) wirelessRearmPendingForSettings = true else wirelessRanBeforeSettings = true
+                wirelessWokeBeforeSettings = false
                 return@launch
             }
             // The chosen head unit server has no listen-only: its search starts, and must not open over the dashboard.
@@ -3690,6 +3722,7 @@ class AapService : Service() {
 
     /** Whether the settings screen took a running stack down, so its close has one to put back. */
     private var wirelessRanBeforeSettings = false
+    private var wirelessWokeBeforeSettings = false
 
     private var sleepReplayJob: Job? = null
 
@@ -3776,6 +3809,7 @@ class AapService : Service() {
                     "closes. A wake poke that works would raise the projection over it."
             )
             wirelessRanBeforeSettings = wifiLauncherManager.activeIsStarted
+            wirelessWokeBeforeSettings = wirelessRanBeforeSettings && !wifiLauncherManager.listeningOnly
             wifiLauncherManager.stop(why = "settings_open")
             return
         }
@@ -3790,7 +3824,8 @@ class AapService : Service() {
                     "phone is woken. The WiFi button does that."
             )
             // A phone paired now must still find the Android Auto record.
-            if (wirelessRanBeforeSettings || wifiLauncherManager.cancelledByUser) wifiLauncherManager.setActiveFromSettings(listenOnly = true)
+            // Connecting goes on where the visit to the settings interrupted it.
+            if (wirelessRanBeforeSettings || wifiLauncherManager.cancelledByUser) wifiLauncherManager.setActiveFromSettings(listenOnly = !wirelessWokeBeforeSettings)
             return
         }
 
@@ -4045,6 +4080,9 @@ class AapService : Service() {
         OpenDashLink.sensorSink = null
         OpenDashLink.onNightChanged = null
         OpenDashLink.onLock = null
+        OpenDashLink.onPhoneHeld = null
+        App.onOpened = null
+        ScooterLock.phoneHeld = false
         OpenDashLink.onLinkLost = null
         ScooterLock.policy.reset()
         ScooterLock.staysInBackground = false

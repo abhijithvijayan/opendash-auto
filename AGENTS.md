@@ -38,6 +38,10 @@ Do not change these without the owner:
 
 While OpenDash says the scooter is locked (`K_LOCKED`), nothing connects: `auto/ScooterLock.kt` holds the rules and `ScooterLock.holds` is asked where every connection starts or comes in (`WifiLauncherManager.setActive`, `ConnectionArbiter.claim`, the handshake gates and wakes in `NativeAaHandshakeManager`, `AapService.onStartCommand`). A new way to connect has to ask it too. The unlock brings back what the lock ended, behind the dashboard. No key, or no link, means as if there were no lock.
 
+OpenDash lets the phone's Bluetooth go the moment the scooter locks and says so at once (`K_PHONE_HELD`), seconds before `K_LOCKED`: nothing is dialled over Bluetooth from then on (`ScooterLock.keepsPhoneAway`), or the wake brings back the phone it has just let go.
+
+The rider should only have to open OpenAuto. `auto/WakeBudget.kt` holds the rules: opening it asks for the phone, also after a Cancel or an Exit; unasked (an unlock), only a phone that has run Android Auto here is woken; and the wakes end after 2 minutes (90 s unasked), after which the stack listens for a phone that starts by itself. Never wake without an end, and never wake a phone that has not worked here unless the rider asked.
+
 An iPhone is never dialled (`DriverCandidatePolicy`): an Apple record or the word "iPhone" in its name, with no Android Auto record, wins over any stored pin.
 
 ## Logging
