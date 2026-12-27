@@ -21,6 +21,23 @@ object NetworkAddresses {
     fun stationIpv4(context: Context): String? =
         fromConnectivityManager(context) ?: fromWifiManager(context)
 
+    /** The joined WiFi network itself, for a dial that must not leave over another one. */
+    fun stationNetwork(context: Context): android.net.Network? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) return null
+        return try {
+            val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+            cm.allNetworks.firstOrNull { network ->
+                val caps = cm.getNetworkCapabilities(network)
+                caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) &&
+                    !caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) &&
+                    cm.getLinkProperties(network)?.linkAddresses?.any { it.address is Inet4Address } == true
+            }
+        } catch (e: Exception) {
+            AppLog.d("NetworkAddresses: no WiFi network to bind to: ${e.message}")
+            null
+        }
+    }
+
     /**
      * Asks for the WiFi transport specifically rather than the active network: the active one may
      * be the VPN this app itself runs, or the AP, neither of which is the station.

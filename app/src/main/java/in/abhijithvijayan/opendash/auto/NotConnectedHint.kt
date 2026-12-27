@@ -22,6 +22,12 @@ object NotConnectedHint {
         /** The scooter is on a phone's hotspot and nothing answered there: [Show me]. */
         START_SERVER,
 
+        /** The rider chose the head unit server and none has answered: [Show me]. */
+        SERVER_CHOSEN,
+
+        /** The scooter's Bluetooth is off, so no phone can be woken: [Show me] offers the server. */
+        BLUETOOTH_OFF,
+
         /** The Bluetooth wake found the phone asleep or Android Auto closed: [Try again]. */
         WAKE_PHONE,
 
@@ -45,11 +51,15 @@ object NotConnectedHint {
      * [pairedPhones] is null when the paired devices cannot be read (no permission), so a phone
      * that is there is not reported missing. [onPhoneHotspot] is the scooter joined to a phone's own
      * hotspot, not to just any router. [stage] is the step the home shows. [iphonePaired] is an
-     * iPhone among the paired devices.
+     * iPhone among the paired devices. With [bluetoothOff] nothing reads as paired, so it goes
+     * before every cause that looks at the paired devices.
      */
     fun cause(
-        pairedPhones: Int?, onPhoneHotspot: Boolean, stage: ConnectionStage? = null, iphonePaired: Boolean = false
+        pairedPhones: Int?, onPhoneHotspot: Boolean, stage: ConnectionStage? = null, iphonePaired: Boolean = false,
+        serverChosen: Boolean = false, bluetoothOff: Boolean = false,
     ): Cause = when {
+        serverChosen -> if (onPhoneHotspot) Cause.START_SERVER else Cause.SERVER_CHOSEN
+        bluetoothOff -> if (onPhoneHotspot) Cause.START_SERVER else Cause.BLUETOOTH_OFF
         onlyIphone(pairedPhones, iphonePaired) -> Cause.ONLY_IPHONE
         stage == ConnectionStage.PHONE_SILENT -> Cause.PAIR_AGAIN
         pairedPhones == 0 -> Cause.PAIR_PHONE
@@ -60,7 +70,7 @@ object NotConnectedHint {
     fun onlyIphone(pairedPhones: Int?, iphonePaired: Boolean): Boolean = pairedPhones == 0 && iphonePaired
 
     /** Milliseconds until the hint is due, 0 when it shows now. [idleSinceMs] is when the wait began. */
-    fun remainingMs(idleSinceMs: Long, nowMs: Long, stage: ConnectionStage? = null, onlyIphone: Boolean = false): Long =
-        // The silent step has waited for minutes already, and no wait makes an iPhone answer.
-        if (onlyIphone || stage == ConnectionStage.PHONE_SILENT) 0L else (AFTER_MS - (nowMs - idleSinceMs)).coerceAtLeast(0)
+    fun remainingMs(idleSinceMs: Long, nowMs: Long, stage: ConnectionStage? = null, onlyIphone: Boolean = false, bluetoothOff: Boolean = false): Long =
+        // The silent step has waited for minutes already, and no wait makes an iPhone or a dead radio answer.
+        if (onlyIphone || bluetoothOff || stage == ConnectionStage.PHONE_SILENT) 0L else (AFTER_MS - (nowMs - idleSinceMs)).coerceAtLeast(0)
 }

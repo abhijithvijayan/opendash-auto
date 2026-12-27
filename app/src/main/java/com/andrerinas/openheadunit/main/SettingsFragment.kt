@@ -1295,31 +1295,24 @@ class SettingsFragment : Fragment() {
         ))
 
         val wirelessModeOptions = listOf(
-            getString(R.string.wireless_mode_helper),
-            getString(R.string.wireless_mode_native),
-            getString(R.string.wireless_mode_server)
+            // OpenDash Auto: Bluetooth or the head unit server. The helper app is not for a scooter.
+            getString(R.string.scooter_connect_bluetooth),
+            getString(R.string.scooter_connect_server)
         )
 
         val wirelessSelectedIndex = when (pendingWifiConnectionMode) {
-            WifiLauncherMode.HELPER -> 0 // Helper
-            WifiLauncherMode.NATIVE -> 1 // Native
-            WifiLauncherMode.MANUAL, WifiLauncherMode.AUTO -> 2 // Server
-            else -> 1
+            WifiLauncherMode.MANUAL, WifiLauncherMode.AUTO -> 1
+            else -> 0
         }
 
         items.add(SettingItem.SegmentedButtonSettingEntry(
             stableId = "wifiConnectionMode",
-            nameResId = R.string.wireless_mode,
+            nameResId = R.string.scooter_connect_with,
             options = wirelessModeOptions,
             selectedIndex = wirelessSelectedIndex,
-            helpResId = R.string.wireless_mode_description,
+            helpResId = R.string.scooter_connect_with_help,
             onOptionSelected = { index ->
-                val newMode = when (index) {
-                    0 -> WifiLauncherMode.HELPER // Helper
-                    1 -> WifiLauncherMode.NATIVE // Native
-                    2 -> if (pendingWifiConnectionMode == WifiLauncherMode.MANUAL) WifiLauncherMode.MANUAL else WifiLauncherMode.AUTO // Keep manual/auto choice if already in server mode
-                    else -> WifiLauncherMode.NATIVE
-                }
+                val newMode = if (index == 1) WifiLauncherMode.AUTO else WifiLauncherMode.NATIVE
 
                 if (newMode == WifiLauncherMode.NATIVE) {
                     if (!ExternalBtTransportPolicy.usesExternalModule(pendingExternalBtRoute()) &&

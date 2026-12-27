@@ -1695,7 +1695,9 @@ class AapService : Service() {
                 if (full) wirelessRearmPendingForSettings = true else wirelessRanBeforeSettings = true
                 return@launch
             }
-            if (full && !App.hasStartedActivity) ScooterLock.staysInBackground = true
+            // The chosen head unit server has no listen-only: its search starts, and must not open over the dashboard.
+            val searches = full || App.provide(this@AapService).settings.wifiConnectionMode == WifiLauncherMode.AUTO
+            if (searches && !App.hasStartedActivity) ScooterLock.staysInBackground = true
             wifiLauncherManager.setActiveFromSettings(listenOnly = !full, listenFrom = "unlocked")
         }
     }

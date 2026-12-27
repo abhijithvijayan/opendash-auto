@@ -45,6 +45,19 @@ class NotConnectedHintTest {
         assertFalse(NotConnectedHint.stillWaiting(Status.RECONNECTING, ConnectionStage.WAITING_FOR_PHONE))
     }
 
+    @Test fun `with Bluetooth off the way without it is offered at once, not pairing`() {
+        assertEquals(Cause.BLUETOOTH_OFF, NotConnectedHint.cause(0, onPhoneHotspot = false, bluetoothOff = true))
+        assertEquals(Cause.START_SERVER, NotConnectedHint.cause(0, onPhoneHotspot = true, bluetoothOff = true))
+        assertEquals(0L, NotConnectedHint.remainingMs(idleSinceMs = 1_000, nowMs = 1_000, bluetoothOff = true))
+    }
+
+    @Test fun `with the head unit server chosen no hint is about Bluetooth`() {
+        for (paired in listOf(null, 0, 1)) for (iphone in listOf(true, false)) for (off in listOf(true, false)) {
+            assertEquals(Cause.SERVER_CHOSEN, NotConnectedHint.cause(paired, false, ConnectionStage.SEARCHING, iphone, serverChosen = true, bluetoothOff = off))
+            assertEquals(Cause.START_SERVER, NotConnectedHint.cause(paired, true, ConnectionStage.SEARCHING, iphone, serverChosen = true, bluetoothOff = off))
+        }
+    }
+
     @Test fun `it waits half a minute`() {
         assertEquals(30_000L, NotConnectedHint.remainingMs(idleSinceMs = 1_000, nowMs = 1_000))
         assertEquals(1_000L, NotConnectedHint.remainingMs(idleSinceMs = 1_000, nowMs = 30_000))

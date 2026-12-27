@@ -146,6 +146,14 @@ class ScooterSetupTest {
         assertEquals("kept-id", Settings(context).vehicleId)
     }
 
+    @Test fun `the head unit server the rider chose stays chosen`() {
+        Settings(context).applyScooterSetup()
+        Settings(context).wifiConnectionMode = WifiLauncherMode.AUTO
+        assertFalse(Settings(context).applyScooterSetup())
+        assertEquals(WifiLauncherMode.AUTO, Settings(context).wifiConnectionMode)
+        assertTrue("wifiConnectionMode" in ScooterSettings.BASIC)
+    }
+
     @Test fun `a reset applies the scooter setup again`() {
         val settings = Settings(context)
         settings.reset()

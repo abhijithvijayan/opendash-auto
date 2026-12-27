@@ -327,6 +327,10 @@ class WifiLauncherSharedServices(val service: AapService) {
 
                     override fun probeRefusal(): String? =
                         (launcher as? WifiLauncherNative)?.phoneServerProbeRefusal()
+                            // OpenDash Auto: the loop runs on after Exit and would pull the rider back in.
+                            ?: `in`.abhijithvijayan.opendash.auto.PhoneServerProbe.refusal(
+                                sessionBusy = commManager.isBusy, userExited = service.userExitedAA
+                            )
                 },
             )
         }

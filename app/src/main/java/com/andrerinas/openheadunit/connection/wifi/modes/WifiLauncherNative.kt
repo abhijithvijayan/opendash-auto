@@ -105,7 +105,8 @@ class WifiLauncherNative : WifiLauncher {
     /** Why the head unit server must not be dialled now, or null. See [PhoneServerProbe]. */
     fun phoneServerProbeRefusal(): String? = PhoneServerProbe.refusal(
         sessionBusy = App.provide(service).commManager.isBusy,
-        userExited = service.userExitedAA || manager.listeningOnly,
+        userExited = service.userExitedAA || manager.cancelledByUser,
+        listeningBehind = manager.listeningOnly && !App.hasStartedActivity,
         handshakeInFlight = handshakeManager?.isHandshakeInFlight() == true,
         phoneJoining = handshakeManager?.isHandoffSettling() == true,
     )

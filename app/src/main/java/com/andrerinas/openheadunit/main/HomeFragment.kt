@@ -664,8 +664,12 @@ class HomeFragment : Fragment() {
         val since = hintIdleSinceMs ?: now.also { hintIdleSinceMs = it }
         val paired = pairedPhoneCount(ctx)
         val iphone = BluetoothHelper.pairedIphones(ctx).isNotEmpty()
+        val serverChosen = App.provide(ctx).settings.wifiConnectionMode == WifiLauncherMode.AUTO
+        val bluetoothOff = !serverChosen && scooterBluetoothOff(ctx)
         val left = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.remainingMs(
-            since, now, decision.stage, `in`.abhijithvijayan.opendash.auto.NotConnectedHint.onlyIphone(paired, iphone))
+            since, now, decision.stage,
+            onlyIphone = !serverChosen && `in`.abhijithvijayan.opendash.auto.NotConnectedHint.onlyIphone(paired, iphone),
+            bluetoothOff = bluetoothOff)
         if (left > 0) {
             HomeUiHelper.applyScooterHint(ctx, root, palette, null, null)
             if (hintJob?.isActive != true) {
@@ -676,13 +680,25 @@ class HomeFragment : Fragment() {
             }
             return
         }
-        val cause = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.cause(paired, onPhoneHotspot(ctx), decision.stage, iphone)
+        val cause = `in`.abhijithvijayan.opendash.auto.NotConnectedHint.cause(
+            paired, onPhoneHotspot(ctx), decision.stage, iphone, serverChosen, bluetoothOff)
+        if (bluetoothOff && hintJob?.isActive != true) {
+            // Nothing else draws the home again when the radio comes on.
+            hintJob = viewLifecycleOwner.lifecycleScope.launch {
+                while (isActive && scooterBluetoothOff(ctx)) delay(BLUETOOTH_RECHECK_MS)
+                hintIdleSinceMs = null
+                hintJob = null
+                renderHome()
+            }
+        }
         if (cause != hintCause) AppLog.i("HomeFragment: not connected after a while, suggesting ${cause.name.lowercase()}")
         hintCause = cause
         val (text, button) = when (cause) {
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_PHONE -> R.string.scooter_hint_pair to R.string.scooter_hint_pair_button
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.ONLY_IPHONE -> R.string.scooter_hint_iphone to R.string.scooter_hint_pair_button
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.START_SERVER -> R.string.scooter_hint_server to R.string.scooter_hint_server_button
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.SERVER_CHOSEN -> R.string.scooter_hint_server_chosen to R.string.scooter_hint_server_button
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.BLUETOOTH_OFF -> R.string.scooter_hint_bluetooth_off to R.string.scooter_hint_server_button
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.WAKE_PHONE -> R.string.scooter_hint_wake to R.string.scooter_hint_wake_button
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.PAIR_AGAIN -> R.string.scooter_hint_again to R.string.scooter_hint_again_button
         }
@@ -706,12 +722,50 @@ class HomeFragment : Fragment() {
                     .setMessage(R.string.scooter_hint_server_steps)
                     .setPositiveButton(R.string.close, null)
                     .show()
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.SERVER_CHOSEN ->
+                MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+                    .setTitle(R.string.scooter_connect_server)
+                    .setMessage(R.string.scooter_hint_server_chosen_steps)
+                    .setPositiveButton(R.string.close, null)
+                    .setNeutralButton(R.string.scooter_use_bluetooth) { _, _ -> chooseConnection(WifiLauncherMode.NATIVE) }
+                    .show()
+            `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.BLUETOOTH_OFF ->
+                MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+                    .setTitle(R.string.scooter_hint_bluetooth_off_title)
+                    .setMessage(R.string.scooter_hint_server_chosen_steps)
+                    .setPositiveButton(R.string.scooter_use_server) { _, _ -> chooseConnection(WifiLauncherMode.AUTO) }
+                    .setNeutralButton(R.string.scooter_hint_pair_button) { _, _ -> openBluetoothPage() }
+                    .setNegativeButton(R.string.close, null)
+                    .show()
             `in`.abhijithvijayan.opendash.auto.NotConnectedHint.Cause.WAKE_PHONE -> {
                 hintIdleSinceMs = null
                 onWifiClicked()
                 renderHome()
             }
         }
+    }
+
+    /** The same choice as Settings, "Connect with", started at once. */
+    private fun chooseConnection(mode: WifiLauncherMode) {
+        val ctx = context ?: return
+        App.provide(ctx).settings.wifiConnectionMode = mode
+        AppLog.i("HomeFragment: the rider chose $mode from the hint")
+        hintIdleSinceMs = null
+        hintJob?.cancel()
+        hintJob = null
+        if (mode == WifiLauncherMode.AUTO) startHeadunitServerSearch()
+        else ContextCompat.startForegroundService(ctx, Intent(ctx, AapService::class.java).apply {
+            action = AapService.ACTION_START_WIRELESS
+        })
+        renderHome()
+    }
+
+    /** Off, not on its way up. No adapter at all counts as off: there is no phone to wake. */
+    private fun scooterBluetoothOff(ctx: Context): Boolean = try {
+        (BluetoothHelper.getBluetoothAdapter(ctx)?.state ?: android.bluetooth.BluetoothAdapter.STATE_OFF) ==
+            android.bluetooth.BluetoothAdapter.STATE_OFF
+    } catch (e: Exception) {
+        false
     }
 
     /** OpenDash's Bluetooth page, or Android's when OpenDash cannot open it. */
@@ -3548,6 +3602,7 @@ class HomeFragment : Fragment() {
         var forceSelfModeLaunch = false
         var requestDriverSelection = false
         private const val MINUTE_MS = 60_000L
+        private const val BLUETOOTH_RECHECK_MS = 2_000L
         private const val CLOCK_SLACK_MS = 250L
         private const val SPEED_INTERVAL_MS = 1_000L
         /** Older than this and the speed is shown as unknown: a stale reading is worse than none. */

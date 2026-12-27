@@ -10,10 +10,10 @@ import com.andrerinas.openheadunit.main.settings.SettingItem
  */
 object ScooterSettings {
 
-    /** The one short page: Size, Sound, Phones, Send a report, Reset, Version and licences. */
+    /** The one short page: Connect with, Phones, Size, Sound, Send a report, Reset, Version and licences. */
     val BASIC: Set<String> = setOf(
         "permissions",
-        "nativePhones",
+        "wifiConnectionMode", "nativePhones",
         "dpiPixelDensity",
         "enableAudioSink", "mapsAudioOnly",
         "resetSettings",

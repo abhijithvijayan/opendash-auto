@@ -26,6 +26,21 @@ class PhoneServerProbeTest {
         assertNotNull(refusal(joining = true))
     }
 
+    @Test fun aStackPutBackToListenLooksOnlyWithOpenAutoOnScreen() {
+        assertNotNull(PhoneServerProbe.refusal(sessionBusy = false, userExited = false, listeningBehind = true))
+        assertNull(PhoneServerProbe.refusal(sessionBusy = false, userExited = false, listeningBehind = false))
+    }
+
+    @Test fun theChosenServerIsLookedForOnWifiAlone() {
+        assertTrue(PhoneServerProbe.waitsForWifi(WifiLauncherMode.AUTO, wifiJoined = false))
+        assertFalse(PhoneServerProbe.waitsForWifi(WifiLauncherMode.AUTO, wifiJoined = true))
+        for (mode in WifiLauncherMode.entries - WifiLauncherMode.AUTO) {
+            assertFalse("$mode", PhoneServerProbe.waitsForWifi(mode, wifiJoined = false))
+            assertFalse("$mode", PhoneServerProbe.wifiOnly(mode))
+        }
+        assertTrue(PhoneServerProbe.wifiOnly(WifiLauncherMode.AUTO))
+    }
+
     @Test fun theGatewayIsDialledOnlyOnAJoinedNetwork() {
         assertEquals("192.168.43.1", PhoneServerProbe.target("192.168.43.20", "192.168.43.1"))
         // dhcpInfo keeps the last network's gateway after the scooter has left it.

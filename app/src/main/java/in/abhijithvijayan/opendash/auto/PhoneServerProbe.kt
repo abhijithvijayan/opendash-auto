@@ -5,7 +5,8 @@ import com.andrerinas.openheadunit.connection.wifi.WifiLauncherMode
 
 /**
  * Lets the default Bluetooth route (Native AA) also use Android Auto's head unit server when the
- * rider has started it, so there is no connection mode to choose.
+ * rider has started it, so a phone's hotspot needs no choice. A phone on the same router is only
+ * looked for when the rider chose the head unit server in Settings (upstream's Auto mode).
  *
  * The server serves one connection and can stay deaf after one that is dropped, so this only ever
  * dials the gateway of the WiFi the scooter has joined (on a phone's hotspot, the phone itself), one
@@ -19,15 +20,31 @@ object PhoneServerProbe {
     /** Native looks at the gateway alone; the other modes keep their own sweep. */
     fun gatewayOnly(mode: WifiLauncherMode): Boolean = mode == WifiLauncherMode.NATIVE
 
-    /** Why not to dial now, or null to go ahead. */
+    /**
+     * The rider's own choice of the head unit server has nothing but Wi-Fi to go by: off every
+     * Wi-Fi a sweep would only knock on the mobile network's addresses.
+     */
+    fun waitsForWifi(mode: WifiLauncherMode, wifiJoined: Boolean): Boolean =
+        mode == WifiLauncherMode.AUTO && !wifiJoined
+
+    /** The rider's own choice looks on the joined Wi-Fi and nowhere else. */
+    fun wifiOnly(mode: WifiLauncherMode): Boolean = mode == WifiLauncherMode.AUTO
+
+    /**
+     * Why not to look now, or null to go ahead. [listeningBehind] is a stack put back to listen
+     * (after Settings or an unlock) with OpenAuto not on screen: what is found would open over the
+     * dashboard. On screen, the rider is waiting for it.
+     */
     fun refusal(
         sessionBusy: Boolean,
         userExited: Boolean,
-        handshakeInFlight: Boolean,
-        phoneJoining: Boolean,
+        handshakeInFlight: Boolean = false,
+        phoneJoining: Boolean = false,
+        listeningBehind: Boolean = false,
     ): String? = when {
         sessionBusy -> "a connection is live or being set up"
         userExited -> "the rider ended Android Auto"
+        listeningBehind -> "only listening, and OpenAuto is not on screen"
         handshakeInFlight -> "a Bluetooth handshake is under way"
         phoneJoining -> "the phone is joining WiFi Direct"
         else -> null

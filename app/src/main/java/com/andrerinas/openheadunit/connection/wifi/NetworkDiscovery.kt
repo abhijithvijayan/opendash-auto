@@ -97,7 +97,7 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
          */
         fun onScanFinished(wasOneShot: Boolean)
 
-        /** Asked right before the head unit server is dialled in a gateway-only look: why not, or null. */
+        /** Asked right before the head unit server is looked for: why not, or null. */
         fun probeRefusal(): String? = null
     }
 
@@ -123,6 +123,9 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
     private val reportedIps = Collections.synchronizedSet(mutableSetOf<String>())
 
     @Volatile private var probeHelperPort: Boolean = true
+
+    /** The joined WiFi, read once per scan: a sweep opens 254 sockets on it. */
+    @Volatile private var wifiNetwork: android.net.Network? = null
 
     /**
      * [oneShot] belongs to the scan being started, not to the instance, because callers that want
@@ -200,6 +203,7 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
             // the outgoing scan keeps its own dedupe while it winds down.
             reportedIps.clear()
             probeHelperPort = readProbeHelperPort()
+            wifiNetwork = NetworkAddresses.stationNetwork(context)
             try {
                 if (gatewayOnly()) {
                     probeGatewayServer()
@@ -209,19 +213,22 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
                 // sweep, and let the loop come back as it always does. Joining the hotspot kicks
                 // a sweep at once (AapService.onWifiJoinDetected), so this costs no time.
                 if (waitsForPhoneHotspot()) {
+                    logChange("discovery/sweep", "no Wi-Fi")
                     if (!waitingForWifiLogged) {
                         waitingForWifiLogged = true
-                        AppLog.i("NetworkDiscovery: on the phone's hotspot and on no WiFi network yet; not sweeping until the unit joins it")
+                        AppLog.i("NetworkDiscovery: on no WiFi network yet; not sweeping until the unit joins one")
                     }
                     return@launch
                 }
                 waitingForWifiLogged = false
+                if (refusedNow("discovery/sweep")) return@launch
                 // 1. Quick Scan: Check likely Gateways first
                 AppLog.i("NetworkDiscovery: Step 1 - Quick Gateway Scan")
                 val gatewayFound = scanGateways()
 
                 if (gatewayFound) {
                     AppLog.i("NetworkDiscovery: Gateway found service, skipping subnet scan.")
+                    logChange("discovery/sweep", "found=gateway")
                     return@launch
                 }
 
@@ -260,13 +267,26 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
     /** One dial to the joined network's gateway, for the route that otherwise waits on Bluetooth. */
     private suspend fun probeGatewayServer() {
         val target = PhoneServerProbe.target(NetworkAddresses.stationIpv4(context), dhcpGatewaySuspect()) ?: return
-        listener.probeRefusal()?.let {
-            AppLog.i("NetworkDiscovery: not looking for the head unit server, $it")
-            `in`.abhijithvijayan.opendash.applog.AppEventLog.event("discovery/gateway", "skipped: $it", forward = false)
-            return
-        }
-        `in`.abhijithvijayan.opendash.applog.AppEventLog.event("discovery/gateway", "dial", forward = false)
-        checkAndReport(target)
+        if (refusedNow("discovery/gateway")) return
+        logChange("discovery/gateway", if (checkAndReport(target)) "found" else "dial: no answer")
+    }
+
+    private fun refusedNow(event: String): Boolean {
+        val why = listener.probeRefusal() ?: return false
+        AppLog.i("NetworkDiscovery: not looking for the head unit server, $why")
+        logChange(event, "skipped: $why")
+        return true
+    }
+
+    @Volatile
+    private var lastEvent: String? = null
+
+    /** The search comes round every ten seconds for hours: only a change goes to the log. */
+    private fun logChange(event: String, detail: String) {
+        val line = "$event $detail"
+        if (line == lastEvent) return
+        lastEvent = line
+        `in`.abhijithvijayan.opendash.applog.AppEventLog.event(event, detail, forward = false)
     }
 
     /** Logged once per wait, not once per loop turn. */
@@ -279,10 +299,9 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
      */
     private fun waitsForPhoneHotspot(): Boolean = try {
         val settings = App.provide(context).settings
-        HeadunitServerNetwork.sweepWaitsForWifi(
-            settings.wifiConnectionMode, settings.headunitServerNetwork,
-            wifiJoined = NetworkAddresses.stationIpv4(context) != null
-        )
+        val wifiJoined = NetworkAddresses.stationIpv4(context) != null
+        PhoneServerProbe.waitsForWifi(settings.wifiConnectionMode, wifiJoined) ||
+            HeadunitServerNetwork.sweepWaitsForWifi(settings.wifiConnectionMode, settings.headunitServerNetwork, wifiJoined)
     } catch (e: Exception) {
         AppLog.d("NetworkDiscovery: could not read the Headunit Server network, sweeping anyway")
         false
@@ -312,7 +331,10 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
             // probed first and the 254-address sweep is reached less often.
             dhcpGatewaySuspect()?.let { suspects.add(it) }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            // OpenDash Auto: the joined Wi-Fi alone. The scooter's mobile network and update tunnel
+            // are up beside it, and nobody's phone answers there.
+            val scooterWifiOnly = PhoneServerProbe.wifiOnly(App.provide(context).settings.wifiConnectionMode)
+            if (!scooterWifiOnly && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
                 val activeNet = cm.activeNetwork
                 if (activeNet != null) {
@@ -325,7 +347,7 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
                 }
             }
             // Always try heuristics (X.X.X.1) for all interfaces
-            collectInterfaceSuspects(suspects)
+            if (!scooterWifiOnly) collectInterfaceSuspects(suspects)
 
             // Special case for emulators: 10.0.2.2 is the host machine
             if (isEmulator()) {
@@ -386,6 +408,7 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
 
         val found = tasks.awaitAll().count { it }
         reportProbeTally("Swept $subnet.*", tasks.size, found)
+        logChange("discovery/sweep", "found=$found")
     }
 
     /**
@@ -491,6 +514,7 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
     private fun checkPort(ip: String, port: Int, timeout: Int = 500): Socket? {
         val socket = Socket()
         return try {
+            bindToWifi(socket)
             socket.connect(InetSocketAddress(ip, port), timeout)
             socket
         } catch (e: Exception) {
@@ -506,6 +530,19 @@ class NetworkDiscovery(private val context: Context, private val listener: Liste
                 lastProbeFailure = e.javaClass.simpleName
             }
             null
+        }
+    }
+
+    /**
+     * OpenDash Auto: a phone's hotspot without internet leaves mobile data as the default network,
+     * and an unbound dial to the phone would leave the scooter that way.
+     */
+    private fun bindToWifi(socket: Socket) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP_MR1) return
+        try {
+            wifiNetwork?.bindSocket(socket)
+        } catch (e: Exception) {
+            AppLog.d("NetworkDiscovery: could not bind to the WiFi network: ${e.message}")
         }
     }
 

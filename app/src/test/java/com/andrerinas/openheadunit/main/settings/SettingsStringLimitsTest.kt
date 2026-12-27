@@ -101,8 +101,9 @@ class SettingsStringLimitsTest {
 
     @Test
     fun `every help and summary key a row uses exists in every locale`() {
-        val keys = keysAfter("helpResId") + keysAfter("descriptionResId").filter { it.endsWith("_summary") } +
-            rewrittenHelp + screenHelp + "setting_help_for"
+        // OpenDash Auto: the scooter's own texts are English only, on every screen.
+        val keys = (keysAfter("helpResId") + keysAfter("descriptionResId").filter { it.endsWith("_summary") } +
+            rewrittenHelp + screenHelp + "setting_help_for").filterNot { it.startsWith("scooter_") }
         val githubOnly = setOf("keep_dummy_vpn_summary")
         val gaps = mutableListOf<String>()
         localeDirs().forEach { dir ->

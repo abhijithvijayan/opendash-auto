@@ -94,7 +94,7 @@ android {
         applicationId = "in.abhijithvijayan.opendash.auto"
         minSdk = 16
         targetSdk = 36
-        versionCode = 7
+        versionCode = 8
         versionName = "0.2.5"
         setProperty("archivesBaseName", "${applicationId}_${versionName}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
